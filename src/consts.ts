@@ -12,7 +12,7 @@ export const SITE_DESCRIPTION = `Dispense e materiale per lezioni in classe e pr
 export const MATERIAL_URL = "https://materiale.didattica.mattia-marini.com/";
 
 /** Browser-only Python practice judge (separate Cloudflare Pages project). */
-export const JUDGE_URL = "https://marini-didattica-judge.pages.dev/";
+export const JUDGE_URL = "https://judge.didattica.mattia-marini.com/";
 
 /** Public browser root. */
 export const PUBLIC_BROWSER_URL = `${MATERIAL_URL}public/`;
