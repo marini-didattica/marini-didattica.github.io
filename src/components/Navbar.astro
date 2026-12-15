@@ -13,7 +13,7 @@ export interface Props {
   homeHref?: string;
   /** Sections of the current site, centred in the navbar. */
   sections?: NavLink[];
-  /** Links to the other sites, before the user controls. */
+  /** Links to the other sites, also centred after the sections. */
   siteLinks?: NavLink[];
   links?: NavLink[];
 }
@@ -25,8 +25,8 @@ const {
   siteLinks = [],
   links = [],
 } = Astro.props;
-const centerLinks = sections.length > 0 ? sections : links;
-const mobileLinks = [...centerLinks, ...siteLinks];
+const centerSections = sections.length > 0 ? sections : links;
+const navigationLinks = [...centerSections, ...siteLinks];
 const currentPath = Astro.url.pathname;
 
 function normalizePath(path: string): string {
@@ -35,6 +35,7 @@ function normalizePath(path: string): string {
 }
 
 function isCurrent(href: string): boolean {
+  if (isExternalHref(href)) return false;
   const current = normalizePath(currentPath);
   const target = normalizePath(href);
   return current === target || current.startsWith(`${target}/`);
@@ -43,7 +44,7 @@ function isCurrent(href: string): boolean {
 
 <header class="sticky top-0 z-[var(--z-sticky)] h-[var(--nav-height)] border-b border-border bg-[var(--color-surface)] backdrop-blur-[12px]">
 <nav aria-label="Main navigation" class="h-full">
-  <div class="mx-auto flex h-full max-w-[72rem] items-center gap-3 px-[var(--space-lg)]">
+  <div class="relative mx-auto flex h-full max-w-[72rem] items-center gap-3 px-[var(--space-lg)]">
     <a
       href={homeHref}
       data-astro-reload={isExternalHref(homeHref) || undefined}
@@ -52,9 +53,17 @@ function isCurrent(href: string): boolean {
       {siteName}
     </a>
 
-    {centerLinks.length > 0 && (
+    {navigationLinks.length > 0 && (
+      <MobileNav
+        client:media="(max-width: 1279.98px)"
+        links={navigationLinks}
+        currentPath={currentPath}
+      />
+    )}
+
+    {navigationLinks.length > 0 && (
       <ul class="hidden min-w-0 flex-1 items-center justify-center gap-[var(--space-md)] list-none p-0 xl:flex" role="list">
-        {centerLinks.map((link) => (
+        {navigationLinks.map((link) => (
           <li>
             <a
               href={link.href}
@@ -70,6 +79,22 @@ function isCurrent(href: string): boolean {
               aria-current={isCurrent(link.href) ? 'page' : undefined}
             >
               {link.label}
+              {isExternalHref(link.href) && (
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="h-3.5 w-3.5 shrink-0"
+                  aria-hidden="true"
+                >
+                  <path d="M7 17 17 7"></path>
+                  <path d="M7 7h10v10"></path>
+                </svg>
+              )}
             </a>
           </li>
         ))}
@@ -77,46 +102,6 @@ function isCurrent(href: string): boolean {
     )}
 
     <div class="ml-auto flex shrink-0 items-center gap-[var(--space-sm)]">
-      {siteLinks.length > 0 && (
-        <ul class="hidden items-center gap-[var(--space-md)] list-none p-0 xl:flex" role="list">
-          {siteLinks.map((link) => (
-            <li>
-              <a
-                href={link.href}
-                target={isExternalHref(link.href) ? '_blank' : undefined}
-                rel={isExternalHref(link.href) ? 'noopener noreferrer' : undefined}
-                data-astro-reload={isExternalHref(link.href) || undefined}
-                class="inline-flex items-center gap-1 text-sm font-medium text-text-secondary no-underline px-3 py-1.5 rounded-[var(--radius-lg)] transition-all duration-200 ease-[cubic-bezier(0.4,0,0.2,1)] hover:text-text hover:bg-bg-secondary hover:shadow-(--shadow-sm)"
-              >
-                {link.label}
-                {isExternalHref(link.href) && (
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    class="h-3.5 w-3.5 shrink-0"
-                    aria-hidden="true"
-                  >
-                    <path d="M7 17 17 7"></path>
-                    <path d="M7 7h10v10"></path>
-                  </svg>
-                )}
-              </a>
-            </li>
-          ))}
-        </ul>
-      )}
-      {mobileLinks.length > 0 && (
-        <MobileNav
-          client:media="(max-width: 1279.98px)"
-          links={mobileLinks}
-          currentPath={currentPath}
-        />
-      )}
       <slot />
     </div>
   </div>
