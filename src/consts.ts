@@ -11,8 +11,11 @@ export const SITE_DESCRIPTION = `Dispense e materiale per lezioni in classe e pr
 /** Project site that hosts and browses all the material. */
 export const MATERIAL_URL = "https://materiale.didattica.mattia-marini.com/";
 
-/** Browser-only Python practice judge (separate Cloudflare Pages project). */
+/** Python practice judge (separate Cloudflare Pages project). */
 export const JUDGE_URL = "https://judge.didattica.mattia-marini.com/";
+
+/** Judge login page; signed-in students are redirected to the problems list. */
+export const JUDGE_LOGIN_URL = `${JUDGE_URL}accedi/`;
 
 /** Public browser root. */
 export const PUBLIC_BROWSER_URL = `${MATERIAL_URL}public/`;
@@ -68,5 +71,5 @@ export const navLinks = [
 	// Student login lives on the material site so the session cookie is set
 	// on the domain that serves the reserved material.
 	{ href: RESERVED_LOGIN_PAGE_URL, label: "Area riservata" },
-	{ href: JUDGE_URL, label: "Judge" },
+	{ href: JUDGE_LOGIN_URL, label: "Judge" },
 ];
