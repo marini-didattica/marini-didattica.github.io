@@ -44,25 +44,27 @@ function isCurrent(href: string): boolean {
 
 <header class="sticky top-0 z-[var(--z-sticky)] h-[var(--nav-height)] border-b border-border bg-[var(--color-surface)] backdrop-blur-[12px]">
 <nav aria-label="Main navigation" class="h-full">
-  <div class="relative mx-auto flex h-full max-w-[72rem] items-center gap-3 px-[var(--space-lg)]">
-    <a
-      href={homeHref}
-      data-astro-reload={isExternalHref(homeHref) || undefined}
-      class="shrink-0 text-lg font-bold text-text no-underline"
-    >
-      {siteName}
-    </a>
+  <div class="relative mx-auto flex h-full max-w-[72rem] items-center gap-3 px-[var(--space-lg)] xl:grid xl:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] xl:gap-6">
+    <div class="flex min-w-0 items-center gap-2">
+      <a
+        href={homeHref}
+        data-astro-reload={isExternalHref(homeHref) || undefined}
+        class="shrink-0 text-lg font-bold text-text no-underline"
+      >
+        {siteName}
+      </a>
+
+      {navigationLinks.length > 0 && (
+        <MobileNav
+          client:media="(max-width: 1279.98px)"
+          links={navigationLinks}
+          currentPath={currentPath}
+        />
+      )}
+    </div>
 
     {navigationLinks.length > 0 && (
-      <MobileNav
-        client:media="(max-width: 1279.98px)"
-        links={navigationLinks}
-        currentPath={currentPath}
-      />
-    )}
-
-    {navigationLinks.length > 0 && (
-      <ul class="hidden min-w-0 flex-1 items-center justify-center gap-[var(--space-md)] list-none p-0 xl:flex" role="list">
+      <ul class="hidden min-w-0 items-center justify-center gap-[var(--space-md)] list-none p-0 xl:flex" role="list">
         {navigationLinks.map((link) => (
           <li>
             <a
@@ -101,7 +103,7 @@ function isCurrent(href: string): boolean {
       </ul>
     )}
 
-    <div class="ml-auto flex shrink-0 items-center gap-[var(--space-sm)]">
+    <div class="ml-auto flex shrink-0 items-center gap-[var(--space-sm)] xl:ml-0 xl:justify-self-end">
       <slot />
     </div>
   </div>
