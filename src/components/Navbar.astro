@@ -9,26 +9,52 @@ export interface NavLink {
 
 export interface Props {
   siteName: string;
+  /** Destination of the site name (the landing page by default). */
+  homeHref?: string;
+  /** Sections of the current site, centred in the navbar. */
+  sections?: NavLink[];
+  /** Links to the other sites, before the user controls. */
+  siteLinks?: NavLink[];
   links?: NavLink[];
 }
 
-const { siteName, links = [] } = Astro.props;
+const {
+  siteName,
+  homeHref = base,
+  sections = [],
+  siteLinks = [],
+  links = [],
+} = Astro.props;
+const centerLinks = sections.length > 0 ? sections : links;
+const mobileLinks = [...centerLinks, ...siteLinks];
 const currentPath = Astro.url.pathname;
 
 function normalizePath(path: string): string {
   if (path === '/') return '/';
   return path.endsWith('/') ? path.slice(0, -1) : path;
 }
+
+function isCurrent(href: string): boolean {
+  const current = normalizePath(currentPath);
+  const target = normalizePath(href);
+  return current === target || current.startsWith(`${target}/`);
+}
 ---
 
 <header class="sticky top-0 z-[var(--z-sticky)] h-[var(--nav-height)] border-b border-border bg-[var(--color-surface)] backdrop-blur-[12px]">
 <nav aria-label="Main navigation" class="h-full">
   <div class="relative mx-auto flex h-full max-w-[72rem] items-center px-[var(--space-lg)]">
-    <a href={base} class="text-lg font-bold text-text no-underline">{siteName}</a>
+    <a
+      href={homeHref}
+      data-astro-reload={isExternalHref(homeHref) || undefined}
+      class="text-lg font-bold text-text no-underline"
+    >
+      {siteName}
+    </a>
 
-    {links.length > 0 && (
+    {centerLinks.length > 0 && (
       <ul class="absolute inset-x-0 hidden justify-center gap-[var(--space-md)] list-none p-0 pointer-events-none lg:flex" role="list">
-        {links.map((link) => (
+        {centerLinks.map((link) => (
           <li class="pointer-events-auto">
             <a
               href={link.href}
@@ -38,31 +64,12 @@ function normalizePath(path: string): string {
               class:list={[
                 'inline-flex items-center gap-1 text-sm font-medium text-text-secondary no-underline px-3 py-1.5 rounded-[var(--radius-lg)] transition-all duration-200 ease-[cubic-bezier(0.4,0,0.2,1)] hover:text-text hover:bg-bg-secondary hover:shadow-(--shadow-sm)',
                 {
-                  'text-text bg-bg-secondary shadow-(--shadow-sm)':
-                    normalizePath(currentPath) === normalizePath(link.href),
+                  'text-text bg-bg-secondary shadow-(--shadow-sm)': isCurrent(link.href),
                 },
               ]}
-              aria-current={
-                normalizePath(currentPath) === normalizePath(link.href) ? 'page' : undefined
-              }
+              aria-current={isCurrent(link.href) ? 'page' : undefined}
             >
               {link.label}
-              {isExternalHref(link.href) && (
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="h-3.5 w-3.5 shrink-0"
-                  aria-hidden="true"
-                >
-                  <path d="M7 17 17 7"></path>
-                  <path d="M7 7h10v10"></path>
-                </svg>
-              )}
             </a>
           </li>
         ))}
@@ -70,14 +77,47 @@ function normalizePath(path: string): string {
     )}
 
     <div class="ml-auto flex items-center gap-[var(--space-sm)]">
-      <slot />
-      {links.length > 0 && (
+      {siteLinks.length > 0 && (
+        <ul class="hidden items-center gap-[var(--space-md)] list-none p-0 lg:flex" role="list">
+          {siteLinks.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                target={isExternalHref(link.href) ? '_blank' : undefined}
+                rel={isExternalHref(link.href) ? 'noopener noreferrer' : undefined}
+                data-astro-reload={isExternalHref(link.href) || undefined}
+                class="inline-flex items-center gap-1 text-sm font-medium text-text-secondary no-underline px-3 py-1.5 rounded-[var(--radius-lg)] transition-all duration-200 ease-[cubic-bezier(0.4,0,0.2,1)] hover:text-text hover:bg-bg-secondary hover:shadow-(--shadow-sm)"
+              >
+                {link.label}
+                {isExternalHref(link.href) && (
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="h-3.5 w-3.5 shrink-0"
+                    aria-hidden="true"
+                  >
+                    <path d="M7 17 17 7"></path>
+                    <path d="M7 7h10v10"></path>
+                  </svg>
+                )}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+      {mobileLinks.length > 0 && (
         <MobileNav
           client:media="(max-width: 1023.98px)"
-          links={links}
+          links={mobileLinks}
           currentPath={currentPath}
         />
       )}
+      <slot />
     </div>
   </div>
 </nav>

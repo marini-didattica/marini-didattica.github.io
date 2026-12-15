@@ -60,16 +60,14 @@ export const SECTIONS: Section[] = [
 	{ slug: "olimpiadi", label: "Olimpiadi" },
 ];
 
-/** Navigation links shared by every page. */
-export const navLinks = [
-	{ href: withBase("/"), label: "Home" },
-	...SECTIONS.map((section) => ({
-		href: withBase(`/${section.slug}`),
-		label: section.label,
-	})),
-	// External apps live at the end of the bar and open in a new tab.
-	// Student login lives on the material site so the session cookie is set
-	// on the domain that serves the reserved material.
-	{ href: RESERVED_LOGIN_PAGE_URL, label: "Area riservata" },
+/** Sections of this site shown in the centre of the navbar. */
+export const navLinks = SECTIONS.map((section) => ({
+	href: withBase(`/${section.slug}`),
+	label: section.label,
+}));
+
+/** Links to the other sites, shown before the user controls. */
+export const siteLinks = [
+	{ href: MATERIAL_URL, label: "Materiale" },
 	{ href: JUDGE_LOGIN_URL, label: "Judge" },
 ];
