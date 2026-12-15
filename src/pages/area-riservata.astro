@@ -1,7 +1,7 @@
 ---
 import Button from '@/components/Button.astro';
 import Card from '@/components/Card.astro';
-import { RESERVED_CONTENT_URL } from '@/consts';
+import { RESERVED_LOGIN_URL } from '@/consts';
 import PageLayout from '@/layouts/PageLayout.astro';
 ---
 
@@ -20,27 +20,31 @@ import PageLayout from '@/layouts/PageLayout.astro';
 
       <form
         id="reserved-code-form"
-        data-base={RESERVED_CONTENT_URL}
+        method="POST"
+        action={RESERVED_LOGIN_URL}
         class="mt-6 flex flex-col gap-4 sm:flex-row sm:items-end"
         novalidate
       >
+        <input type="hidden" name="next" value="/private/" />
+        <input type="hidden" name="from" value="main" />
+
         <div class="flex flex-1 flex-col gap-1">
-          <label for="reserved-code" class="text-sm font-semibold">Codice</label>
+          <label for="reserved-code" class="text-sm font-semibold">Codice personale</label>
           <input
-            type="text"
+            type="password"
             id="reserved-code"
-            name="code"
+            name="pin"
             required
-            autocomplete="off"
+            autocomplete="current-password"
             autocapitalize="characters"
             spellcheck="false"
             maxlength="12"
-            placeholder="H234HUA6"
+            placeholder="Codice di 8 caratteri"
             aria-describedby="reserved-code-error"
             class="w-full rounded-md border border-border bg-surface px-3 py-2.5 uppercase text-text transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/15"
           />
           <p id="reserved-code-error" class="hidden text-xs text-error" role="alert">
-            Inserisci un codice valido.
+            Codice non valido. Riprova.
           </p>
         </div>
 
@@ -75,23 +79,14 @@ import PageLayout from '@/layouts/PageLayout.astro';
       input instanceof HTMLInputElement &&
       error instanceof HTMLElement
     ) {
-      const base = form.dataset.base ?? 'https://materiale.didattica.mattia-marini.com/private/';
       // Keep in sync with `CODE_PATTERN` in materiale/scripts/build-content.ts.
       const codePattern = /^[A-Z0-9]{8}$/;
 
-      try {
-        const saved = localStorage.getItem('riservato-code');
-
-        if (saved && !input.value) {
-          input.value = saved;
-        }
-      } catch {
-        // Ignore storage failures in restricted browsing contexts.
+      if (new URLSearchParams(window.location.search).get('error') === '1') {
+        error.classList.remove('hidden');
       }
 
       form.addEventListener('submit', (event) => {
-        event.preventDefault();
-
         const code = input.value
           .trim()
           .toUpperCase()
@@ -100,6 +95,7 @@ import PageLayout from '@/layouts/PageLayout.astro';
         input.value = code;
 
         if (!codePattern.test(code)) {
+          event.preventDefault();
           error.classList.remove('hidden');
           input.setAttribute('aria-invalid', 'true');
           input.focus();
@@ -108,14 +104,6 @@ import PageLayout from '@/layouts/PageLayout.astro';
 
         error.classList.add('hidden');
         input.removeAttribute('aria-invalid');
-
-        try {
-          localStorage.setItem('riservato-code', code);
-        } catch {
-          // Ignore storage failures in restricted browsing contexts.
-        }
-
-        window.location.assign(`${base}${code}/`);
       });
 
       input.addEventListener('input', () => {

@@ -20,8 +20,14 @@ export const PUBLIC_BROWSER_URL = `${MATERIAL_URL}public/`;
 /** Public raw files, compiled and served by the material site. */
 export const PUBLIC_CONTENT_URL = `${MATERIAL_URL}raw/public/`;
 
-/** Reserved browser base; append `<code>/` to open a student's material. */
+/** Reserved browser base; student URLs use their readable owner slug. */
 export const RESERVED_CONTENT_URL = `${MATERIAL_URL}private/`;
+
+/** Student login endpoint on the material worker. The PIN is sent in a POST body. */
+export const RESERVED_LOGIN_URL = `${MATERIAL_URL}__login`;
+
+/** Student login page hosted by the material site. */
+export const RESERVED_LOGIN_PAGE_URL = `${MATERIAL_URL}accedi/`;
 
 /** Absolute URL of a public material file. */
 export function publicMaterialUrl(path: string): string {
@@ -49,7 +55,6 @@ export const SECTIONS: Section[] = [
 	{ slug: "prime", label: "Prime" },
 	{ slug: "seconde", label: "Seconde" },
 	{ slug: "olimpiadi", label: "Olimpiadi" },
-	{ slug: "area-riservata", label: "Area riservata" },
 ];
 
 /** Navigation links shared by every page. */
@@ -60,5 +65,8 @@ export const navLinks = [
 		label: section.label,
 	})),
 	// External apps live at the end of the bar and open in a new tab.
+	// Student login lives on the material site so the session cookie is set
+	// on the domain that serves the reserved material.
+	{ href: RESERVED_LOGIN_PAGE_URL, label: "Area riservata" },
 	{ href: JUDGE_URL, label: "Judge" },
 ];
