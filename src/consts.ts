@@ -17,6 +17,12 @@ export const JUDGE_URL = "https://judge.didattica.mattia-marini.com/";
 /** Judge login page; signed-in students are redirected to the problems list. */
 export const JUDGE_LOGIN_URL = `${JUDGE_URL}accedi/`;
 
+/** Public contest landing page on the Judge site. */
+export const JUDGE_CONTESTS_URL = `${JUDGE_URL}contests/`;
+
+/** Public endpoint listing the next upcoming contest. */
+export const JUDGE_CONTESTS_API = `${JUDGE_URL}api/contests/public`;
+
 /** Public browser root. */
 export const PUBLIC_BROWSER_URL = `${MATERIAL_URL}public/`;
 
