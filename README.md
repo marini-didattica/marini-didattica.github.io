@@ -14,8 +14,8 @@ dispense module cards styled like the landing-page cards. Each card opens the
 module on the dispense site and keeps links to the legacy slides and to the
 conceptual-map (reduced) view:
 
-- module: `https://dispense.didattica.mattia-marini.com/<track>/<deck>/`
-- map: `https://dispense.didattica.mattia-marini.com/<track>/<deck>/mappa/`
+- module: `https://dispense.didattica.mattia-marini.com/<track>/<deck>/?v=2`
+- map: `https://dispense.didattica.mattia-marini.com/<track>/<deck>/mappa/?v=2`
 
 Remaining non-dispense cards (PDFs, simulations and other extra files) use the
 same landing-card style with a `MISC` indicator and open the original file.
