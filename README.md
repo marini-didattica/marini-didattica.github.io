@@ -1,7 +1,7 @@
 # marini-didattica.github.io
 
 Main didactic site for Marini didattica, built as a small Vite + vanilla
-TypeScript single-page application in the Officina 3.0 look.
+TypeScript single-page application in the didattica.mattia-marini look.
 
 Routes:
 

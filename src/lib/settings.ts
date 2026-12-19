@@ -1,5 +1,5 @@
 export type ThemeName = 'light' | 'sepia' | 'dark';
-export type FontName = 'officina' | 'atkinson' | 'dyslexic' | 'system';
+export type FontName = 'archivo' | 'atkinson' | 'dyslexic' | 'system';
 export type SizeName = 1 | 2 | 3 | 4;
 export type SpacingName = 'normal' | 'wide' | 'extra';
 export type AlignName = 'left' | 'justify';
@@ -12,21 +12,21 @@ export interface Settings {
   align: AlignName;
 }
 
-export const STORAGE_KEY = 'officina3-settings';
-const SHARED_COOKIE_NAME = 'officina3-settings';
+export const STORAGE_KEY = 'didattica-settings';
+const SHARED_COOKIE_NAME = 'didattica-settings';
 const SHARED_COOKIE_DOMAIN = '.didattica.mattia-marini.com';
 const SHARED_COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
 
 export const DEFAULTS: Settings = {
   theme: 'dark',
-  font: 'officina',
+  font: 'archivo',
   size: 2,
   spacing: 'normal',
   align: 'left',
 };
 
 const THEMES: ThemeName[] = ['light', 'sepia', 'dark'];
-const FONTS: FontName[] = ['officina', 'atkinson', 'dyslexic', 'system'];
+const FONTS: FontName[] = ['archivo', 'atkinson', 'dyslexic', 'system'];
 const SIZES: SizeName[] = [1, 2, 3, 4];
 const SPACINGS: SpacingName[] = ['normal', 'wide', 'extra'];
 const ALIGNS: AlignName[] = ['left', 'justify'];

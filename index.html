@@ -1,33 +1,33 @@
 <!doctype html>
-<html lang="it" data-theme="dark" data-font="officina" data-size="2" data-spacing="normal" data-align="left" data-layout="column">
+<html lang="it" data-theme="dark" data-font="archivo" data-size="2" data-spacing="normal" data-align="left" data-layout="column">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="dark light" />
-    <title>Marini didattica — Officina 3.0</title>
+    <title>Marini didattica</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <script>
       (() => {
         let stored = null;
         try {
-          const match = document.cookie.match(/(?:^|;\s*)officina3-settings=([^;]*)/);
+          const match = document.cookie.match(/(?:^|;\s*)didattica-settings=([^;]*)/);
           if (match && match[1]) stored = JSON.parse(decodeURIComponent(match[1]));
         } catch {}
         if (!stored) {
           try {
-            const raw = localStorage.getItem('officina3-settings');
+            const raw = localStorage.getItem('didattica-settings');
             if (raw) stored = JSON.parse(raw);
           } catch {}
         }
         try {
           const saved = stored && typeof stored === 'object' ? stored : {};
           const themes = ['light', 'sepia', 'dark'];
-          const fonts = ['officina', 'atkinson', 'dyslexic', 'system'];
+          const fonts = ['archivo', 'atkinson', 'dyslexic', 'system'];
           const sizes = [1, 2, 3, 4];
           const spacings = ['normal', 'wide', 'extra'];
           const aligns = ['left', 'justify'];
           const theme = themes.includes(saved.theme) ? saved.theme : 'dark';
-          const font = fonts.includes(saved.font) ? saved.font : 'officina';
+          const font = fonts.includes(saved.font) ? saved.font : 'archivo';
           const size = sizes.includes(saved.size) ? String(saved.size) : '2';
           const spacing = spacings.includes(saved.spacing) ? saved.spacing : 'normal';
           const align = aligns.includes(saved.align) ? saved.align : 'left';

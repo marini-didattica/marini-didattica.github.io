@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Officina — manuale tecnico
+   Didattica — manuale tecnico
    Dark blueprint workshop: hairline grids, mono readouts, clipped spec cards,
    console index and expandable technical sheets.
    ========================================================================== */
@@ -2459,7 +2459,7 @@ html[data-theme="dark"] .o-callout {
 }
 
 /* ==========================================================================
-   Officina 2.0 — stesso carattere tecnico, meno rumore e più lettura
+   versione precedente — stesso carattere tecnico, meno rumore e più lettura
    ========================================================================== */
 
 html,
@@ -3194,7 +3194,7 @@ html[data-theme="dark"] .o-callout {
 }
 
 /* ==========================================================================
-   Officina Fullscreen — stessa architettura, tutta la larghezza disponibile
+   Fullscreen — stessa architettura, tutta la larghezza disponibile
    ========================================================================== */
 
 .o-header-inner,
@@ -3379,7 +3379,7 @@ html[data-theme="dark"] .o-callout {
 }
 
 /* ==========================================================================
-   Officina 3.0 — riferimento fullscreen, meno rumore, lettura facilitata
+   didattica.mattia-marini — riferimento fullscreen, meno rumore, lettura facilitata
    ========================================================================== */
 
 :root {
@@ -3814,7 +3814,7 @@ html[data-align="justify"] .o-module-summary {
   line-height: 1;
 }
 
-.o-font-sample--officina {
+.o-font-sample--archivo {
   font-family: "Archivo Variable", "Archivo", sans-serif;
 }
 
@@ -4297,7 +4297,7 @@ html[data-theme="sepia"] .o-code-dots i:last-child {
 }
 
 /* --------------------------------------------------------------------------
-   Layout toggle: wide view (Officina 3.0) vs single column (Officina 2.0)
+   Layout toggle: wide view (didattica.mattia-marini) vs single column (versione precedente)
    -------------------------------------------------------------------------- */
 
 .o-layout-btn {
@@ -4426,7 +4426,7 @@ html[data-layout="column"] .o-groups {
   }
 }
 
-/* Compact view: keep the title/intro in the same centered shell as Officina 2.0 */
+/* Compact view: keep the title/intro in the same centered shell as versione precedente */
 
 html[data-layout="column"] .o-module {
   max-width: 100rem;

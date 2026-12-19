@@ -38,7 +38,7 @@ function prefersReducedMotion(): boolean {
 }
 
 /* --------------------------------------------------------------------------
-   Theme & reading preferences (Officina 3.0 controls)
+   Theme & reading preferences (didattica.mattia-marini controls)
    -------------------------------------------------------------------------- */
 
 function themeIcon(theme: ThemeName): string {
@@ -79,7 +79,7 @@ function settingsPanelMarkup(): string {
     { value: 'dark', label: 'Scuro', hint: 'Notte' },
   ];
   const fonts: { value: Settings['font']; label: string; hint: string }[] = [
-    { value: 'officina', label: 'Officina', hint: 'Archivo' },
+    { value: 'archivo', label: 'Archivo', hint: 'Predefinito' },
     { value: 'atkinson', label: 'Atkinson', hint: 'Alta leggibilità' },
     { value: 'dyslexic', label: 'OpenDyslexic', hint: 'Per dislessia' },
     { value: 'system', label: 'Sistema', hint: 'Font del dispositivo' },
@@ -143,7 +143,7 @@ function settingsPanelMarkup(): string {
           <span class="o-option-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7V5h16v2M9 19h6M12 5v14"/></svg></span>
           <div>
             <h3 id="o-opt-font">Carattere</h3>
-            <p>Officina mantiene Archivo; Atkinson e OpenDyslexic aiutano la lettura.</p>
+            <p>Archivo è il carattere predefinito; Atkinson e OpenDyslexic aiutano la lettura.</p>
           </div>
         </div>
         <div class="o-segmented o-segmented--4">
@@ -269,7 +269,7 @@ function headerMarkup(currentPath: string): string {
         </span>
         <span class="o-brand-copy">
           <strong>${escapeHtml(SITE_NAME)}</strong>
-          <small>Officina 3.0 · materiale didattico</small>
+          <small>dashboard</small>
         </span>
       </a>
       <nav class="o-dash-nav" aria-label="Navigazione principale">
@@ -294,7 +294,7 @@ function footerMarkup(): string {
   return `<footer class="o-footer">
     <div class="o-footer-inner">
       <span>© ${new Date().getFullYear()} <strong>${escapeHtml(SITE_NAME)}</strong> // materiale didattico · a.s. ${escapeHtml(A_S)}</span>
-      <span>EDIZIONE <strong>OFFICINA 3.0 · DASHBOARD</strong></span>
+      <span>SITO <strong>DIDATTICA.MATTIA-MARINI</strong></span>
     </div>
   </footer>`;
 }

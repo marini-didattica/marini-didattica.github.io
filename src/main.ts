@@ -10,7 +10,7 @@ import { startApp } from './app';
 import { initSettings } from './lib/settings';
 import './styles/global.css';
 import './styles/dashboard.css';
-import './styles/officina-main.css';
+import './styles/didattica-main.css';
 
 initSettings();
 startApp();
