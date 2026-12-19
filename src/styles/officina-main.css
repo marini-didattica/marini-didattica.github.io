@@ -222,3 +222,12 @@ html[data-font="system"] .o-layout-btn {
 .o-seg-hint {
   font-size: 0.55rem;
 }
+
+.o-layout-btn,
+.o-settings-btn,
+.o-theme-btn,
+.o-home-link,
+.o-version-menu {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
