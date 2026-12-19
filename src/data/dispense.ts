@@ -196,16 +196,12 @@ const MODULES_BY_ID = new Map(DISPENSE_MODULES.map((module) => [module.id, modul
 
 const SLIDES_HOST = 'slides.didattica.mattia-marini.com';
 
-// Bump when Cloudflare still has an old HTML response cached for module paths.
-// The query string is ignored by the SPA router and bypasses the stale edge cache.
-const DISPENSE_LINK_VERSION = '2';
-
 export function dispenseModuleUrl(id: string): string {
-  return `${DISPENSE_URL}${id}/?v=${DISPENSE_LINK_VERSION}`;
+  return `${DISPENSE_URL}${id}/`;
 }
 
 export function dispenseMapUrl(id: string): string {
-  return `${DISPENSE_URL}${id}/mappa/?v=${DISPENSE_LINK_VERSION}`;
+  return `${DISPENSE_URL}${id}/mappa/`;
 }
 
 export function findDispenseModule(id: string): DispenseModule | undefined {
