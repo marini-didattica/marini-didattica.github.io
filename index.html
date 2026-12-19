@@ -8,19 +8,29 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <script>
       (() => {
+        let stored = null;
         try {
-          const raw = localStorage.getItem('officina3-settings');
-          const stored = raw ? JSON.parse(raw) : {};
+          const match = document.cookie.match(/(?:^|;\s*)officina3-settings=([^;]*)/);
+          if (match && match[1]) stored = JSON.parse(decodeURIComponent(match[1]));
+        } catch {}
+        if (!stored) {
+          try {
+            const raw = localStorage.getItem('officina3-settings');
+            if (raw) stored = JSON.parse(raw);
+          } catch {}
+        }
+        try {
+          const saved = stored && typeof stored === 'object' ? stored : {};
           const themes = ['light', 'sepia', 'dark'];
           const fonts = ['officina', 'atkinson', 'dyslexic', 'system'];
           const sizes = [1, 2, 3, 4];
           const spacings = ['normal', 'wide', 'extra'];
           const aligns = ['left', 'justify'];
-          const theme = themes.includes(stored.theme) ? stored.theme : 'dark';
-          const font = fonts.includes(stored.font) ? stored.font : 'officina';
-          const size = sizes.includes(stored.size) ? String(stored.size) : '2';
-          const spacing = spacings.includes(stored.spacing) ? stored.spacing : 'normal';
-          const align = aligns.includes(stored.align) ? stored.align : 'left';
+          const theme = themes.includes(saved.theme) ? saved.theme : 'dark';
+          const font = fonts.includes(saved.font) ? saved.font : 'officina';
+          const size = sizes.includes(saved.size) ? String(saved.size) : '2';
+          const spacing = spacings.includes(saved.spacing) ? saved.spacing : 'normal';
+          const align = aligns.includes(saved.align) ? saved.align : 'left';
           const html = document.documentElement;
           html.dataset.theme = theme;
           html.dataset.font = font;
