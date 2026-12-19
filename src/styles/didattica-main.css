@@ -3,7 +3,7 @@
    ========================================================================== */
 
 .m-home {
-  padding-top: clamp(1.8rem, 3vw, 2.6rem);
+  padding-top: var(--grid-unit);
 }
 
 .m-home-tracks {
@@ -85,12 +85,25 @@ html[data-layout="column"] .o-module {
 }
 
 .o-end {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: flex-start;
   margin-top: 2rem;
   padding-top: 1.25rem;
-  border-top: 1px solid var(--border);
+  border-top: 0;
+}
+
+.o-end::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: var(--border);
+  box-shadow: 0 0 0 4px var(--bg);
+  content: "";
+  pointer-events: none;
 }
 
 /* Header: three-column grid keeps the centre navigation perfectly centred */
@@ -226,4 +239,9 @@ html[data-font="system"] .o-layout-btn {
 .o-version-menu {
   flex-shrink: 0;
   white-space: nowrap;
+}
+
+/* Grid rhythm overrides for the compact layout */
+html[data-layout="column"] .o-dash-page .o-module-head {
+  margin-bottom: var(--grid-unit);
 }

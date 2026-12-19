@@ -4435,3 +4435,87 @@ html[data-layout="column"] .o-module {
   padding-right: clamp(1rem, 3vw, 2rem);
   padding-left: clamp(1rem, 3vw, 2rem);
 }
+
+/* ==========================================================================
+   Grid rhythm: 32px layout unit, 160px minor grid and 640px major anchors
+   ========================================================================== */
+
+:root {
+  --grid-unit: 32px;
+  --header-h: calc(var(--grid-unit) * 2);
+}
+
+body {
+  --grid-line: color-mix(in oklch, var(--ink) 4.5%, transparent);
+  --grid-line-strong: color-mix(in oklch, var(--ink) 9%, transparent);
+  background-image:
+    linear-gradient(var(--grid-line-strong) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line-strong) 1px, transparent 1px),
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size:
+    640px 640px,
+    640px 640px,
+    160px 160px,
+    160px 160px;
+}
+
+.o-header {
+  background: color-mix(in oklch, var(--bg) 94%, transparent);
+}
+
+.o-module {
+  padding-top: var(--grid-unit);
+  padding-bottom: calc(var(--grid-unit) * 2);
+}
+
+/* Horizontal separators sit on a small background-coloured halo so a grid
+   line never runs right beside or partly through the separator. */
+.o-module-head {
+  position: relative;
+  margin-bottom: var(--grid-unit);
+  padding-bottom: calc(var(--grid-unit) / 2 + 1px);
+  border-bottom: 0;
+}
+
+.o-module-head::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: var(--border);
+  box-shadow: 0 0 0 4px var(--bg);
+  content: "";
+  pointer-events: none;
+}
+
+.o-footer {
+  position: relative;
+  margin-top: calc(var(--grid-unit) * 2);
+  padding-top: 1px;
+  border-top: 0;
+  background: color-mix(in oklch, var(--bg) 96%, transparent);
+}
+
+.o-footer::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: var(--border);
+  box-shadow: 0 0 0 4px var(--bg);
+  content: "";
+  pointer-events: none;
+}
+
+.o-footer-inner {
+  padding-top: var(--grid-unit);
+  padding-bottom: var(--grid-unit);
+}
+
+.o-dash-separator {
+  background: var(--bg);
+  box-shadow: 0 0 0 6px var(--bg);
+}
