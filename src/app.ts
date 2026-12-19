@@ -16,6 +16,7 @@ import {
   resetSettings,
   subscribeSettings,
   updateSettings,
+  type LayoutName,
   type Settings,
   type ThemeName,
 } from './lib/settings';
@@ -68,6 +69,28 @@ function syncThemeButton(): void {
   }
 }
 
+function layoutIcon(layout: LayoutName): string {
+  if (layout === 'wide') {
+    return '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="16" rx="1"/><rect x="13" y="4" width="8" height="7" rx="1"/><rect x="13" y="13" width="8" height="7" rx="1"/></svg>';
+  }
+  return '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="6" height="16" rx="1"/><rect x="12" y="4" width="9" height="16" rx="1"/></svg>';
+}
+
+const LAYOUT_LABELS: Record<LayoutName, string> = {
+  wide: 'Vista larga',
+  column: 'Colonna singola',
+};
+
+function syncLayoutButton(): void {
+  const button = document.querySelector<HTMLButtonElement>('[data-layout-toggle]');
+  if (!button) return;
+  const layout = getSettings().layout;
+  const next: LayoutName = layout === 'wide' ? 'column' : 'wide';
+  button.innerHTML = `${layoutIcon(layout)}<span class="o-layout-label">${LAYOUT_LABELS[layout]}</span>`;
+  button.setAttribute('aria-label', `Cambia disposizione, attuale: ${LAYOUT_LABELS[layout].toLowerCase()}`);
+  button.setAttribute('title', `Passa a: ${LAYOUT_LABELS[next]}`);
+}
+
 function slidersIcon(): string {
   return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>';
 }
@@ -117,6 +140,28 @@ function settingsPanelMarkup(): string {
       </button>
     </div>
     <div class="o-settings-body">
+      <section class="o-option" aria-labelledby="o-opt-layout">
+        <div class="o-option-head">
+          <span class="o-option-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="16" rx="1"/><rect x="13" y="4" width="8" height="16" rx="1"/></svg></span>
+          <div>
+            <h3 id="o-opt-layout">Disposizione</h3>
+            <p>Scegli tra la vista larga e la colonna singola compatta.</p>
+          </div>
+        </div>
+        <div class="o-segmented o-segmented--2">
+          <button type="button" class="o-seg-btn" data-setting="layout" data-value="wide" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="16" rx="1"/><rect x="13" y="4" width="8" height="7" rx="1"/><rect x="13" y="13" width="8" height="7" rx="1"/></svg>
+            <span class="o-seg-label">Larga</span>
+            <span class="o-seg-hint">Sfrutta tutto lo schermo</span>
+          </button>
+          <button type="button" class="o-seg-btn" data-setting="layout" data-value="column" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="6" height="16" rx="1"/><rect x="12" y="4" width="9" height="16" rx="1"/></svg>
+            <span class="o-seg-label">Colonna singola</span>
+            <span class="o-seg-hint">Compatta e centrata</span>
+          </button>
+        </div>
+      </section>
+
       <section class="o-option" aria-labelledby="o-opt-theme">
         <div class="o-option-head">
           <span class="o-option-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.8 0-.5-.2-.9-.5-1.2-.3-.4-.5-.8-.5-1.3 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-7.9-9-7.9z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7.5" r="1"/><circle cx="14.5" cy="7" r="1"/></svg></span>
@@ -243,6 +288,7 @@ function syncSettingsUI(): void {
   if (panel && trigger) {
     trigger.setAttribute('aria-expanded', String(!panel.hidden));
   }
+  syncLayoutButton();
   syncThemeButton();
 }
 
@@ -276,6 +322,9 @@ function headerMarkup(currentPath: string): string {
         ${navLinksMarkup(currentPath, 'desktop')}
       </nav>
       <div class="o-actions">
+        <button type="button" class="o-layout-btn" data-layout-toggle aria-label="Cambia disposizione">
+          ${layoutIcon(getSettings().layout)}<span class="o-layout-label">${LAYOUT_LABELS[getSettings().layout]}</span>
+        </button>
         <button type="button" class="o-settings-btn" data-settings-open aria-label="Preferenze di lettura" aria-haspopup="dialog" aria-expanded="false">
           <span class="o-aa" aria-hidden="true">Aa</span>
           <span class="o-settings-label">Testo e lettura</span>
@@ -820,6 +869,14 @@ export function startApp(): void {
 
     if (target.closest('[data-settings-reset]')) {
       resetSettings();
+      syncSettingsUI();
+      return;
+    }
+
+    const layoutButton = target.closest<HTMLButtonElement>('[data-layout-toggle]');
+    if (layoutButton) {
+      const next: LayoutName = getSettings().layout === 'wide' ? 'column' : 'wide';
+      updateSettings({ layout: next });
       syncSettingsUI();
       return;
     }
