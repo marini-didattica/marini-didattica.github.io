@@ -4437,7 +4437,7 @@ html[data-layout="column"] .o-module {
 }
 
 /* ==========================================================================
-   Subtle grid: 64px minor grid and 256px major anchors
+   Narrow subtle grid: 40px minor grid and 160px major anchors
    ========================================================================== */
 
 :root {
@@ -4454,10 +4454,16 @@ body {
     linear-gradient(var(--grid-line) 1px, transparent 1px),
     linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   background-size:
-    256px 256px,
-    256px 256px,
-    64px 64px,
-    64px 64px;
+    160px 160px,
+    160px 160px,
+    40px 40px,
+    40px 40px;
+}
+
+html[data-theme="dark"] body,
+html.dark body {
+  --grid-line: color-mix(in oklch, var(--ink) 1.6%, transparent);
+  --grid-line-strong: color-mix(in oklch, var(--ink) 2.6%, transparent);
 }
 
 .o-header {
