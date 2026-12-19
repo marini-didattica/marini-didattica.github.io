@@ -864,6 +864,15 @@ html[data-theme="sepia"] .o-dash-card {
   line-height: 1.55;
 }
 
+.o-disp-card p.o-disp-meta-line {
+  margin: -0.35rem 0 0.75rem;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.57rem;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+}
+
 .o-disp-card-links {
   display: flex;
   flex-wrap: wrap;

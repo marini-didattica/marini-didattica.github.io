@@ -470,27 +470,6 @@ function renderHome(): string {
    Class section pages & slide cards
    -------------------------------------------------------------------------- */
 
-const STAR_PATH =
-  'M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.771-.56l.882-5.14a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z';
-
-function renderToc(items: string[] | undefined): string {
-  if (!items || items.length === 0) return '';
-  const collapsible = items.length > 3;
-  const expandedHeight = `${(items.length * 1.9 + 0.5).toFixed(2)}rem`;
-  return `<div class="o-slide-toc${collapsible ? ' is-collapsible' : ''}" style="--toc-expanded-height:${expandedHeight}">
-    <div class="o-toc-head">
-      <span class="o-toc-label">Contenuto</span>
-      <span class="o-toc-count">${items.length} voci</span>
-      ${collapsible ? '<span class="o-toc-caret" aria-hidden="true">▾</span>' : ''}
-    </div>
-    <div class="o-toc-body">
-      <ul>${items.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>
-      ${collapsible ? '<span class="o-toc-fade" aria-hidden="true"></span>' : ''}
-    </div>
-    ${collapsible ? '<button type="button" class="o-toc-toggle" aria-expanded="false"><span class="o-sr-only">Espandi indice</span></button>' : ''}
-  </div>`;
-}
-
 function renderDispenseCard(slide: Slide, module: DispenseModule, section: SectionDef): string {
   const moduleUrl = dispenseModuleUrl(module.id);
   const mapUrl = dispenseMapUrl(module.id);
@@ -518,64 +497,53 @@ function renderDispenseCard(slide: Slide, module: DispenseModule, section: Secti
   </article>`;
 }
 
-function renderSlideCard(slide: Slide, section: SectionDef): string {
-  const module = dispenseModuleForHref(slide.href);
-  return module ? renderDispenseCard(slide, module, section) : renderSlide(slide);
-}
-
-function renderSlide(slide: Slide): string {
+function renderMiscCard(slide: Slide, section: SectionDef): string {
   const rating =
     typeof slide.difficulty === 'number'
       ? Math.min(5, Math.max(0, Math.round(slide.difficulty)))
       : undefined;
   const tags = slide.tags ?? [];
   const meta = slide.meta ?? [];
-  const hasFooter = rating !== undefined || tags.length > 0 || Boolean(slide.date);
-
-  const ratingHtml =
-    rating !== undefined
-      ? `<div class="o-slide-rating" role="img" aria-label="Difficoltà ${rating} su 5">
-          ${[1, 2, 3, 4, 5]
-            .map(
-              (star) => `<svg viewBox="0 0 24 24" aria-hidden="true" class="${star <= rating ? 'is-on' : ''}"><path d="${STAR_PATH}"/></svg>`,
-            )
-            .join('')}
-        </div>`
+  const isPdf = /\.pdf(?:$|[?#])/i.test(slide.href);
+  const isSimulation = /simulazione/i.test(slide.title);
+  const code = isPdf ? 'PDF' : isSimulation ? 'SIM' : 'WEB';
+  const cta = isPdf ? 'Apri PDF' : isSimulation ? 'Apri simulazione' : 'Apri risorsa';
+  const metaHtml =
+    meta.length > 0
+      ? `<p class="o-disp-meta-line">${meta
+          .map(({ label, value }) => `${escapeHtml(label)}: ${escapeHtml(value)}`)
+          .join(' · ')}</p>`
       : '';
+  const footerMeta: string[] = [];
+  if (rating !== undefined) footerMeta.push(`difficoltà ${rating}/5`);
+  if (slide.date) footerMeta.push(slide.date);
+  footerMeta.push(...tags);
 
-  return `<article class="o-slide-card">
-    <div class="o-slide-top">
-      <h2><a href="${escapeHtml(slide.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(slide.title)}</a></h2>
-      <svg class="o-slide-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+  return `<article class="o-dash-card o-disp-card" style="--hue:${section.hue}">
+    <a class="o-disp-card-main" href="${escapeHtml(slide.href)}" target="_blank" rel="noopener noreferrer">
+      <div class="o-dash-card-top">
+        <span class="o-dash-code" aria-hidden="true">${code}</span>
+        <span class="o-dash-kind">MISC</span>
+        <span class="o-dash-arrow" aria-hidden="true">↗</span>
+      </div>
+      <h3>${escapeHtml(slide.title)}</h3>
+      ${slide.description ? `<p>${escapeHtml(slide.description)}</p>` : ''}
+      ${metaHtml}
+    </a>
+    <div class="o-dash-card-foot">
+      <a class="o-dash-cta o-disp-cta" href="${escapeHtml(slide.href)}" target="_blank" rel="noopener noreferrer">${cta} →</a>
+      ${
+        footerMeta.length > 0
+          ? `<span class="o-dash-meta">${footerMeta.map((item) => `<span>[${escapeHtml(item)}]</span>`).join('')}</span>`
+          : ''
+      }
     </div>
-    ${slide.description ? `<p class="o-slide-desc">${escapeHtml(slide.description)}</p>` : ''}
-    ${
-      meta.length > 0
-        ? `<dl class="o-slide-meta">${meta
-            .map(
-              ({ label, value }) =>
-                `<div><dt>${escapeHtml(label)}:</dt><dd>${escapeHtml(value)}</dd></div>`,
-            )
-            .join('')}</dl>`
-        : ''
-    }
-    ${renderToc(slide.toc)}
-    ${
-      hasFooter
-        ? `<footer class="o-slide-footer">
-            <div class="o-slide-footer-left">
-              ${ratingHtml}
-              ${slide.date ? `<span class="o-slide-date">${escapeHtml(slide.date)}</span>` : ''}
-            </div>
-            ${
-              tags.length > 0
-                ? `<ul class="o-slide-tags">${tags.map((tag) => `<li>${escapeHtml(tag)}</li>`).join('')}</ul>`
-                : ''
-            }
-          </footer>`
-        : ''
-    }
   </article>`;
+}
+
+function renderSlideCard(slide: Slide, section: SectionDef): string {
+  const module = dispenseModuleForHref(slide.href);
+  return module ? renderDispenseCard(slide, module, section) : renderMiscCard(slide, section);
 }
 
 function renderSection(section: SectionDef): string {
@@ -839,18 +807,6 @@ export function startApp(): void {
   document.addEventListener('click', (event) => {
     const target = event.target instanceof Element ? event.target : null;
     if (!target) return;
-
-    const tocToggle = target.closest<HTMLButtonElement>('.o-toc-toggle');
-    if (tocToggle) {
-      const toc = tocToggle.closest<HTMLElement>('.o-slide-toc');
-      if (!toc) return;
-      const expanded = !toc.classList.contains('is-expanded');
-      toc.classList.toggle('is-expanded', expanded);
-      tocToggle.setAttribute('aria-expanded', String(expanded));
-      const label = tocToggle.querySelector<HTMLElement>('.o-sr-only');
-      if (label) label.textContent = expanded ? 'Comprimi indice' : 'Espandi indice';
-      return;
-    }
 
     if (target.closest('[data-settings-open]')) {
       openSettingsPanel();

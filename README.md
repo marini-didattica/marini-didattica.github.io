@@ -17,6 +17,9 @@ conceptual-map (reduced) view:
 - module: `https://dispense.didattica.mattia-marini.com/<track>/<deck>/`
 - map: `https://dispense.didattica.mattia-marini.com/<track>/<deck>/mappa/`
 
+Remaining non-dispense cards (PDFs, simulations and other extra files) use the
+same landing-card style with a `MISC` indicator and open the original file.
+
 The module index mirrored from the dispense content build lives in
 `src/data/dispense.ts`.
 
