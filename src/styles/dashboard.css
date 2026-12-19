@@ -417,9 +417,10 @@ html[data-theme="sepia"] .o-dash-card {
   margin-top: 0.78rem;
   padding-top: 0.62rem;
   border-top: 1px solid var(--border);
+  --toc-preview-height: calc(4.5rem * var(--reader-scale));
 }
 
-.o-slide-toc summary {
+.o-toc-head {
   display: flex;
   align-items: center;
   gap: 0.45rem;
@@ -428,16 +429,16 @@ html[data-theme="sepia"] .o-dash-card {
   font-size: 0.58rem;
   font-weight: 700;
   letter-spacing: 0.08em;
+  line-height: 1.2;
   text-transform: uppercase;
+}
+
+.o-slide-toc.is-collapsible .o-toc-head,
+.o-slide-toc.is-collapsible .o-toc-body {
   cursor: pointer;
-  list-style: none;
 }
 
-.o-slide-toc summary::-webkit-details-marker {
-  display: none;
-}
-
-.o-slide-toc summary:hover {
+.o-slide-toc.is-collapsible:hover .o-toc-head {
   color: var(--sec-ink, var(--cyan));
 }
 
@@ -454,17 +455,32 @@ html[data-theme="sepia"] .o-dash-card {
   transition: transform 150ms ease;
 }
 
-.o-slide-toc[open] .o-toc-caret {
+.o-slide-toc.is-expanded .o-toc-caret {
   transform: rotate(180deg);
+}
+
+.o-toc-body {
+  position: relative;
+  margin-top: 0.5rem;
 }
 
 .o-slide-toc ul {
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
-  margin: 0.5rem 0 0;
+  max-height: var(--toc-preview-height);
+  margin: 0;
   padding: 0;
+  overflow: hidden;
   list-style: none;
+}
+
+.o-slide-toc:not(.is-collapsible) ul {
+  max-height: none;
+}
+
+.o-slide-toc.is-expanded ul {
+  max-height: calc(var(--toc-expanded-height, 20rem) * var(--reader-scale));
 }
 
 .o-slide-toc li {
@@ -486,6 +502,56 @@ html[data-theme="sepia"] .o-dash-card {
   content: "";
   opacity: 0.75;
   transform: rotate(45deg);
+}
+
+.o-toc-fade {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2.4rem;
+  background: linear-gradient(to bottom, transparent, var(--panel) 86%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 140ms ease;
+}
+
+.o-slide-card:hover .o-toc-fade {
+  background: linear-gradient(to bottom, transparent, var(--panel-2) 86%);
+}
+
+.o-slide-toc.is-collapsible:not(.is-expanded) .o-toc-fade {
+  opacity: 1;
+}
+
+.o-toc-toggle {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.o-toc-toggle:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+.o-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
 .o-slide-footer {

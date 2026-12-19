@@ -469,15 +469,20 @@ const STAR_PATH =
 
 function renderToc(items: string[] | undefined): string {
   if (!items || items.length === 0) return '';
-  const open = items.length <= 3 ? ' open' : '';
-  return `<details class="o-slide-toc"${open}>
-    <summary>
+  const collapsible = items.length > 3;
+  const expandedHeight = `${(items.length * 1.9 + 0.5).toFixed(2)}rem`;
+  return `<div class="o-slide-toc${collapsible ? ' is-collapsible' : ''}" style="--toc-expanded-height:${expandedHeight}">
+    <div class="o-toc-head">
       <span class="o-toc-label">Contenuto</span>
       <span class="o-toc-count">${items.length} voci</span>
-      <span class="o-toc-caret" aria-hidden="true">▾</span>
-    </summary>
-    <ul>${items.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>
-  </details>`;
+      ${collapsible ? '<span class="o-toc-caret" aria-hidden="true">▾</span>' : ''}
+    </div>
+    <div class="o-toc-body">
+      <ul>${items.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>
+      ${collapsible ? '<span class="o-toc-fade" aria-hidden="true"></span>' : ''}
+    </div>
+    ${collapsible ? '<button type="button" class="o-toc-toggle" aria-expanded="false"><span class="o-sr-only">Espandi indice</span></button>' : ''}
+  </div>`;
 }
 
 function renderSlide(slide: Slide): string {
@@ -796,6 +801,18 @@ export function startApp(): void {
   document.addEventListener('click', (event) => {
     const target = event.target instanceof Element ? event.target : null;
     if (!target) return;
+
+    const tocToggle = target.closest<HTMLButtonElement>('.o-toc-toggle');
+    if (tocToggle) {
+      const toc = tocToggle.closest<HTMLElement>('.o-slide-toc');
+      if (!toc) return;
+      const expanded = !toc.classList.contains('is-expanded');
+      toc.classList.toggle('is-expanded', expanded);
+      tocToggle.setAttribute('aria-expanded', String(expanded));
+      const label = tocToggle.querySelector<HTMLElement>('.o-sr-only');
+      if (label) label.textContent = expanded ? 'Comprimi indice' : 'Espandi indice';
+      return;
+    }
 
     if (target.closest('[data-settings-open]')) {
       openSettingsPanel();

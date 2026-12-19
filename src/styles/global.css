@@ -3384,7 +3384,7 @@ html[data-theme="dark"] .o-callout {
 
 :root {
   --font-reading: var(--font-body);
-  --reader-scale: 1;
+  --reader-scale: 1.08;
   --reading-leading: 1.78;
   --reading-letter: normal;
   --reading-word: 0em;
@@ -3405,19 +3405,19 @@ html[data-font="system"] {
 }
 
 html[data-size="1"] {
-  --reader-scale: 0.94;
+  --reader-scale: 1.02;
 }
 
 html[data-size="2"] {
-  --reader-scale: 1;
+  --reader-scale: 1.08;
 }
 
 html[data-size="3"] {
-  --reader-scale: 1.12;
+  --reader-scale: 1.2;
 }
 
 html[data-size="4"] {
-  --reader-scale: 1.26;
+  --reader-scale: 1.34;
 }
 
 html[data-spacing="normal"] {
@@ -4437,7 +4437,7 @@ html[data-layout="column"] .o-module {
 }
 
 /* ==========================================================================
-   Grid rhythm: 32px layout unit, 96px minor grid and 384px major anchors
+   Subtle grid: 64px minor grid and 256px major anchors
    ========================================================================== */
 
 :root {
@@ -4446,18 +4446,18 @@ html[data-layout="column"] .o-module {
 }
 
 body {
-  --grid-line: color-mix(in oklch, var(--ink) 4.5%, transparent);
-  --grid-line-strong: color-mix(in oklch, var(--ink) 9%, transparent);
+  --grid-line: color-mix(in oklch, var(--ink) 2.2%, transparent);
+  --grid-line-strong: color-mix(in oklch, var(--ink) 3.4%, transparent);
   background-image:
     linear-gradient(var(--grid-line-strong) 1px, transparent 1px),
     linear-gradient(90deg, var(--grid-line-strong) 1px, transparent 1px),
     linear-gradient(var(--grid-line) 1px, transparent 1px),
     linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   background-size:
-    384px 384px,
-    384px 384px,
-    96px 96px,
-    96px 96px;
+    256px 256px,
+    256px 256px,
+    64px 64px,
+    64px 64px;
 }
 
 .o-header {
