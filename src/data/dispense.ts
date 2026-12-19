@@ -29,7 +29,7 @@ export const DISPENSE_MODULES: DispenseModule[] = [
     "track": "prime",
     "order": 1,
     "hasSections": true,
-    "hasMap": false,
+    "hasMap": true,
     "stats": {
       "sections": 5,
       "details": 21,
@@ -43,7 +43,7 @@ export const DISPENSE_MODULES: DispenseModule[] = [
     "track": "prime",
     "order": 2,
     "hasSections": true,
-    "hasMap": false,
+    "hasMap": true,
     "stats": {
       "sections": 3,
       "details": 11,
@@ -71,7 +71,7 @@ export const DISPENSE_MODULES: DispenseModule[] = [
     "track": "prime",
     "order": 4,
     "hasSections": true,
-    "hasMap": false,
+    "hasMap": true,
     "stats": {
       "sections": 6,
       "details": 32,
@@ -85,7 +85,7 @@ export const DISPENSE_MODULES: DispenseModule[] = [
     "track": "seconde",
     "order": 1,
     "hasSections": true,
-    "hasMap": false,
+    "hasMap": true,
     "stats": {
       "sections": 7,
       "details": 42,
@@ -99,7 +99,7 @@ export const DISPENSE_MODULES: DispenseModule[] = [
     "track": "seconde",
     "order": 2,
     "hasSections": true,
-    "hasMap": false,
+    "hasMap": true,
     "stats": {
       "sections": 4,
       "details": 21,
@@ -113,7 +113,7 @@ export const DISPENSE_MODULES: DispenseModule[] = [
     "track": "seconde",
     "order": 3,
     "hasSections": true,
-    "hasMap": false,
+    "hasMap": true,
     "stats": {
       "sections": 6,
       "details": 28,
@@ -127,7 +127,7 @@ export const DISPENSE_MODULES: DispenseModule[] = [
     "track": "seconde",
     "order": 4,
     "hasSections": true,
-    "hasMap": false,
+    "hasMap": true,
     "stats": {
       "sections": 6,
       "details": 32,
@@ -141,7 +141,7 @@ export const DISPENSE_MODULES: DispenseModule[] = [
     "track": "seconde",
     "order": 5,
     "hasSections": true,
-    "hasMap": false,
+    "hasMap": true,
     "stats": {
       "sections": 6,
       "details": 17,
@@ -155,7 +155,7 @@ export const DISPENSE_MODULES: DispenseModule[] = [
     "track": "olimpiadi",
     "order": 1,
     "hasSections": true,
-    "hasMap": false,
+    "hasMap": true,
     "stats": {
       "sections": 4,
       "details": 12,
@@ -169,7 +169,7 @@ export const DISPENSE_MODULES: DispenseModule[] = [
     "track": "olimpiadi",
     "order": 2,
     "hasSections": true,
-    "hasMap": false,
+    "hasMap": true,
     "stats": {
       "sections": 5,
       "details": 17,
@@ -183,7 +183,7 @@ export const DISPENSE_MODULES: DispenseModule[] = [
     "track": "extra",
     "order": 1,
     "hasSections": true,
-    "hasMap": false,
+    "hasMap": true,
     "stats": {
       "sections": 4,
       "details": 11,
