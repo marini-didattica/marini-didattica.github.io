@@ -40,7 +40,7 @@ html[data-layout="column"] .o-module {
 }
 
 .o-slide-grid {
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
 }
 
 /* Primary button: theme-aware outline/fill instead of the old offset shadow */

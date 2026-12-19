@@ -834,3 +834,75 @@ html[data-theme="sepia"] .o-dash-card {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Dispense module cards (landing-page card style) */
+
+.o-disp-card {
+  grid-column: auto;
+}
+
+.o-disp-card-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  color: inherit;
+  text-decoration: none;
+}
+
+.o-disp-card .o-dash-card-top {
+  margin-bottom: 0.65rem;
+}
+
+.o-disp-card h3 {
+  margin-bottom: 0.35rem;
+  font-size: clamp(1.08rem, 1.5vw, 1.3rem);
+}
+
+.o-disp-card p {
+  margin-bottom: 0.8rem;
+  font-size: calc(0.84rem * var(--reader-scale));
+  line-height: 1.55;
+}
+
+.o-disp-card-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.7rem;
+}
+
+.o-disp-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.32rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: var(--panel-2);
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 0.57rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  transition:
+    border-color 140ms ease,
+    background 140ms ease,
+    color 140ms ease;
+}
+
+.o-disp-link:hover,
+.o-disp-link:focus-visible {
+  border-color: color-mix(in oklch, var(--card) 52%, var(--border));
+  background: var(--card-soft);
+  color: var(--card-ink);
+}
+
+.o-disp-cta {
+  text-decoration: none;
+  transition: color 140ms ease;
+}
+
+.o-disp-cta:hover {
+  color: var(--card-ink);
+}

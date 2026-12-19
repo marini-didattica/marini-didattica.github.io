@@ -19,6 +19,12 @@ import {
   type Settings,
   type ThemeName,
 } from './lib/settings';
+import {
+  dispenseMapUrl,
+  dispenseModuleForHref,
+  dispenseModuleUrl,
+  type DispenseModule,
+} from './data/dispense';
 
 function escapeHtml(value: string): string {
   return String(value)
@@ -485,6 +491,38 @@ function renderToc(items: string[] | undefined): string {
   </div>`;
 }
 
+function renderDispenseCard(slide: Slide, module: DispenseModule, section: SectionDef): string {
+  const moduleUrl = dispenseModuleUrl(module.id);
+  const mapUrl = dispenseMapUrl(module.id);
+  const stats = module.hasSections
+    ? `<span>[${module.stats.sections} sezioni]</span><span>[${module.stats.details} schede]</span><span>[${module.stats.readTime} min]</span>`
+    : '<span>[in preparazione]</span>';
+  return `<article class="o-dash-card o-disp-card" style="--hue:${section.hue}">
+    <a class="o-disp-card-main" href="${escapeHtml(moduleUrl)}" target="_blank" rel="noopener noreferrer">
+      <div class="o-dash-card-top">
+        <span class="o-dash-code" aria-hidden="true">MOD.${String(module.order).padStart(2, '0')}</span>
+        <span class="o-dash-kind">DISPENSA</span>
+        <span class="o-dash-arrow" aria-hidden="true">↗</span>
+      </div>
+      <h3>${escapeHtml(module.title)}</h3>
+      <p>${escapeHtml(module.summary)}</p>
+    </a>
+    <div class="o-disp-card-links">
+      <a class="o-disp-link" href="${escapeHtml(slide.href)}" target="_blank" rel="noopener noreferrer">Slide legacy ↗</a>
+      <a class="o-disp-link" href="${escapeHtml(mapUrl)}" target="_blank" rel="noopener noreferrer">Mappa ↗</a>
+    </div>
+    <div class="o-dash-card-foot">
+      <a class="o-dash-cta o-disp-cta" href="${escapeHtml(moduleUrl)}" target="_blank" rel="noopener noreferrer">Apri dispensa →</a>
+      <span class="o-dash-meta">${stats}</span>
+    </div>
+  </article>`;
+}
+
+function renderSlideCard(slide: Slide, section: SectionDef): string {
+  const module = dispenseModuleForHref(slide.href);
+  return module ? renderDispenseCard(slide, module, section) : renderSlide(slide);
+}
+
 function renderSlide(slide: Slide): string {
   const rating =
     typeof slide.difficulty === 'number'
@@ -554,11 +592,11 @@ function renderSection(section: SectionDef): string {
         <div><dt>TOTALE</dt><dd>${String(total).padStart(2, '0')}</dd></div>
       </dl>
     </header>
-    <div class="o-slide-grid">${section.lessons.map(renderSlide).join('')}</div>
+    <div class="o-slide-grid">${section.lessons.map((slide) => renderSlideCard(slide, section)).join('')}</div>
     ${
       section.extra.length > 0
         ? `<div class="o-dash-separator"><span>Extra</span></div>
-           <div class="o-slide-grid">${section.extra.map(renderSlide).join('')}</div>`
+           <div class="o-slide-grid">${section.extra.map((slide) => renderSlideCard(slide, section)).join('')}</div>`
         : ''
     }
     <nav class="o-end" aria-label="Fine pagina">

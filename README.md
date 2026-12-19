@@ -6,8 +6,19 @@ TypeScript single-page application in the didattica.mattia-marini look.
 Routes:
 
 - `/` — index of classes and material
-- `/prime`, `/seconde`, `/olimpiadi` — slide decks and extra material
+- `/prime`, `/seconde`, `/olimpiadi` — dispense module cards and extra material
 - `/area-riservata/` — access code form forwarded to the materiale site
+
+Lesson cards whose Slidev deck has a matching dispense module are replaced by
+dispense module cards styled like the landing-page cards. Each card opens the
+module on the dispense site and keeps links to the legacy slides and to the
+conceptual-map (reduced) view:
+
+- module: `https://dispense.didattica.mattia-marini.com/<track>/<deck>/`
+- map: `https://dispense.didattica.mattia-marini.com/<track>/<deck>/mappa/`
+
+The module index mirrored from the dispense content build lives in
+`src/data/dispense.ts`.
 
 ## Development
 

@@ -387,7 +387,7 @@ export const SECTION_DEFS: SectionDef[] = [
     title: 'Classi prime',
     eyebrow: 'Materiale didattico',
     description:
-      'Slides, materiali e link dedicati alle classi prime. Clicca una scheda per aprire le slide.',
+      'Slide, dispense, mappe e materiali per le classi prime. Clicca una scheda per aprire dispensa, mappa o slide.',
     summary: 'Slide e materiali per le classi prime.',
     hue: 200,
     lessons: primeLessons,
@@ -399,7 +399,7 @@ export const SECTION_DEFS: SectionDef[] = [
     title: 'Classi seconde',
     eyebrow: 'Materiale didattico',
     description:
-      'Slides, materiali e link dedicati alle classi seconde. Clicca una scheda per aprire le slide.',
+      'Slide, dispense, mappe e materiali per le classi seconde. Clicca una scheda per aprire dispensa, mappa o slide.',
     summary: 'Slide e materiali per le classi seconde.',
     hue: 150,
     lessons: secondeLessons,
@@ -411,7 +411,7 @@ export const SECTION_DEFS: SectionDef[] = [
     title: 'Olimpiadi',
     eyebrow: 'Materiale didattico',
     description:
-      "Slides, materiali e link dedicati all'allenamento per le Olimpiadi Italiane di Informatica. Clicca una scheda per aprire le slide.",
+      "Slide, dispense, mappe e materiali per l'allenamento alle Olimpiadi Italiane di Informatica. Clicca una scheda per aprire dispensa, mappa o slide.",
     summary: "Slide e materiali per l'allenamento olimpico.",
     hue: 45,
     lessons: olimpiadiLessons,
