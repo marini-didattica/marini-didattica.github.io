@@ -487,7 +487,7 @@ function renderDispenseCard(slide: Slide, module: DispenseModule, section: Secti
       <p>${escapeHtml(module.summary)}</p>
     </a>
     <div class="o-disp-card-links">
-      <a class="o-disp-link" href="${escapeHtml(slide.href)}" target="_blank" rel="noopener noreferrer">Slide legacy ↗</a>
+      <a class="o-disp-link" href="${escapeHtml(slide.href)}" target="_blank" rel="noopener noreferrer">Versione legacy ↗</a>
       <a class="o-disp-link" href="${escapeHtml(mapUrl)}" target="_blank" rel="noopener noreferrer">Mappa ↗</a>
     </div>
     <div class="o-dash-card-foot">
@@ -530,6 +530,9 @@ function renderMiscCard(slide: Slide, section: SectionDef): string {
       ${slide.description ? `<p>${escapeHtml(slide.description)}</p>` : ''}
       ${metaHtml}
     </a>
+    <div class="o-disp-card-links">
+      <a class="o-disp-link" href="${escapeHtml(slide.href)}" target="_blank" rel="noopener noreferrer">Versione legacy ↗</a>
+    </div>
     <div class="o-dash-card-foot">
       <a class="o-dash-cta o-disp-cta" href="${escapeHtml(slide.href)}" target="_blank" rel="noopener noreferrer">${cta} →</a>
       ${

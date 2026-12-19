@@ -39,15 +39,15 @@ export const DISPENSE_MODULES: DispenseModule[] = [
   {
     "id": "prime/2-esercizi-python",
     "title": "Esercizi Python",
-    "summary": "Raccolta di esercizi introduttivi su variabili, cicli, stringhe e liste.",
+    "summary": "Una raccolta di esercizi introduttivi su condizioni, cicli, liste e ricerca, con testo e soluzione.",
     "track": "prime",
     "order": 2,
-    "hasSections": false,
+    "hasSections": true,
     "hasMap": false,
     "stats": {
-      "sections": 0,
-      "details": 0,
-      "readTime": 1
+      "sections": 3,
+      "details": 11,
+      "readTime": 5
     }
   },
   {
@@ -60,8 +60,8 @@ export const DISPENSE_MODULES: DispenseModule[] = [
     "hasMap": true,
     "stats": {
       "sections": 6,
-      "details": 27,
-      "readTime": 18
+      "details": 28,
+      "readTime": 19
     }
   },
   {
@@ -74,7 +74,7 @@ export const DISPENSE_MODULES: DispenseModule[] = [
     "hasMap": false,
     "stats": {
       "sections": 6,
-      "details": 31,
+      "details": 32,
       "readTime": 13
     }
   },
@@ -87,23 +87,23 @@ export const DISPENSE_MODULES: DispenseModule[] = [
     "hasSections": true,
     "hasMap": false,
     "stats": {
-      "sections": 6,
-      "details": 22,
-      "readTime": 14
+      "sections": 7,
+      "details": 42,
+      "readTime": 20
     }
   },
   {
     "id": "seconde/2-esercizi-python",
     "title": "Esercizi Python",
-    "summary": "Esercizi su liste e stringhe: scansione, ricerca e costruzione.",
+    "summary": "Esercizi introduttivi e completi su liste e stringhe: scansione, ricerca e costruzione, con testo e soluzione.",
     "track": "seconde",
     "order": 2,
-    "hasSections": false,
+    "hasSections": true,
     "hasMap": false,
     "stats": {
-      "sections": 0,
-      "details": 0,
-      "readTime": 1
+      "sections": 4,
+      "details": 21,
+      "readTime": 11
     }
   },
   {
@@ -116,8 +116,8 @@ export const DISPENSE_MODULES: DispenseModule[] = [
     "hasMap": false,
     "stats": {
       "sections": 6,
-      "details": 27,
-      "readTime": 16
+      "details": 28,
+      "readTime": 17
     }
   },
   {
@@ -130,22 +130,22 @@ export const DISPENSE_MODULES: DispenseModule[] = [
     "hasMap": false,
     "stats": {
       "sections": 6,
-      "details": 31,
+      "details": 32,
       "readTime": 13
     }
   },
   {
     "id": "seconde/5-esercizi-avanzati",
     "title": "Esercizi avanzati",
-    "summary": "Un programma completo: simulazione di una battaglia Pokémon.",
+    "summary": "Un programma completo: simula una battaglia Pokémon con generazione casuale, turni, danni e barre della vita in ASCII.",
     "track": "seconde",
     "order": 5,
-    "hasSections": false,
+    "hasSections": true,
     "hasMap": false,
     "stats": {
-      "sections": 0,
-      "details": 0,
-      "readTime": 1
+      "sections": 6,
+      "details": 17,
+      "readTime": 6
     }
   },
   {
