@@ -427,10 +427,6 @@ const DASH_HERO_SVG = `<svg class="o-schema-svg" viewBox="0 0 480 360" role="img
 </svg>`;
 
 function renderHome(): string {
-  const lessonsTotal = SECTION_DEFS.reduce((sum, section) => sum + section.lessons.length, 0);
-  const extraTotal = SECTION_DEFS.reduce((sum, section) => sum + section.extra.length, 0);
-  const total = lessonsTotal + extraTotal;
-
   const cards = DASHBOARD_CARDS.map((card) => {
     const kind = card.slug ? 'SEZIONE' : card.external ? 'ARCHIVIO' : 'RISERVATO';
     const attrs = card.external
@@ -453,33 +449,13 @@ function renderHome(): string {
     </a>`;
   }).join('');
 
-  return `<main id="contenuto" class="o-home o-dash-home">
-    <section class="o-hero o-dash-hero">
-      <div class="o-hero-copy">
-        <p class="o-eyebrow"><span aria-hidden="true">//</span> Materiale didattico · a.s. ${escapeHtml(A_S)}</p>
-        <h1>Tutto il <span class="o-hl">materiale.</span></h1>
-        <p class="o-hero-sub">${escapeHtml(SITE_DESCRIPTION)}</p>
-        <div class="o-hero-actions">
-          <a href="#sezioni" class="o-btn-primary"><span aria-hidden="true">▸</span> Esplora le sezioni</a>
-          <span class="o-hero-note">slide · dispense · esercizi · area riservata</span>
-        </div>
-      </div>
-      <div class="o-schema">${DASH_HERO_SVG}</div>
-    </section>
-
-    <dl class="o-readouts" aria-label="Il materiale in numeri">
-      <div><dt>CLASSI</dt><dd>${String(SECTION_DEFS.length).padStart(2, '0')}</dd></div>
-      <div><dt>LEZIONI</dt><dd>${String(lessonsTotal).padStart(2, '0')}</dd></div>
-      <div><dt>MATERIALI EXTRA</dt><dd>${String(extraTotal).padStart(2, '0')}</dd></div>
-      <div><dt>TOTALE</dt><dd>${String(total).padStart(2, '0')}</dd></div>
-    </dl>
-
-    <div id="sezioni" class="o-tracks o-dash-sections">
+  return `<main id="contenuto" class="o-home m-home">
+    <div id="sezioni" class="o-tracks m-home-tracks">
       <div class="o-tracks-head">
-        <h2>Indice del materiale</h2>
-        <span class="o-tracks-code">scegli una sezione o un accesso</span>
+        <h1 class="m-home-title">Tutto il materiale</h1>
+        <span class="o-tracks-code">a.s. ${escapeHtml(A_S)} · scegli una sezione o un accesso</span>
       </div>
-      <div class="o-dash-grid">${cards}</div>
+      <div class="o-dash-grid m-home-grid">${cards}</div>
     </div>
   </main>`;
 }

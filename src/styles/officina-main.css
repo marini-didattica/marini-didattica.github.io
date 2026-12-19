@@ -1,0 +1,113 @@
+/* ==========================================================================
+   Main site (marini-didattica.github.io) — Officina 3.0 polish
+   ========================================================================== */
+
+.m-home {
+  max-width: 100rem;
+  padding-top: clamp(1.8rem, 3vw, 2.6rem);
+}
+
+.m-home-tracks {
+  padding-top: 0;
+}
+
+.m-home .o-tracks-head {
+  margin-bottom: 1rem;
+}
+
+.m-home-title {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+/* Primary button: theme-aware outline/fill instead of the old offset shadow */
+.o-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 2.5rem;
+  padding: 0.55rem 1rem;
+  border: 1px solid color-mix(in oklch, var(--cyan) 58%, var(--border));
+  border-radius: 4px;
+  background: color-mix(in oklch, var(--cyan) 12%, var(--panel));
+  color: var(--cyan);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  text-decoration: none;
+  text-transform: none;
+  cursor: pointer;
+  box-shadow: none;
+  transition:
+    background 140ms ease,
+    color 140ms ease,
+    border-color 140ms ease;
+}
+
+.o-btn-primary:hover {
+  border-color: var(--cyan);
+  background: var(--cyan);
+  color: var(--bg);
+  box-shadow: none;
+  filter: none;
+  transform: none;
+}
+
+.o-btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.o-end {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+/* Header: three-column grid keeps the centre navigation perfectly centred */
+.o-header-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.o-brand {
+  grid-column: 1;
+  justify-self: start;
+  min-width: 0;
+}
+
+.o-dash-nav {
+  grid-column: 2;
+  justify-self: center;
+  margin-inline: 0;
+}
+
+.o-actions {
+  grid-column: 3;
+  justify-self: end;
+  margin-left: 0;
+  min-width: 0;
+}
+
+@media (max-width: 1180px) {
+  .o-header-inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .o-actions {
+    grid-column: 2;
+  }
+}
