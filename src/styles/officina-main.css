@@ -3,7 +3,6 @@
    ========================================================================== */
 
 .m-home {
-  max-width: 100rem;
   padding-top: clamp(1.8rem, 3vw, 2.6rem);
 }
 
@@ -25,26 +24,23 @@
   line-height: 1.15;
 }
 
-/* Layout toggle: wide (full screen) vs single centred column (previous site) */
-html[data-layout="column"] .o-header-inner,
-html[data-layout="column"] .m-home,
-html[data-layout="column"] .o-module,
-html[data-layout="column"] .o-footer-inner {
+/* Fixed compact centred layout for pages; the navbar keeps the full-width
+   3.0 look on every viewport. */
+.m-home,
+.o-footer-inner {
+  max-width: 72rem;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+/* Matches the specificity of the shared column-mode rule so the compact
+   width wins without constraining the header. */
+html[data-layout="column"] .o-module {
   max-width: 72rem;
 }
 
-html[data-layout="column"] .m-home-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-html[data-layout="column"] .o-slide-grid {
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
-}
-
-@media (max-width: 700px) {
-  html[data-layout="column"] .m-home-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
+.o-slide-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
 }
 
 /* Primary button: theme-aware outline/fill instead of the old offset shadow */

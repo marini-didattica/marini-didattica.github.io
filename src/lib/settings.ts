@@ -3,7 +3,6 @@ export type FontName = 'officina' | 'atkinson' | 'dyslexic' | 'system';
 export type SizeName = 1 | 2 | 3 | 4;
 export type SpacingName = 'normal' | 'wide' | 'extra';
 export type AlignName = 'left' | 'justify';
-export type LayoutName = 'wide' | 'column';
 
 export interface Settings {
   theme: ThemeName;
@@ -11,7 +10,6 @@ export interface Settings {
   size: SizeName;
   spacing: SpacingName;
   align: AlignName;
-  layout: LayoutName;
 }
 
 export const STORAGE_KEY = 'officina3-settings';
@@ -22,7 +20,6 @@ export const DEFAULTS: Settings = {
   size: 2,
   spacing: 'normal',
   align: 'left',
-  layout: 'wide',
 };
 
 const THEMES: ThemeName[] = ['light', 'sepia', 'dark'];
@@ -30,7 +27,6 @@ const FONTS: FontName[] = ['officina', 'atkinson', 'dyslexic', 'system'];
 const SIZES: SizeName[] = [1, 2, 3, 4];
 const SPACINGS: SpacingName[] = ['normal', 'wide', 'extra'];
 const ALIGNS: AlignName[] = ['left', 'justify'];
-const LAYOUTS: LayoutName[] = ['wide', 'column'];
 
 function loadSettings(): Settings {
   try {
@@ -49,9 +45,6 @@ function loadSettings(): Settings {
       align: ALIGNS.includes(parsed.align as AlignName)
         ? (parsed.align as AlignName)
         : DEFAULTS.align,
-      layout: LAYOUTS.includes(parsed.layout as LayoutName)
-        ? (parsed.layout as LayoutName)
-        : DEFAULTS.layout,
     };
   } catch {
     return { ...DEFAULTS };
@@ -68,7 +61,6 @@ export function applySettings(value: Settings): void {
   html.dataset.size = String(value.size);
   html.dataset.spacing = value.spacing;
   html.dataset.align = value.align;
-  html.dataset.layout = value.layout;
   html.classList.toggle('dark', value.theme === 'dark');
   html.style.colorScheme = value.theme === 'dark' ? 'dark' : 'light';
 }
