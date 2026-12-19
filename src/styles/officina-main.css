@@ -133,3 +133,92 @@ html[data-layout="column"] .o-slide-grid {
     grid-column: 2;
   }
 }
+
+/* Font preference consistency */
+html[data-font="atkinson"] {
+  --font-reading: "Atkinson Hyperlegible", var(--font-body);
+  --font-body: "Atkinson Hyperlegible", "Archivo Variable", sans-serif;
+  --font-display: "Atkinson Hyperlegible", "Sora Variable", sans-serif;
+  --font-sans: "Atkinson Hyperlegible", "Archivo Variable", sans-serif;
+}
+
+html[data-font="dyslexic"] {
+  --font-reading: "OpenDyslexic", "Atkinson Hyperlegible", sans-serif;
+  --font-body: "OpenDyslexic", "Atkinson Hyperlegible", sans-serif;
+  --font-display: "OpenDyslexic", "Atkinson Hyperlegible", sans-serif;
+  --font-sans: "OpenDyslexic", "Atkinson Hyperlegible", sans-serif;
+}
+
+html[data-font="system"] {
+  --font-reading: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+html[data-font="atkinson"] .o-header,
+html[data-font="dyslexic"] .o-header,
+html[data-font="system"] .o-header {
+  font-family: var(--font-reading);
+}
+
+html[data-font="atkinson"] .o-header :where(a, button, small, strong, span),
+html[data-font="dyslexic"] .o-header :where(a, button, small, strong, span),
+html[data-font="system"] .o-header :where(a, button, small, strong, span) {
+  font-family: inherit;
+}
+
+html[data-font="atkinson"] :where(button, input, select, textarea, .o-btn-primary, .o-kicker, .o-back, .o-card-code, .o-card-state, .o-card-meta, .o-stats dt, .o-tracks-code, .o-sheet-kicker, .o-lead-tag),
+html[data-font="dyslexic"] :where(button, input, select, textarea, .o-btn-primary, .o-kicker, .o-back, .o-card-code, .o-card-state, .o-card-meta, .o-stats dt, .o-tracks-code, .o-sheet-kicker, .o-lead-tag),
+html[data-font="system"] :where(button, input, select, textarea, .o-btn-primary, .o-kicker, .o-back, .o-card-code, .o-card-state, .o-card-meta, .o-stats dt, .o-tracks-code, .o-sheet-kicker, .o-lead-tag) {
+  font-family: var(--font-reading);
+  letter-spacing: 0.01em;
+}
+
+html[data-font="atkinson"] .o-settings-panel,
+html[data-font="dyslexic"] .o-settings-panel,
+html[data-font="system"] .o-settings-panel {
+  font-family: var(--font-reading);
+}
+
+html[data-font="atkinson"] .o-layout-btn,
+html[data-font="dyslexic"] .o-layout-btn,
+html[data-font="system"] .o-layout-btn {
+  font-family: var(--font-reading);
+  letter-spacing: 0.01em;
+}
+
+/* Reading preferences: wrap long labels instead of overflowing */
+.o-settings-panel {
+  width: min(30rem, calc(100vw - 1.5rem));
+}
+
+.o-segmented,
+.o-segmented > * {
+  min-width: 0;
+}
+
+.o-seg-btn {
+  min-width: 0;
+  height: auto;
+  padding-right: 0.28rem;
+  padding-left: 0.28rem;
+}
+
+.o-seg-label,
+.o-seg-hint {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  hyphens: auto;
+  text-align: center;
+  line-height: 1.25;
+}
+
+.o-seg-label {
+  font-size: 0.68rem;
+}
+
+.o-seg-hint {
+  font-size: 0.55rem;
+}
