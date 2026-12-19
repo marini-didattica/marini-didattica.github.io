@@ -101,7 +101,7 @@ html[data-layout="column"] .o-module {
   left: 0;
   height: 1px;
   background: var(--border);
-  box-shadow: 0 0 0 4px var(--bg);
+  box-shadow: 0 0 0 6px var(--bg);
   content: "";
   pointer-events: none;
 }

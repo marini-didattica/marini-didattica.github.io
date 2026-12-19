@@ -4437,7 +4437,7 @@ html[data-layout="column"] .o-module {
 }
 
 /* ==========================================================================
-   Grid rhythm: 32px layout unit, 160px minor grid and 640px major anchors
+   Grid rhythm: 32px layout unit, 96px minor grid and 384px major anchors
    ========================================================================== */
 
 :root {
@@ -4454,10 +4454,10 @@ body {
     linear-gradient(var(--grid-line) 1px, transparent 1px),
     linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   background-size:
-    640px 640px,
-    640px 640px,
-    160px 160px,
-    160px 160px;
+    384px 384px,
+    384px 384px,
+    96px 96px,
+    96px 96px;
 }
 
 .o-header {
@@ -4485,7 +4485,7 @@ body {
   left: 0;
   height: 1px;
   background: var(--border);
-  box-shadow: 0 0 0 4px var(--bg);
+  box-shadow: 0 0 0 6px var(--bg);
   content: "";
   pointer-events: none;
 }
@@ -4505,7 +4505,7 @@ body {
   left: 0;
   height: 1px;
   background: var(--border);
-  box-shadow: 0 0 0 4px var(--bg);
+  box-shadow: 0 0 0 6px var(--bg);
   content: "";
   pointer-events: none;
 }
