@@ -784,10 +784,10 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
           "kind": "section",
           "summary": "Una funzione è un blocco di codice con un nome, che possiamo eseguire (chiamare) ogni volta che serve. Serve a scrivere un calcolo una volta sola e riusarlo tutte le volte che vogliamo.",
           "points": [
-            "Funzione come ricetta: la scriviamo una volta, poi la usiamo quando serve.",
-            "Modello mentale: input → funzione → output.",
-            "Chi usa la funzione deve sapere solo cosa entra e cosa esce, non come funziona dentro.",
-            "Ogni volta che un pezzo di codice compare più di una volta, dovrebbe diventare una funzione."
+            "Rimuovere duplicazione di codice: lo stesso calcolo si scrive una volta sola.",
+            "Introdurre logica centralizzata: se la formula cambia, si corregge in un solo punto.",
+            "Introdurre modularità e riusabilità: ogni funzione è un pezzo indipendente che si può richiamare più volte.",
+            "Introdurre astrazione e semplificazione del codice: chi legge vede input e output senza perdersi nei dettagli."
           ],
           "children": [
             {
@@ -837,17 +837,24 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
               "title": "Il modello input → funzione → output",
               "kind": "topic",
               "summary": "Una funzione si comporta come una scatola:",
-              "points": [
-                "input: i dati che diamo alla funzione quando la chiamiamo;",
-                "funzione: le istruzioni che elaborano quei dati;",
-                "output: il risultato che la funzione ci restituisce.",
-                "`len` riceve una sequenza e restituisce la sua lunghezza;",
-                "`int` riceve del testo e restituisce un numero;"
-              ],
-              "codes": [
+              "children": [
                 {
-                  "lang": "text",
-                  "code": "input  ─────▶  FUNZIONE  ─────▶  output\n (argomenti)                       (valore di ritorno)"
+                  "id": "prime-4-funzioni-python--perche-servono-le-funzioni--b2-c1-la-funzione-come-scatola-input-elaborazione-outp",
+                  "label": "La funzione come scatola: input, elaborazione, output",
+                  "title": "La funzione come scatola: input, elaborazione, output",
+                  "kind": "concept",
+                  "summary": "Una funzione si comporta come una scatola:",
+                  "points": [
+                    "input: i dati che diamo alla funzione quando la chiamiamo;",
+                    "funzione: le istruzioni che elaborano quei dati;",
+                    "output: il risultato che la funzione ci restituisce."
+                  ],
+                  "codes": [
+                    {
+                      "lang": "text",
+                      "code": "input  ─────▶  FUNZIONE  ─────▶  output\n (argomenti)                       (valore di ritorno)"
+                    }
+                  ]
                 }
               ]
             },
@@ -856,22 +863,10 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
               "label": "Perché conviene usarle",
               "title": "Perché conviene usarle",
               "kind": "topic",
-              "summary": "Evitano le ripetizioni: un solo posto da correggere. Danno un nome alle idee: `calcola_media(voti)` si legge come l'enunciato. Isolano la complessità: per usarla basta conoscere input e output. Semplificano i test: si prova la funzione una volta, non ogni copia. Permettono di riusarla: anche in un altro programma. Rendono il `main` leggibile: poche righe che raccontano la storia.",
+              "summary": "In sintesi: usare le funzioni conviene perché la logica si scrive una volta, si corregge in un unico punto e si riusa in più programmi. Ogni funzione ha un nome che dice cosa fa; il codice diventa più astratto, più corto e più facile da leggere.",
               "children": [
                 {
-                  "id": "prime-4-funzioni-python--perche-servono-le-funzioni--b3-c1-i-vantaggi",
-                  "label": "I vantaggi",
-                  "title": "I vantaggi",
-                  "kind": "concept",
-                  "summary": "Evitano le ripetizioni: un solo posto da correggere. Danno un nome alle idee: `calcola_media(voti)` si legge come l'enunciato. Isolano la complessità: per usarla basta conoscere input e output. Semplificano i test: si prova la funzione una volta, non ogni copia. Permettono di riusarla: anche in un altro programma. Rendono il `main` leggibile: poche righe che raccontano la storia.",
-                  "points": [
-                    "Evitano le ripetizioni: un solo posto da correggere.",
-                    "Danno un nome alle idee: `calcola_media(voti)` si legge come l'enunciato.",
-                    "Isolano la complessità: per usarla basta conoscere input e output."
-                  ]
-                },
-                {
-                  "id": "prime-4-funzioni-python--perche-servono-le-funzioni--b3-c2-un-esempio-concreto",
+                  "id": "prime-4-funzioni-python--perche-servono-le-funzioni--b3-c1-un-esempio-concreto",
                   "label": "Un esempio concreto",
                   "title": "Un esempio concreto",
                   "kind": "concept",
@@ -1154,7 +1149,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
           "label": "Return: l'output della funzione",
           "title": "Return: l'output della funzione",
           "kind": "section",
-          "summary": "`return` è il modo in cui una funzione restituisce un risultato a chi l'ha chiamata ed è l' output del modello input → funzione → output.",
+          "summary": "`return` è la parola chiave che consegna il risultato di una funzione a chi l'ha chiamata ed è l' output del modello input → funzione → output.",
           "points": [
             "Il valore restituito sostituisce la chiamata a funzione.",
             "`print` mostra un valore, `return` lo consegna: solo così possiamo riusarlo, salvarlo o passarlo.",
@@ -1163,31 +1158,106 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
           ],
           "children": [
             {
-              "id": "return-e-print",
-              "label": "Return e print",
-              "title": "Return e print",
+              "id": "la-keyword-return",
+              "label": "La keyword `return`",
+              "title": "La keyword `return`",
               "kind": "topic",
-              "summary": "Il valore prodotto da `somma(2, 3)` sostituisce la chiamata:",
+              "summary": "`return` può essere scritto in due forme:",
+              "points": [
+                "`return espressione` valuta l'espressione e la restituisce come risultato della chiamata.",
+                "Il valore restituito sostituisce la chiamata: `x = somma(2, 3)` assegna `5` a `x`; dentro un'altra espressione `somma(2, 3) * 2` usa `5`.",
+                "`return` termina subito la funzione: tutte le istruzioni successive non vengono eseguite.",
+                "Dopo un `return` non serve un `else`, perché il resto del blocco è già escluso.",
+                "Una funzione può contenere più `return`, per esempio in rami diversi di un `if`: viene usato il primo che si incontra."
+              ],
+              "codes": [
+                {
+                  "lang": "python",
+                  "code": "return espressione   # restituisce il valore dell'espressione\nreturn               # restituisce None"
+                }
+              ],
               "children": [
                 {
-                  "id": "prime-4-funzioni-python--return-loutput-della-funzione--b1-c1-il-valore-sostituisce-la-chiamata",
-                  "label": "Il valore sostituisce la chiamata",
-                  "title": "Il valore sostituisce la chiamata",
+                  "id": "prime-4-funzioni-python--return-loutput-della-funzione--b1-c1-return-termina-subito-la-funzione",
+                  "label": "return termina subito la funzione",
+                  "title": "return termina subito la funzione",
                   "kind": "concept",
-                  "summary": "Il valore prodotto da `somma(2, 3)` sostituisce la chiamata:",
+                  "summary": "Quando Python incontra `return`, esce immediatamente dalla funzione:",
+                  "points": [
+                    "non serve un `else` dopo un `return`;",
+                    "il codice dopo il `return` non viene eseguito;",
+                    "i controlli precoci rendono la funzione più leggibile."
+                  ],
                   "codes": [
                     {
                       "lang": "python",
-                      "code": "def somma(a, b):\n    return a + b\n\nrisultato = somma(2, 3)\nprint(risultato)      # 5"
+                      "code": "def classifica(voto):\n    if voto < 6:\n        return \"insufficiente\"\n    if voto < 8:\n        return \"sufficiente\"\n    return \"ottimo\"\n\nprint(classifica(5))    # insufficiente\nprint(classifica(7))    # sufficiente\nprint(classifica(9))    # ottimo"
                     }
                   ]
                 },
                 {
-                  "id": "prime-4-funzioni-python--return-loutput-della-funzione--b1-c2-solo-print",
+                  "id": "prime-4-funzioni-python--return-loutput-della-funzione--b1-c2-return-all-interno-di-un-ciclo",
+                  "label": "return all'interno di un ciclo",
+                  "title": "return all'interno di un ciclo",
+                  "kind": "concept",
+                  "summary": "`return valore` interrompe subito il ciclo e la funzione appena trova il primo negativo; se il ciclo finisce senza trovarlo, si arriva a `return None`.",
+                  "codes": [
+                    {
+                      "lang": "python",
+                      "code": "def primo_negativo(lista):\n    for valore in lista:\n        if valore < 0:\n            return valore\n    return None\n\nprint(primo_negativo([4, -2, 8]))   # -2\nprint(primo_negativo([4, 2, 8]))    # None"
+                    }
+                  ]
+                },
+                {
+                  "id": "prime-4-funzioni-python--return-loutput-della-funzione--b1-c3-quando-manca-un-ritorno-esplicito",
+                  "label": "Quando manca un ritorno esplicito",
+                  "title": "Quando manca un ritorno esplicito",
+                  "kind": "concept",
+                  "summary": "In Python ogni funzione restituisce qualcosa. Se manca `return`, il risultato è `None`:",
+                  "points": [
+                    "`None` è un valore speciale che significa \"niente\";",
+                    "le funzioni che stampano soltanto sono spesso chiamate procedure;",
+                    "le funzioni che calcolano usano `return`."
+                  ],
+                  "codes": [
+                    {
+                      "lang": "python",
+                      "code": "def saluta(nome):\n    print(\"Ciao\", nome)\n\nrisultato = saluta(\"Ada\")\nprint(risultato)"
+                    }
+                  ]
+                },
+                {
+                  "id": "prime-4-funzioni-python--return-loutput-della-funzione--b1-c4-segnalare-non-trovato-con-none",
+                  "label": "Segnalare «non trovato» con None",
+                  "title": "Segnalare «non trovato» con None",
+                  "kind": "concept",
+                  "summary": "Un uso frequente di `None` è indicare che il risultato non esiste:",
+                  "codes": [
+                    {
+                      "lang": "python",
+                      "code": "def trova_indice(lista, cercato):\n    for i in range(len(lista)):\n        if lista[i] == cercato:\n            return i\n    return None\n\nprint(trova_indice([4, 8, 15], 8))     # 1\nprint(trova_indice([4, 8, 15], 99))    # None"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "return-vs-print",
+              "label": "Return vs print",
+              "title": "Return vs print",
+              "kind": "topic",
+              "summary": "`print` e `return` fanno due cose diverse:",
+              "points": [
+                "`print` mostra un valore sullo schermo, ma non lo consegna al programma: una funzione che usa solo `print` restituisce `None`.",
+                "`return` consegna il valore a chi ha chiamato la funzione, così possiamo salvarlo, riusarlo o passarlo a un'altra funzione."
+              ],
+              "children": [
+                {
+                  "id": "prime-4-funzioni-python--return-loutput-della-funzione--b2-c1-solo-print",
                   "label": "Solo print",
                   "title": "Solo print",
                   "kind": "concept",
-                  "summary": "Esempio di codice di riferimento.",
+                  "summary": "`print(a + b)` mostra `5`, ma non restituisce niente: `x` vale `None`.",
                   "codes": [
                     {
                       "lang": "python",
@@ -1196,11 +1266,11 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                   ]
                 },
                 {
-                  "id": "prime-4-funzioni-python--return-loutput-della-funzione--b1-c3-con-return",
+                  "id": "prime-4-funzioni-python--return-loutput-della-funzione--b2-c2-con-return",
                   "label": "Con return",
                   "title": "Con return",
                   "kind": "concept",
-                  "summary": "`print` mostra un valore sullo schermo, ma non lo consegna al programma. `return` consegna il valore a chi ha chiamato la funzione: solo così possiamo riusarlo, salvarlo o passarlo a un'altra funzione.",
+                  "summary": "Solo con `return` il valore arriva a chi ha chiamato la funzione e può essere salvato in `y`.",
                   "codes": [
                     {
                       "lang": "python",
@@ -1211,70 +1281,19 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
               ]
             },
             {
-              "id": "none-e-casi-senza-risultato",
-              "label": "None e casi senza risultato",
-              "title": "None e casi senza risultato",
+              "id": "restituire-più-valori",
+              "label": "Restituire più valori",
+              "title": "Restituire più valori",
               "kind": "topic",
-              "summary": "In Python ogni funzione restituisce qualcosa. Se manca `return`, il risultato è `None`:",
-              "points": [
-                "`None` è un valore speciale che significa \"niente\";",
-                "le funzioni che stampano soltanto sono spesso chiamate procedure;",
-                "le funzioni che calcolano usano `return`."
-              ],
+              "summary": "`return` può restituire più valori separati da virgole: in realtà restituisce una tupla.",
               "codes": [
-                {
-                  "lang": "python",
-                  "code": "def saluta(nome):\n    print(\"Ciao\", nome)\n\nrisultato = saluta(\"Ada\")\nprint(risultato)"
-                }
-              ],
-              "children": [
-                {
-                  "id": "prime-4-funzioni-python--return-loutput-della-funzione--b2-c1-la-ricerca-dell-indice",
-                  "label": "La ricerca dell'indice",
-                  "title": "La ricerca dell'indice",
-                  "kind": "concept",
-                  "summary": "Un uso frequente di `None` è indicare che il risultato non esiste:",
-                  "codes": [
-                    {
-                      "lang": "python",
-                      "code": "def trova_indice(lista, cercato):\n    for i in range(len(lista)):\n        if lista[i] == cercato:\n            return i\n    return None\n\nprint(trova_indice([4, 8, 15], 8))     # 1\nprint(trova_indice([4, 8, 15], 99))    # None"
-                    }
-                  ]
-                },
-                {
-                  "id": "prime-4-funzioni-python--return-loutput-della-funzione--b2-c2-controllare-il-risultato",
-                  "label": "Controllare il risultato",
-                  "title": "Controllare il risultato",
-                  "kind": "concept",
-                  "summary": "Chi chiama la funzione deve controllare il risultato:",
-                  "codes": [
-                    {
-                      "lang": "python",
-                      "code": "posizione = trova_indice([4, 8, 15], 99)\nif posizione is None:\n    print(\"Non trovato\")"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "id": "uscita-anticipata-e-valori-multipli",
-              "label": "Uscita anticipata e valori multipli",
-              "title": "Uscita anticipata e valori multipli",
-              "kind": "topic",
-              "summary": "Quando Python incontra `return`, esce immediatamente dalla funzione:",
-              "points": [
-                "non serve un `else` dopo un `return`;",
-                "il codice dopo il `return` non viene eseguito;",
-                "i controlli precoci rendono la funzione più leggibile."
-              ],
-              "codes": [
-                {
-                  "lang": "python",
-                  "code": "def classifica(voto):\n    if voto < 6:\n        return \"insufficiente\"\n    if voto < 8:\n        return \"sufficiente\"\n    return \"ottimo\"\n\nprint(classifica(5))    # insufficiente\nprint(classifica(7))    # sufficiente\nprint(classifica(9))    # ottimo"
-                },
                 {
                   "lang": "python",
                   "code": "def minimo_e_massimo(lista):\n    minimo = lista[0]\n    massimo = lista[0]\n    for valore in lista:\n        if valore < minimo:\n            minimo = valore\n        if valore > massimo:\n            massimo = valore\n    return minimo, massimo\n\nbasso, alto = minimo_e_massimo([3, 7, 2, 9])\nprint(basso)    # 2\nprint(alto)     # 9"
+                },
+                {
+                  "lang": "python",
+                  "code": "risultato = minimo_e_massimo([3, 7, 2, 9])\nprint(risultato)    # (2, 9)"
                 }
               ]
             },
@@ -1309,7 +1328,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
           "label": "Annotazioni di tipo",
           "title": "Annotazioni di tipo",
           "kind": "section",
-          "summary": "Le annotazioni di tipo ( type annotations ) documentano che tipo di dati una funzione si aspetta e che tipo restituisce. Sono suggerimenti, non obblighi: Python resta a tipizzazione dinamica.",
+          "summary": "Le annotazioni di tipo ( type annotations ) documentano che tipo di dati una funzione si aspetta e che tipo restituisce. Sono suggerimenti, non obblighi.",
           "points": [
             "`parametro: tipo` nella definizione descrive l'input; `-> tipo` descrive l'output.",
             "Documentano l'interfaccia, aiutano l'editor e permettono controlli con strumenti come `mypy`.",
@@ -1346,7 +1365,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                   "label": "Perché usarle",
                   "title": "Perché usarle",
                   "kind": "concept",
-                  "summary": "Documentano l'interfaccia: chi legge sa subito cosa passare e cosa aspettarsi. Aiutano l'editor: completamento automatico e suggerimenti migliori. Permettono controlli automatici con strumenti come `mypy`. Fanno emergere gli errori prima di eseguire il programma. Non cambiano il codice: Python resta a tipizzazione dinamica.",
+                  "summary": "Documentano l'interfaccia: chi legge sa subito cosa passare e cosa aspettarsi. Aiutano l'editor: completamento automatico e suggerimenti migliori. Permettono controlli automatici con strumenti come `mypy`. Fanno emergere gli errori prima di eseguire il programma. Non cambiano il codice: restano solo annotazioni.",
                   "points": [
                     "Documentano l'interfaccia: chi legge sa subito cosa passare e cosa aspettarsi.",
                     "Aiutano l'editor: completamento automatico e suggerimenti migliori.",
@@ -3102,759 +3121,6 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
       }
     ]
   },
-  "seconde/3-python-idiomatico": {
-    "il-ciclo-for-e-il-for-each": [
-      {
-        "id": "seconde-3-python-idiomatico--il-ciclo-for-e-il-for-each",
-        "title": "Il ciclo for e il for each",
-        "root": {
-          "id": "seconde-3-python-idiomatico--il-ciclo-for-e-il-for-each--root",
-          "label": "Il ciclo for e il for each",
-          "title": "Il ciclo for e il for each",
-          "kind": "section",
-          "summary": "Python offre due modi principali per scorrere una sequenza: il `for` con `range()` per ripetere un numero noto di volte e il `for each` per leggere direttamente i valori. Negli esercizi precedenti abbiamo usato volutamente una sintassi povera per capire meglio le motivazioni per utilizzare Python idiomatico.",
-          "points": [
-            "`for i in range(n)` ripete un blocco un numero noto di volte; il limite finale è escluso.",
-            "`for valore in lista` scorre direttamente gli elementi, quando l'indice non serve.",
-            "L'indice resta necessario per modificare in place, confrontare elementi vicini o accedere a posizioni speculari.",
-            "\"Idiomatico\" non significa \"sempre più corto\": significa usare la sintassi che esprime meglio l'operazione."
-          ],
-          "children": [
-            {
-              "id": "il-ciclo-for",
-              "label": "Il ciclo `for`",
-              "title": "Il ciclo `for`",
-              "kind": "topic",
-              "summary": "Il `for` si usa quando sai quante volte ripetere un blocco o quando ti serve l'indice. I valori che la variabile assume sono prodotti da `range()`:",
-              "codes": [
-                {
-                  "lang": "python",
-                  "code": "for i in range(5):\n    print(i)      # Output: 0 1 2 3 4"
-                }
-              ],
-              "children": [
-                {
-                  "id": "seconde-3-python-idiomatico--il-ciclo-for-e-il-for-each--b1-c1-confronto-tra-while-e-for",
-                  "label": "Confronto tra while e for",
-                  "title": "Confronto tra while e for",
-                  "kind": "concept",
-                  "summary": "Le due versioni stampano `0 1 2 3 4`. Con il `for` inizializzazione, condizione e aggiornamento sono racchiusi in una sola riga: usalo quando sai quante volte ripetere.",
-                  "codes": [
-                    {
-                      "lang": "python",
-                      "code": "# Con while\ni = 0\nwhile i < 5:\n    print(i)\n    i = i + 1\n\n# Con for\nfor i in range(5):\n    print(i)"
-                    }
-                  ]
-                },
-                {
-                  "id": "seconde-3-python-idiomatico--il-ciclo-for-e-il-for-each--b1-c2-varianti-di-range",
-                  "label": "Varianti di range()",
-                  "title": "Varianti di range()",
-                  "kind": "concept",
-                  "summary": "`range` può ricevere inizio, fine (esclusa) e passo: se il passo è negativo si conta all'indietro.",
-                  "codes": [
-                    {
-                      "lang": "python",
-                      "code": "range(fine)                 # 1 parametro: da 0 a fine esclusa\nrange(inizio, fine)         # 2 parametri: da inizio a fine esclusa\nrange(inizio, fine, passo)  # 3 parametri: avanza di passo"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "id": "il-for-each",
-              "label": "Il `for each`",
-              "title": "Il `for each`",
-              "kind": "topic",
-              "summary": "Python permette di scorrere direttamente gli elementi di una sequenza:",
-              "points": [
-                "Non serve `range()`.",
-                "Non serve `len()`.",
-                "Non serve `lista[i]`.",
-                "Il nome della variabile è libero: possiamo usare `x`, `voto`, `nome`."
-              ],
-              "codes": [
-                {
-                  "lang": "python",
-                  "code": "lista = [10, 20, 30]\n\nfor valore in lista:\n    print(valore)"
-                }
-              ],
-              "children": [
-                {
-                  "id": "seconde-3-python-idiomatico--il-ciclo-for-e-il-for-each--b2-c1-confronto-diretto",
-                  "label": "Confronto diretto",
-                  "title": "Confronto diretto",
-                  "kind": "concept",
-                  "summary": "Le due versioni stampano la stessa cosa. La seconda dice esattamente quello che vogliamo: per ogni valore della lista, stampalo.",
-                  "codes": [
-                    {
-                      "lang": "python",
-                      "code": "# Con l'indice\nfor i in range(len(lista)):\n    print(lista[i])\n\n# Con il for each\nfor valore in lista:\n    print(valore)"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "id": "quando-il-for-each-non-basta",
-              "label": "Quando il `for each` non basta",
-              "title": "Quando il `for each` non basta",
-              "kind": "topic",
-              "summary": "Il `for each` è comodo quando ci serve solo il valore di ogni elemento. Ma in alcuni problemi l'indice è parte della soluzione:",
-              "points": [
-                "dobbiamo modificare la lista nella posizione corrente;",
-                "dobbiamo confrontare elementi vicini;",
-                "dobbiamo guardare l'elemento \"speculare\" rispetto alla fine.",
-                "dobbiamo scambiare `v[i]` con `v[j]`;",
-                "per scrivere nella lista serve una posizione, non solo il valore;"
-              ],
-              "codes": [
-                {
-                  "lang": "python",
-                  "code": "v = [1, 2, 3, 4, 5]\n\nfor i in range(len(v) // 2):\n    j = len(v) - 1 - i\n    temp = v[i]\n    v[i] = v[j]\n    v[j] = temp\n\nprint(v)   # [5, 4, 3, 2, 1]"
-                },
-                {
-                  "lang": "python",
-                  "code": "s = \"anna\"\n\npalindroma = True\nfor i in range(len(s) // 2):\n    if s[i] != s[len(s) - 1 - i]:\n        palindroma = False\n\nprint(palindroma)   # True"
-                }
-              ]
-            },
-            {
-              "id": "riepilogo",
-              "label": "Riepilogo",
-              "title": "Riepilogo",
-              "kind": "topic",
-              "summary": "`for valore in sequenza:` scorre direttamente i valori. È la scelta migliore quando l'indice non serve. Evita `range(len(...))` e `lista[i]`, quindi riduce gli errori. Il `for i in range(...)` resta la scelta giusta per: modificare gli elementi in place; confrontare elementi vicini; accedere a posizioni speculari (palindroma, inversione).",
-              "points": [
-                "`for valore in sequenza:` scorre direttamente i valori.",
-                "È la scelta migliore quando l'indice non serve.",
-                "Evita `range(len(...))` e `lista[i]`, quindi riduce gli errori.",
-                "Il `for i in range(...)` resta la scelta giusta per: modificare gli elementi in place;",
-                "confrontare elementi vicini;"
-              ]
-            }
-          ]
-        }
-      }
-    ],
-    "enumerare-indice-e-valore-con-enumerate": [
-      {
-        "id": "seconde-3-python-idiomatico--enumerare-indice-e-valore-con-enumerate",
-        "title": "Enumerare indice e valore con enumerate",
-        "root": {
-          "id": "seconde-3-python-idiomatico--enumerare-indice-e-valore-con-enumerate--root",
-          "label": "Enumerare indice e valore con enumerate",
-          "title": "Enumerare indice e valore con enumerate",
-          "kind": "section",
-          "summary": "Quando servono insieme posizione e valore, `enumerate` restituisce a ogni giro una coppia `(indice, valore)` che si può spacchettare in due variabili.",
-          "points": [
-            "`for i, valore in enumerate(sequenza)` dà indice e valore in un colpo solo.",
-            "`start=x` fa partire il conteggio da `x`, anziché da zero.",
-            "Serve per numerare, trovare posizioni, modificare in place e fermarsi alla prima occorrenza.",
-            "Se l'indice non serve davvero, il `for each` resta più semplice."
-          ],
-          "children": [
-            {
-              "id": "quando-servono-indice-e-valore",
-              "label": "Quando servono indice e valore",
-              "title": "Quando servono indice e valore",
-              "kind": "topic",
-              "summary": "A volte non basta il valore: ci serve anche dove si trova. Per esempio, dato `nomi = [\"Ada\", \"Luca\", \"Sara\"]`, vogliamo stampare:",
-              "codes": [
-                {
-                  "lang": "text",
-                  "code": "1 Ada\n2 Luca\n3 Sara"
-                }
-              ]
-            },
-            {
-              "id": "sintassi-di-enumerate",
-              "label": "Sintassi di `enumerate`",
-              "title": "Sintassi di `enumerate`",
-              "kind": "topic",
-              "summary": "`enumerate(nomi)` produce, a ogni giro, una coppia:",
-              "points": [
-                "`i` riceve l'indice;",
-                "`nome` riceve il valore: i nomi delle variabili sono liberi."
-              ],
-              "codes": [
-                {
-                  "lang": "python",
-                  "code": "nomi = [\"Ada\", \"Luca\", \"Sara\"]\n\nfor i, nome in enumerate(nomi):\n    print(i, nome)"
-                }
-              ],
-              "children": [
-                {
-                  "id": "seconde-3-python-idiomatico--enumerare-indice-e-valore-con-enumerate--b2-c1-confronto-diretto",
-                  "label": "Confronto diretto",
-                  "title": "Confronto diretto",
-                  "kind": "concept",
-                  "summary": "`enumerate` è la sintassi idiomatica quando il problema richiede sia la posizione sia il contenuto.",
-                  "codes": [
-                    {
-                      "lang": "python",
-                      "code": "# Solo indice: poi serve lista[i]\nfor i in range(len(nomi)):\n    print(i, nomi[i])\n\n# Solo valore: manca l'indice\nfor nome in nomi:\n    print(nome)\n\n# Indice e valore: enumerate\nfor i, nome in enumerate(nomi):\n    print(i, nome)"
-                    }
-                  ]
-                },
-                {
-                  "id": "seconde-3-python-idiomatico--enumerare-indice-e-valore-con-enumerate--b2-c2-il-parametro-start",
-                  "label": "Il parametro start",
-                  "title": "Il parametro start",
-                  "kind": "concept",
-                  "summary": "`enumerate` accetta il parametro opzionale `start`: dice da quale numero far partire il conteggio. Il valore predefinito è `0`.",
-                  "codes": [
-                    {
-                      "lang": "python",
-                      "code": "nomi = [\"Ada\", \"Luca\", \"Sara\"]\n\nfor posizione, nome in enumerate(nomi, start=1):\n    print(posizione, nome)"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "id": "esempi",
-              "label": "Esempi",
-              "title": "Esempi",
-              "kind": "topic",
-              "summary": "Anche una stringa è una sequenza: `enumerate` funziona allo stesso modo.",
-              "points": [
-                "`valore` per decidere se l'elemento va cambiato;",
-                "`i` per scrivere nella posizione giusta.",
-                "`break` interrompe il ciclo appena troviamo il valore.",
-                "`enumerate` fornisce l'indice senza doverlo gestire a mano.",
-                "La variabile `trovato` distingue \"trovato\" da \"finito il ciclo senza trovarlo\"."
-              ],
-              "codes": [
-                {
-                  "lang": "python",
-                  "code": "# Non idiomatico\nnomi = [\"Ada\", \"Luca\", \"Sara\"]\n\nfor i in range(len(nomi)):\n    print(i + 1, nomi[i])\n\n# Idiomatico\nnomi = [\"Ada\", \"Luca\", \"Sara\"]\n\nfor posizione, nome in enumerate(nomi, start=1):\n    print(posizione, nome)"
-                },
-                {
-                  "lang": "python",
-                  "code": "for i, c in enumerate(\"ciao\"):\n    print(i, c)"
-                }
-              ]
-            },
-            {
-              "id": "riepilogo-1",
-              "label": "Riepilogo",
-              "title": "Riepilogo",
-              "kind": "topic",
-              "summary": "`for i, valore in enumerate(sequenza):` dà indice e valore a ogni giro. `start=x` fa partire il conteggio da `x`, anziché da zero. È la scelta giusta quando servono entrambi: numerare gli elementi; trovare posizioni; modificare in place; fermarsi alla prima occorrenza. Il `for each` resta meglio quando l'indice non serve davvero.",
-              "points": [
-                "`for i, valore in enumerate(sequenza):` dà indice e valore a ogni giro.",
-                "`start=x` fa partire il conteggio da `x`, anziché da zero.",
-                "È la scelta giusta quando servono entrambi: numerare gli elementi;",
-                "trovare posizioni;",
-                "modificare in place;"
-              ]
-            }
-          ]
-        }
-      }
-    ],
-    "funzioni-integrate-sorted-min-max-e-key": [
-      {
-        "id": "seconde-3-python-idiomatico--funzioni-integrate-sorted-min-max-e-key--1",
-        "title": "Funzioni integrate: sorted, min, max e key · 1/2",
-        "root": {
-          "id": "seconde-3-python-idiomatico--funzioni-integrate-sorted-min-max-e-key--1--root",
-          "label": "Funzioni integrate: sorted, min, max e key · 1/2",
-          "title": "Funzioni integrate: sorted, min, max e key · 1/2",
-          "kind": "section",
-          "summary": "Python offre funzioni già pronte per minimo, massimo, somma e ordinamento: non sono scorciatoie da evitare, ma il modo normale di scrivere questi programmi in Python. Anche l'operatore `in` è uno strumento pronto per verificare l'appartenenza.",
-          "points": [
-            "`min`, `max`, `sum` e `sorted` sono funzioni pure: non modificano l'originale.",
-            "`sorted(v)` crea una nuova lista ordinata; `v.sort()` modifica la lista sul posto e restituisce `None`.",
-            "`reverse=True` ordina dal più grande al più piccolo; `key=...` ordina o seleziona secondo un criterio.",
-            "`x in sequenza` e `x not in sequenza` verificano se un elemento è presente."
-          ],
-          "children": [
-            {
-              "id": "sum",
-              "label": "`sum()`",
-              "title": "`sum()`",
-              "kind": "topic",
-              "summary": "`sum(sequenza)` restituisce la somma di tutti gli elementi; la media è la somma divisa per il numero di elementi. Su una lista vuota restituisce `0`.",
-              "codes": [
-                {
-                  "lang": "python",
-                  "code": "voti = [7, 4, 9, 6]\n\nprint(sum(voti))                 # 26\nprint(sum(voti) / len(voti))     # 6.5"
-                },
-                {
-                  "lang": "python",
-                  "code": "print(sum([1, 2, 3], 10))        # 16"
-                }
-              ]
-            },
-            {
-              "id": "min-e-max",
-              "label": "`min()` e `max()`",
-              "title": "`min()` e `max()`",
-              "kind": "topic",
-              "summary": "`min(sequenza)` restituisce l'elemento più piccolo, `max(sequenza)` il più grande. Entrambi accettano anche più argomenti separati: `max(3, 7, 2)` vale `7`.",
-              "codes": [
-                {
-                  "lang": "python",
-                  "code": "lista = [3, 7, 2, 9, 5]\n\nprint(min(lista))   # 2\nprint(max(lista))   # 9"
-                },
-                {
-                  "lang": "python",
-                  "code": "parole = [\"programma\", \"re\", \"casa\", \"sole\"]\n\nprint(min(parole, key=len))   # \"re\"\nprint(max(parole, key=len))   # \"programma\""
-                }
-              ]
-            },
-            {
-              "id": "lreverse",
-              "label": "`l.reverse()`",
-              "title": "`l.reverse()`",
-              "kind": "topic",
-              "summary": "`lista.reverse()` inverte la lista sul posto e restituisce `None`.",
-              "codes": [
-                {
-                  "lang": "python",
-                  "code": "v = [1, 2, 3, 4, 5]\n\nv.reverse()\n\nprint(v)   # [5, 4, 3, 2, 1]"
-                },
-                {
-                  "lang": "python",
-                  "code": "v = [1, 2, 3]\n\nprint(v.reverse())   # None\nprint(v)             # [3, 2, 1]"
-                }
-              ]
-            }
-          ]
-        }
-      },
-      {
-        "id": "seconde-3-python-idiomatico--funzioni-integrate-sorted-min-max-e-key--2",
-        "title": "Funzioni integrate: sorted, min, max e key · 2/2",
-        "root": {
-          "id": "seconde-3-python-idiomatico--funzioni-integrate-sorted-min-max-e-key--2--root",
-          "label": "Funzioni integrate: sorted, min, max e key · 2/2",
-          "title": "Funzioni integrate: sorted, min, max e key · 2/2",
-          "kind": "section",
-          "summary": "Python offre funzioni già pronte per minimo, massimo, somma e ordinamento: non sono scorciatoie da evitare, ma il modo normale di scrivere questi programmi in Python. Anche l'operatore `in` è uno strumento pronto per verificare l'appartenenza.",
-          "points": [
-            "`min`, `max`, `sum` e `sorted` sono funzioni pure: non modificano l'originale.",
-            "`sorted(v)` crea una nuova lista ordinata; `v.sort()` modifica la lista sul posto e restituisce `None`.",
-            "`reverse=True` ordina dal più grande al più piccolo; `key=...` ordina o seleziona secondo un criterio.",
-            "`x in sequenza` e `x not in sequenza` verificano se un elemento è presente."
-          ],
-          "children": [
-            {
-              "id": "sort-e-sorted",
-              "label": "`sort()` e `sorted()`",
-              "title": "`sort()` e `sorted()`",
-              "kind": "topic",
-              "summary": "`sorted(sequenza)` restituisce una nuova lista ordinata; `lista.sort()` modifica la lista sul posto e restituisce `None`.",
-              "points": [
-                "`reverse` — parametro opzionale di tipo `bool`, predefinito `False`: se `True` ordina dal più grande al più piccolo.",
-                "`key` — parametro opzionale di tipo funzione, predefinito `None`: funzione applicata a ogni elemento per ottenere il valore su cui confrontare (es. `len`, `abs`)."
-              ],
-              "codes": [
-                {
-                  "lang": "python",
-                  "code": "voti = [8, 6, 9, 7]\n\nordinati = sorted(voti)\nprint(ordinati)   # [6, 7, 8, 9]\nprint(voti)       # [8, 6, 9, 7]\n\nvoti.sort()\nprint(voti)       # [6, 7, 8, 9]"
-                },
-                {
-                  "lang": "python",
-                  "code": "voti = [8, 6, 9, 7]\n\nprint(sorted(voti, reverse=True))   # [9, 8, 7, 6]\n\nparole = [\"programma\", \"re\", \"casa\", \"sole\"]\nprint(sorted(parole, key=len))      # ['re', 'casa', 'sole', 'programma']"
-                }
-              ]
-            },
-            {
-              "id": "operatore-in",
-              "label": "Operatore `in`",
-              "title": "Operatore `in`",
-              "kind": "topic",
-              "summary": "`x in sequenza` restituisce `True` se `x` compare almeno una volta nella sequenza, `False` altrimenti.",
-              "codes": [
-                {
-                  "lang": "python",
-                  "code": "lista = [4, 8, 15, 16, 23, 42]\n\nprint(15 in lista)   # True\nprint(7 in lista)    # False"
-                },
-                {
-                  "lang": "python",
-                  "code": "print(\"a\" in \"casa\")      # True\nprint(\"z\" not in \"casa\")  # True"
-                }
-              ]
-            }
-          ]
-        }
-      }
-    ],
-    "f-string-costruire-testo-leggibile": [
-      {
-        "id": "seconde-3-python-idiomatico--f-string-costruire-testo-leggibile--1",
-        "title": "f-string: costruire testo leggibile · 1/2",
-        "root": {
-          "id": "seconde-3-python-idiomatico--f-string-costruire-testo-leggibile--1--root",
-          "label": "f-string: costruire testo leggibile · 1/2",
-          "title": "f-string: costruire testo leggibile · 1/2",
-          "kind": "section",
-          "summary": "Una f-string è una stringa preceduta da `f` in cui le espressioni tra graffe vengono sostituite con il loro valore, senza concatenazioni né `str()`.",
-          "points": [
-            "`f\"...\"` attiva le sostituzioni; `{espressione}` inserisce il valore dell'espressione.",
-            "`{valore:.2f}` formatta i numeri con due decimali; `.1%` formatta le percentuali.",
-            "` 5`, `^10` gestiscono larghezza e allineamento.",
-            "`{{` e `}}` producono graffe letterali."
-          ],
-          "children": [
-            {
-              "id": "costruire-frasi-con-i-valori",
-              "label": "Costruire frasi con i valori",
-              "title": "Costruire frasi con i valori",
-              "kind": "topic",
-              "summary": "Vogliamo stampare una frase che contiene dei valori:",
-              "children": [
-                {
-                  "id": "seconde-3-python-idiomatico--f-string-costruire-testo-leggibile--1--b1-c1-il-problema-della-concatenazione",
-                  "label": "Il problema della concatenazione",
-                  "title": "Il problema della concatenazione",
-                  "kind": "concept",
-                  "summary": "Vogliamo stampare una frase che contiene dei valori:",
-                  "codes": [
-                    {
-                      "lang": "python",
-                      "code": "print(\"Ciao \" + nome + \", hai \" + eta + \" anni.\")\n# TypeError: can only concatenate str (not \"int\") to str"
-                    }
-                  ]
-                },
-                {
-                  "id": "seconde-3-python-idiomatico--f-string-costruire-testo-leggibile--1--b1-c2-soluzione-non-idiomatica",
-                  "label": "Soluzione non idiomatica",
-                  "title": "Soluzione non idiomatica",
-                  "kind": "concept",
-                  "summary": "bisogna ricordarsi ogni `str()`; le virgolette e i `+` spezzano la frase; aggiungere un valore significa riscrivere l'intera riga; è facile dimenticare uno spazio.",
-                  "points": [
-                    "bisogna ricordarsi ogni `str()`;",
-                    "le virgolette e i `+` spezzano la frase;",
-                    "aggiungere un valore significa riscrivere l'intera riga;"
-                  ],
-                  "codes": [
-                    {
-                      "lang": "python",
-                      "code": "nome = \"Ada\"\neta = 36\n\nprint(\"Ciao \" + nome + \", hai \" + str(eta) + \" anni.\")"
-                    }
-                  ]
-                },
-                {
-                  "id": "seconde-3-python-idiomatico--f-string-costruire-testo-leggibile--1--b1-c3-soluzione-idiomatica-f-string",
-                  "label": "Soluzione idiomatica: f-string",
-                  "title": "Soluzione idiomatica: f-string",
-                  "kind": "concept",
-                  "summary": "La `f` davanti alle virgolette attiva le sostituzioni. Dentro `{}` va un'espressione Python qualsiasi. Il resto della stringa è testo normale.",
-                  "points": [
-                    "La `f` davanti alle virgolette attiva le sostituzioni.",
-                    "Dentro `{}` va un'espressione Python qualsiasi.",
-                    "Il resto della stringa è testo normale."
-                  ],
-                  "codes": [
-                    {
-                      "lang": "python",
-                      "code": "nome = \"Ada\"\neta = 36\n\nprint(f\"Ciao {nome}, hai {eta} anni.\")"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "id": "espressioni-dentro-le-graffe",
-              "label": "Espressioni dentro le graffe",
-              "title": "Espressioni dentro le graffe",
-              "kind": "topic",
-              "summary": "Dentro `{}` possiamo mettere una qualsiasi espressione, non solo una variabile.",
-              "children": [
-                {
-                  "id": "seconde-3-python-idiomatico--f-string-costruire-testo-leggibile--1--b2-c1-calcoli-dentro-le-graffe",
-                  "label": "Calcoli dentro le graffe",
-                  "title": "Calcoli dentro le graffe",
-                  "kind": "concept",
-                  "summary": "Dentro `{}` possiamo mettere una qualsiasi espressione, non solo una variabile.",
-                  "codes": [
-                    {
-                      "lang": "python",
-                      "code": "a = 7\nb = 3\n\nprint(f\"{a} + {b} = {a + b}\")          # 7 + 3 = 10\nprint(f\"{a} / {b} = {a / b}\")          # 7 / 3 = 2.3333333333333335\nprint(f\"Il doppio di {a} è {a * 2}\")   # Il doppio di 7 è 14"
-                    }
-                  ]
-                },
-                {
-                  "id": "seconde-3-python-idiomatico--f-string-costruire-testo-leggibile--1--b2-c2-chiamate-a-funzioni",
-                  "label": "Chiamate a funzioni",
-                  "title": "Chiamate a funzioni",
-                  "kind": "concept",
-                  "summary": "Possiamo anche chiamare funzioni:",
-                  "codes": [
-                    {
-                      "lang": "python",
-                      "code": "voti = [7, 4, 9, 6]\n\nprint(f\"Media: {sum(voti) / len(voti)}\")"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "id": "formattazione-e-allineamento",
-              "label": "Formattazione e allineamento",
-              "title": "Formattazione e allineamento",
-              "kind": "topic",
-              "summary": "Dopo i due punti, dentro le graffe, si può specificare come formattare il valore:",
-              "points": [
-                "`.2f` = numero con la virgola, 2 cifre decimali.",
-                "`.1f` = 1 cifra decimale.",
-                "`.0f` = nessuna cifra decimale.",
-                "`%` moltiplica per 100 e aggiunge il simbolo.",
-                "`.1%` = percentuale con 1 cifra decimale."
-              ],
-              "codes": [
-                {
-                  "lang": "python",
-                  "code": "media = 6.5\n\nprint(f\"Media: {media:.2f}\")    # Media: 6.50\nprint(f\"Media: {media:.1f}\")    # Media: 6.5\nprint(f\"Media: {media:.0f}\")    # Media: 6"
-                },
-                {
-                  "lang": "python",
-                  "code": "nome = \"Ada\"\nvoto = 8\nmedia = 7.5\n\nprint(f\"{nome} ha preso {voto}, media {media:.2f}\")\nprint(f\"{nome} ha preso {voto}, dista {10 - voto} punti dal massimo\")"
-                }
-              ]
-            }
-          ]
-        }
-      },
-      {
-        "id": "seconde-3-python-idiomatico--f-string-costruire-testo-leggibile--2",
-        "title": "f-string: costruire testo leggibile · 2/2",
-        "root": {
-          "id": "seconde-3-python-idiomatico--f-string-costruire-testo-leggibile--2--root",
-          "label": "f-string: costruire testo leggibile · 2/2",
-          "title": "f-string: costruire testo leggibile · 2/2",
-          "kind": "section",
-          "summary": "Una f-string è una stringa preceduta da `f` in cui le espressioni tra graffe vengono sostituite con il loro valore, senza concatenazioni né `str()`.",
-          "points": [
-            "`f\"...\"` attiva le sostituzioni; `{espressione}` inserisce il valore dell'espressione.",
-            "`{valore:.2f}` formatta i numeri con due decimali; `.1%` formatta le percentuali.",
-            "` 5`, `^10` gestiscono larghezza e allineamento.",
-            "`{{` e `}}` producono graffe letterali."
-          ],
-          "children": [
-            {
-              "id": "graffe-letterali",
-              "label": "Graffe letterali",
-              "title": "Graffe letterali",
-              "kind": "topic",
-              "summary": "Se nel testo servono davvero le graffe, si raddoppiano:",
-              "codes": [
-                {
-                  "lang": "python",
-                  "code": "print(f\"Per fare una f-string si usa {{valore}}\")\n# Per fare una f-string si usa {valore}\n\nprint(f\"{{}} contiene un'espressione\")\n# {} contiene un'espressione"
-                }
-              ]
-            },
-            {
-              "id": "riepilogo-2",
-              "label": "Riepilogo",
-              "title": "Riepilogo",
-              "kind": "topic",
-              "summary": "`f\"...\"` attiva le sostituzioni. `{espressione}` inserisce il valore dell'espressione. `{valore:.2f}` formatta un numero con due decimali. `{testo: 5}` allineano su una larghezza fissa. `{0.734:.1%}` formatta le percentuali. `{{` e `}}` producono graffe letterali.",
-              "points": [
-                "`f\"...\"` attiva le sostituzioni.",
-                "`{espressione}` inserisce il valore dell'espressione.",
-                "`{valore:.2f}` formatta un numero con due decimali.",
-                "`{testo: 5}` allineano su una larghezza fissa.",
-                "`{0.734:.1%}` formatta le percentuali."
-              ]
-            }
-          ]
-        }
-      }
-    ],
-    "slicing-e-indici-negativi": [
-      {
-        "id": "seconde-3-python-idiomatico--slicing-e-indici-negativi",
-        "title": "Slicing e indici negativi",
-        "root": {
-          "id": "seconde-3-python-idiomatico--slicing-e-indici-negativi--root",
-          "label": "Slicing e indici negativi",
-          "title": "Slicing e indici negativi",
-          "kind": "section",
-          "summary": "Gli indici negativi contano dalla fine della sequenza; lo slicing estrae una sottosequenza con la sintassi `sequenza[inizio:fine:passo]`, dove `inizio` è incluso e `fine` è escluso.",
-          "points": [
-            "`v[-1]` è l'ultimo elemento; `v[-2]` il penultimo.",
-            "`v[a:b]` prende da `a` incluso a `b` escluso; `v[:b]`, `v[a:]`, `v[:]` sono le forme abbreviate.",
-            "`v[::2]` prende un elemento ogni due; `v[::-1]` inverte la sequenza.",
-            "Lo slice restituisce sempre una nuova sequenza: modificare la copia non modifica l'originale."
-          ],
-          "children": [
-            {
-              "id": "indici-negativi",
-              "label": "Indici negativi",
-              "title": "Indici negativi",
-              "kind": "topic",
-              "summary": "In una lista o in una stringa ogni elemento ha una posizione, detta indice:",
-              "codes": [
-                {
-                  "lang": "python",
-                  "code": "v = [10, 20, 30, 40, 50]\n#  indice:  0   1   2   3   4"
-                },
-                {
-                  "lang": "python",
-                  "code": "print(v[0])    # 10\nprint(v[2])    # 30"
-                }
-              ],
-              "children": [
-                {
-                  "id": "seconde-3-python-idiomatico--slicing-e-indici-negativi--b1-c1-indici-dalla-fine",
-                  "label": "Indici dalla fine",
-                  "title": "Indici dalla fine",
-                  "kind": "concept",
-                  "summary": "Python permette anche indici negativi, che contano dalla fine:",
-                  "codes": [
-                    {
-                      "lang": "python",
-                      "code": "print(v[-1])   # 50   -> ultimo\nprint(v[-2])   # 40   -> penultimo"
-                    }
-                  ]
-                },
-                {
-                  "id": "seconde-3-python-idiomatico--slicing-e-indici-negativi--b1-c2-da-len-v-k-agli-indici-negativi",
-                  "label": "Da len(v) - k agli indici negativi",
-                  "title": "Da len(v) - k agli indici negativi",
-                  "kind": "concept",
-                  "summary": "`len(v) - 1` è la traduzione manuale di \"ultimo elemento\". L'indice negativo dice la stessa cosa senza calcoli.",
-                  "codes": [
-                    {
-                      "lang": "python",
-                      "code": "v = [10, 20, 30, 40, 50]\n\nprint(v[len(v) - 1])   # 50\nprint(v[len(v) - 2])   # 40\nprint(v[len(v) - 3])   # 30"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "id": "slicing",
-              "label": "Slicing",
-              "title": "Slicing",
-              "kind": "topic",
-              "summary": "Lo slicing seleziona una sottosequenza di una lista o di una stringa:",
-              "points": [
-                "`inizio` è incluso;",
-                "`fine` è escluso;",
-                "`passo` è di quanto avanzare (default `1`)."
-              ],
-              "codes": [
-                {
-                  "lang": "python",
-                  "code": "sequenza[inizio:fine:passo]"
-                },
-                {
-                  "lang": "python",
-                  "code": "v = [10, 20, 30, 40, 50]\n\nprint(v[1:3])     # [20, 30]        -> indici 1 e 2\nprint(v[:3])      # [10, 20, 30]    -> primi tre\nprint(v[3:])      # [40, 50]        -> dall'indice 3 in poi\nprint(v[-2:])     # [40, 50]        -> ultimi due\nprint(v[:-2])     # [10, 20, 30]    -> tutto tranne gli ultimi due\nprint(v[::2])     # [10, 30, 50]    -> uno ogni due\nprint(v[1::2])    # [20, 40]        -> uno ogni due, partendo da 1\nprint(v[::-1])    # [50, 40, 30, 20, 10]"
-                }
-              ]
-            },
-            {
-              "id": "esempi-1",
-              "label": "Esempi",
-              "title": "Esempi",
-              "kind": "topic",
-              "summary": "Lo slice descrive quale parte della lista vogliamo, non come copiarla passo passo.",
-              "points": [
-                "`.lower()` porta tutto in minuscolo;",
-                "`.replace(\" \", \"\")` toglie gli spazi;",
-                "`[::-1]` inverte la stringa.",
-                "L'accesso con indice pretende che la posizione esista.",
-                "Lo slice accetta anche estremi oltre la lunghezza e restituisce una sequenza vuota."
-              ],
-              "codes": [
-                {
-                  "lang": "python",
-                  "code": "# Non idiomatico\nv = [10, 20, 30, 40, 50, 60]\n\nprimi = []\nfor i in range(3):\n    primi.append(v[i])\n\nultimi = []\nfor i in range(len(v) - 3, len(v)):\n    ultimi.append(v[i])\n\nprint(primi)\nprint(ultimi)\n\n# Idiomatico\nv = [10, 20, 30, 40, 50, 60]\n\nprimi = v[:3]\nultimi = v[-3:]\n\nprint(primi)    # [10, 20, 30]\nprint(ultimi)   # [40, 50, 60]"
-                },
-                {
-                  "lang": "python",
-                  "code": "v = [1, 2, 3, 4, 5]\n\ninvertita = v[::-1]\n\nprint(invertita)   # [5, 4, 3, 2, 1]\nprint(v)           # [1, 2, 3, 4, 5]"
-                }
-              ]
-            },
-            {
-              "id": "riepilogo-3",
-              "label": "Riepilogo",
-              "title": "Riepilogo",
-              "kind": "topic",
-              "summary": "`v[-1]` è l'ultimo elemento, `v[-2]` il penultimo. `v[a:b]` prende da `a` incluso a `b` escluso. `v[:b]`, `v[a:]`, `v[:]` sono le forme abbreviate. `v[::2]` prende un elemento ogni due; `v[::-1]` inverte. Lo slice restituisce una nuova sequenza. `v[::-1]` crea una copia invertita; `v.reverse()` modifica sul posto. Palindroma: `s == s[::-1]`. Rotazione: `v[1:] + v[:1]` a sinistra, `v[-1:] + v[:-1]` a destra.",
-              "points": [
-                "`v[-1]` è l'ultimo elemento, `v[-2]` il penultimo.",
-                "`v[a:b]` prende da `a` incluso a `b` escluso.",
-                "`v[:b]`, `v[a:]`, `v[:]` sono le forme abbreviate.",
-                "`v[::2]` prende un elemento ogni due; `v[::-1]` inverte.",
-                "Lo slice restituisce una nuova sequenza."
-              ]
-            }
-          ]
-        }
-      }
-    ],
-    "riepilogo-e-come-scegliere": [
-      {
-        "id": "seconde-3-python-idiomatico--riepilogo-e-come-scegliere",
-        "title": "Riepilogo e come scegliere",
-        "root": {
-          "id": "seconde-3-python-idiomatico--riepilogo-e-come-scegliere--root",
-          "label": "Riepilogo e come scegliere",
-          "title": "Riepilogo e come scegliere",
-          "kind": "section",
-          "summary": "Non esiste una sintassi migliore in assoluto: esiste la sintassi che descrive meglio quel problema. Più il codice assomiglia all'enunciato, meno errori contiene e più facile è rileggerlo.",
-          "points": [
-            "Solo il valore di ogni elemento → `for x in lista`.",
-            "Indice e valore → `enumerate`.",
-            "Modifiche in place, confronti tra vicini, posizioni speculari → `for i in range(...)`.",
-            "Somma, massimo, minimo, ordina → `sum`, `max`, `min`, `sorted`."
-          ],
-          "children": [
-            {
-              "id": "riferimento-rapido",
-              "label": "Riferimento rapido",
-              "title": "Riferimento rapido",
-              "kind": "topic",
-              "summary": "Esempio di codice di riferimento.",
-              "codes": [
-                {
-                  "lang": "text",
-                  "code": "Mi serve solo il valore di ogni elemento?\n    -> for x in lista\nMi servono indice e valore?\n    -> for i, x in enumerate(lista)\nDevo modificare la lista, confrontare vicini o usare posizioni speculari?\n    -> for i in range(...)\nIl problema è \"somma\", \"massimo\", \"minimo\", \"ordina\"?\n    -> sum / max / min / sorted\nDevo prendere una parte della sequenza?\n    -> slicing\nDevo costruire una frase con dei valori?\n    -> f-string"
-                }
-              ]
-            },
-            {
-              "id": "lo-spirito-delle-soluzioni-idiomatiche",
-              "label": "Lo spirito delle soluzioni idiomatiche",
-              "title": "Lo spirito delle soluzioni idiomatiche",
-              "kind": "topic",
-              "summary": "Le soluzioni idiomatiche non sono \"trucchi\" per evitare la fatica: sono il vocabolario di Python.",
-              "points": [
-                "Scrivere `for x in lista` significa \"per ogni elemento\".",
-                "Scrivere `enumerate` significa \"mi servono posizione e valore\".",
-                "Scrivere `sorted` significa \"voglio una versione ordinata\".",
-                "Scrivere `f\"...\"` significa \"questa è la frase finale\"."
-              ]
-            },
-            {
-              "id": "esercizi-proposti",
-              "label": "Esercizi proposti",
-              "title": "Esercizi proposti",
-              "kind": "topic",
-              "summary": "Data una lista di numeri, stampa solo quelli pari usando il `for each`. Data una lista di nomi, stampali numerati da `1` con `enumerate`. Trova la posizione del voto minimo con `enumerate`. Data una lista, crea una nuova lista con gli elementi in ordine decrescente usando `sorted`. Data una frase, stampa il numero di parole e la parola più lunga usando `split`, `len` e `max(key=len)`. Stampa una tabella con nome, voto e media formattata a due decimali con le f-string. Controlla se una stringa è palindroma usando `[::-1]`. Estrai da una lista gli elementi in posizione pari e quelli in posizione dispari con lo slicing.",
-              "points": [
-                "Data una lista di numeri, stampa solo quelli pari usando il `for each`.",
-                "Data una lista di nomi, stampali numerati da `1` con `enumerate`.",
-                "Trova la posizione del voto minimo con `enumerate`.",
-                "Data una lista, crea una nuova lista con gli elementi in ordine decrescente usando `sorted`.",
-                "Data una frase, stampa il numero di parole e la parola più lunga usando `split`, `len` e `max(key=len)`."
-              ]
-            }
-          ]
-        }
-      }
-    ]
-  },
   "seconde/4-funzioni-python": {
     "perché-servono-le-funzioni": [
       {
@@ -3867,10 +3133,10 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
           "kind": "section",
           "summary": "Una funzione è un blocco di codice con un nome, che possiamo eseguire (chiamare) ogni volta che serve. Serve a scrivere un calcolo una volta sola e riusarlo tutte le volte che vogliamo.",
           "points": [
-            "Funzione come ricetta: la scriviamo una volta, poi la usiamo quando serve.",
-            "Modello mentale: input → funzione → output.",
-            "Chi usa la funzione deve sapere solo cosa entra e cosa esce, non come funziona dentro.",
-            "Ogni volta che un pezzo di codice compare più di una volta, dovrebbe diventare una funzione."
+            "Rimuovere duplicazione di codice: lo stesso calcolo si scrive una volta sola.",
+            "Introdurre logica centralizzata: se la formula cambia, si corregge in un solo punto.",
+            "Introdurre modularità e riusabilità: ogni funzione è un pezzo indipendente che si può richiamare più volte.",
+            "Introdurre astrazione e semplificazione del codice: chi legge vede input e output senza perdersi nei dettagli."
           ],
           "children": [
             {
@@ -3920,17 +3186,24 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
               "title": "Il modello input → funzione → output",
               "kind": "topic",
               "summary": "Una funzione si comporta come una scatola:",
-              "points": [
-                "input: i dati che diamo alla funzione quando la chiamiamo;",
-                "funzione: le istruzioni che elaborano quei dati;",
-                "output: il risultato che la funzione ci restituisce.",
-                "`len` riceve una sequenza e restituisce la sua lunghezza;",
-                "`int` riceve del testo e restituisce un numero;"
-              ],
-              "codes": [
+              "children": [
                 {
-                  "lang": "text",
-                  "code": "input  ─────▶  FUNZIONE  ─────▶  output\n (argomenti)                       (valore di ritorno)"
+                  "id": "seconde-4-funzioni-python--perche-servono-le-funzioni--b2-c1-la-funzione-come-scatola-input-elaborazione-outp",
+                  "label": "La funzione come scatola: input, elaborazione, output",
+                  "title": "La funzione come scatola: input, elaborazione, output",
+                  "kind": "concept",
+                  "summary": "Una funzione si comporta come una scatola:",
+                  "points": [
+                    "input: i dati che diamo alla funzione quando la chiamiamo;",
+                    "funzione: le istruzioni che elaborano quei dati;",
+                    "output: il risultato che la funzione ci restituisce."
+                  ],
+                  "codes": [
+                    {
+                      "lang": "text",
+                      "code": "input  ─────▶  FUNZIONE  ─────▶  output\n (argomenti)                       (valore di ritorno)"
+                    }
+                  ]
                 }
               ]
             },
@@ -3939,22 +3212,10 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
               "label": "Perché conviene usarle",
               "title": "Perché conviene usarle",
               "kind": "topic",
-              "summary": "Evitano le ripetizioni: un solo posto da correggere. Danno un nome alle idee: `calcola_media(voti)` si legge come l'enunciato. Isolano la complessità: per usarla basta conoscere input e output. Semplificano i test: si prova la funzione una volta, non ogni copia. Permettono di riusarla: anche in un altro programma. Rendono il `main` leggibile: poche righe che raccontano la storia.",
+              "summary": "In sintesi: usare le funzioni conviene perché la logica si scrive una volta, si corregge in un unico punto e si riusa in più programmi. Ogni funzione ha un nome che dice cosa fa; il codice diventa più astratto, più corto e più facile da leggere.",
               "children": [
                 {
-                  "id": "seconde-4-funzioni-python--perche-servono-le-funzioni--b3-c1-i-vantaggi",
-                  "label": "I vantaggi",
-                  "title": "I vantaggi",
-                  "kind": "concept",
-                  "summary": "Evitano le ripetizioni: un solo posto da correggere. Danno un nome alle idee: `calcola_media(voti)` si legge come l'enunciato. Isolano la complessità: per usarla basta conoscere input e output. Semplificano i test: si prova la funzione una volta, non ogni copia. Permettono di riusarla: anche in un altro programma. Rendono il `main` leggibile: poche righe che raccontano la storia.",
-                  "points": [
-                    "Evitano le ripetizioni: un solo posto da correggere.",
-                    "Danno un nome alle idee: `calcola_media(voti)` si legge come l'enunciato.",
-                    "Isolano la complessità: per usarla basta conoscere input e output."
-                  ]
-                },
-                {
-                  "id": "seconde-4-funzioni-python--perche-servono-le-funzioni--b3-c2-un-esempio-concreto",
+                  "id": "seconde-4-funzioni-python--perche-servono-le-funzioni--b3-c1-un-esempio-concreto",
                   "label": "Un esempio concreto",
                   "title": "Un esempio concreto",
                   "kind": "concept",
@@ -4237,7 +3498,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
           "label": "Return: l'output della funzione",
           "title": "Return: l'output della funzione",
           "kind": "section",
-          "summary": "`return` è il modo in cui una funzione restituisce un risultato a chi l'ha chiamata ed è l' output del modello input → funzione → output.",
+          "summary": "`return` è la parola chiave che consegna il risultato di una funzione a chi l'ha chiamata ed è l' output del modello input → funzione → output.",
           "points": [
             "Il valore restituito sostituisce la chiamata a funzione.",
             "`print` mostra un valore, `return` lo consegna: solo così possiamo riusarlo, salvarlo o passarlo.",
@@ -4246,31 +3507,106 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
           ],
           "children": [
             {
-              "id": "return-e-print",
-              "label": "Return e print",
-              "title": "Return e print",
+              "id": "la-keyword-return",
+              "label": "La keyword `return`",
+              "title": "La keyword `return`",
               "kind": "topic",
-              "summary": "Il valore prodotto da `somma(2, 3)` sostituisce la chiamata:",
+              "summary": "`return` può essere scritto in due forme:",
+              "points": [
+                "`return espressione` valuta l'espressione e la restituisce come risultato della chiamata.",
+                "Il valore restituito sostituisce la chiamata: `x = somma(2, 3)` assegna `5` a `x`; dentro un'altra espressione `somma(2, 3) * 2` usa `5`.",
+                "`return` termina subito la funzione: tutte le istruzioni successive non vengono eseguite.",
+                "Dopo un `return` non serve un `else`, perché il resto del blocco è già escluso.",
+                "Una funzione può contenere più `return`, per esempio in rami diversi di un `if`: viene usato il primo che si incontra."
+              ],
+              "codes": [
+                {
+                  "lang": "python",
+                  "code": "return espressione   # restituisce il valore dell'espressione\nreturn               # restituisce None"
+                }
+              ],
               "children": [
                 {
-                  "id": "seconde-4-funzioni-python--return-loutput-della-funzione--b1-c1-il-valore-sostituisce-la-chiamata",
-                  "label": "Il valore sostituisce la chiamata",
-                  "title": "Il valore sostituisce la chiamata",
+                  "id": "seconde-4-funzioni-python--return-loutput-della-funzione--b1-c1-return-termina-subito-la-funzione",
+                  "label": "return termina subito la funzione",
+                  "title": "return termina subito la funzione",
                   "kind": "concept",
-                  "summary": "Il valore prodotto da `somma(2, 3)` sostituisce la chiamata:",
+                  "summary": "Quando Python incontra `return`, esce immediatamente dalla funzione:",
+                  "points": [
+                    "non serve un `else` dopo un `return`;",
+                    "il codice dopo il `return` non viene eseguito;",
+                    "i controlli precoci rendono la funzione più leggibile."
+                  ],
                   "codes": [
                     {
                       "lang": "python",
-                      "code": "def somma(a, b):\n    return a + b\n\nrisultato = somma(2, 3)\nprint(risultato)      # 5"
+                      "code": "def classifica(voto):\n    if voto < 6:\n        return \"insufficiente\"\n    if voto < 8:\n        return \"sufficiente\"\n    return \"ottimo\"\n\nprint(classifica(5))    # insufficiente\nprint(classifica(7))    # sufficiente\nprint(classifica(9))    # ottimo"
                     }
                   ]
                 },
                 {
-                  "id": "seconde-4-funzioni-python--return-loutput-della-funzione--b1-c2-solo-print",
+                  "id": "seconde-4-funzioni-python--return-loutput-della-funzione--b1-c2-return-all-interno-di-un-ciclo",
+                  "label": "return all'interno di un ciclo",
+                  "title": "return all'interno di un ciclo",
+                  "kind": "concept",
+                  "summary": "`return valore` interrompe subito il ciclo e la funzione appena trova il primo negativo; se il ciclo finisce senza trovarlo, si arriva a `return None`.",
+                  "codes": [
+                    {
+                      "lang": "python",
+                      "code": "def primo_negativo(lista):\n    for valore in lista:\n        if valore < 0:\n            return valore\n    return None\n\nprint(primo_negativo([4, -2, 8]))   # -2\nprint(primo_negativo([4, 2, 8]))    # None"
+                    }
+                  ]
+                },
+                {
+                  "id": "seconde-4-funzioni-python--return-loutput-della-funzione--b1-c3-quando-manca-un-ritorno-esplicito",
+                  "label": "Quando manca un ritorno esplicito",
+                  "title": "Quando manca un ritorno esplicito",
+                  "kind": "concept",
+                  "summary": "In Python ogni funzione restituisce qualcosa. Se manca `return`, il risultato è `None`:",
+                  "points": [
+                    "`None` è un valore speciale che significa \"niente\";",
+                    "le funzioni che stampano soltanto sono spesso chiamate procedure;",
+                    "le funzioni che calcolano usano `return`."
+                  ],
+                  "codes": [
+                    {
+                      "lang": "python",
+                      "code": "def saluta(nome):\n    print(\"Ciao\", nome)\n\nrisultato = saluta(\"Ada\")\nprint(risultato)"
+                    }
+                  ]
+                },
+                {
+                  "id": "seconde-4-funzioni-python--return-loutput-della-funzione--b1-c4-segnalare-non-trovato-con-none",
+                  "label": "Segnalare «non trovato» con None",
+                  "title": "Segnalare «non trovato» con None",
+                  "kind": "concept",
+                  "summary": "Un uso frequente di `None` è indicare che il risultato non esiste:",
+                  "codes": [
+                    {
+                      "lang": "python",
+                      "code": "def trova_indice(lista, cercato):\n    for i in range(len(lista)):\n        if lista[i] == cercato:\n            return i\n    return None\n\nprint(trova_indice([4, 8, 15], 8))     # 1\nprint(trova_indice([4, 8, 15], 99))    # None"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "return-vs-print",
+              "label": "Return vs print",
+              "title": "Return vs print",
+              "kind": "topic",
+              "summary": "`print` e `return` fanno due cose diverse:",
+              "points": [
+                "`print` mostra un valore sullo schermo, ma non lo consegna al programma: una funzione che usa solo `print` restituisce `None`.",
+                "`return` consegna il valore a chi ha chiamato la funzione, così possiamo salvarlo, riusarlo o passarlo a un'altra funzione."
+              ],
+              "children": [
+                {
+                  "id": "seconde-4-funzioni-python--return-loutput-della-funzione--b2-c1-solo-print",
                   "label": "Solo print",
                   "title": "Solo print",
                   "kind": "concept",
-                  "summary": "Esempio di codice di riferimento.",
+                  "summary": "`print(a + b)` mostra `5`, ma non restituisce niente: `x` vale `None`.",
                   "codes": [
                     {
                       "lang": "python",
@@ -4279,11 +3615,11 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                   ]
                 },
                 {
-                  "id": "seconde-4-funzioni-python--return-loutput-della-funzione--b1-c3-con-return",
+                  "id": "seconde-4-funzioni-python--return-loutput-della-funzione--b2-c2-con-return",
                   "label": "Con return",
                   "title": "Con return",
                   "kind": "concept",
-                  "summary": "`print` mostra un valore sullo schermo, ma non lo consegna al programma. `return` consegna il valore a chi ha chiamato la funzione: solo così possiamo riusarlo, salvarlo o passarlo a un'altra funzione.",
+                  "summary": "Solo con `return` il valore arriva a chi ha chiamato la funzione e può essere salvato in `y`.",
                   "codes": [
                     {
                       "lang": "python",
@@ -4294,70 +3630,19 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
               ]
             },
             {
-              "id": "none-e-casi-senza-risultato",
-              "label": "None e casi senza risultato",
-              "title": "None e casi senza risultato",
+              "id": "restituire-più-valori",
+              "label": "Restituire più valori",
+              "title": "Restituire più valori",
               "kind": "topic",
-              "summary": "In Python ogni funzione restituisce qualcosa. Se manca `return`, il risultato è `None`:",
-              "points": [
-                "`None` è un valore speciale che significa \"niente\";",
-                "le funzioni che stampano soltanto sono spesso chiamate procedure;",
-                "le funzioni che calcolano usano `return`."
-              ],
+              "summary": "`return` può restituire più valori separati da virgole: in realtà restituisce una tupla.",
               "codes": [
-                {
-                  "lang": "python",
-                  "code": "def saluta(nome):\n    print(\"Ciao\", nome)\n\nrisultato = saluta(\"Ada\")\nprint(risultato)"
-                }
-              ],
-              "children": [
-                {
-                  "id": "seconde-4-funzioni-python--return-loutput-della-funzione--b2-c1-la-ricerca-dell-indice",
-                  "label": "La ricerca dell'indice",
-                  "title": "La ricerca dell'indice",
-                  "kind": "concept",
-                  "summary": "Un uso frequente di `None` è indicare che il risultato non esiste:",
-                  "codes": [
-                    {
-                      "lang": "python",
-                      "code": "def trova_indice(lista, cercato):\n    for i in range(len(lista)):\n        if lista[i] == cercato:\n            return i\n    return None\n\nprint(trova_indice([4, 8, 15], 8))     # 1\nprint(trova_indice([4, 8, 15], 99))    # None"
-                    }
-                  ]
-                },
-                {
-                  "id": "seconde-4-funzioni-python--return-loutput-della-funzione--b2-c2-controllare-il-risultato",
-                  "label": "Controllare il risultato",
-                  "title": "Controllare il risultato",
-                  "kind": "concept",
-                  "summary": "Chi chiama la funzione deve controllare il risultato:",
-                  "codes": [
-                    {
-                      "lang": "python",
-                      "code": "posizione = trova_indice([4, 8, 15], 99)\nif posizione is None:\n    print(\"Non trovato\")"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "id": "uscita-anticipata-e-valori-multipli",
-              "label": "Uscita anticipata e valori multipli",
-              "title": "Uscita anticipata e valori multipli",
-              "kind": "topic",
-              "summary": "Quando Python incontra `return`, esce immediatamente dalla funzione:",
-              "points": [
-                "non serve un `else` dopo un `return`;",
-                "il codice dopo il `return` non viene eseguito;",
-                "i controlli precoci rendono la funzione più leggibile."
-              ],
-              "codes": [
-                {
-                  "lang": "python",
-                  "code": "def classifica(voto):\n    if voto < 6:\n        return \"insufficiente\"\n    if voto < 8:\n        return \"sufficiente\"\n    return \"ottimo\"\n\nprint(classifica(5))    # insufficiente\nprint(classifica(7))    # sufficiente\nprint(classifica(9))    # ottimo"
-                },
                 {
                   "lang": "python",
                   "code": "def minimo_e_massimo(lista):\n    minimo = lista[0]\n    massimo = lista[0]\n    for valore in lista:\n        if valore < minimo:\n            minimo = valore\n        if valore > massimo:\n            massimo = valore\n    return minimo, massimo\n\nbasso, alto = minimo_e_massimo([3, 7, 2, 9])\nprint(basso)    # 2\nprint(alto)     # 9"
+                },
+                {
+                  "lang": "python",
+                  "code": "risultato = minimo_e_massimo([3, 7, 2, 9])\nprint(risultato)    # (2, 9)"
                 }
               ]
             },
@@ -4392,7 +3677,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
           "label": "Annotazioni di tipo",
           "title": "Annotazioni di tipo",
           "kind": "section",
-          "summary": "Le annotazioni di tipo ( type annotations ) documentano che tipo di dati una funzione si aspetta e che tipo restituisce. Sono suggerimenti, non obblighi: Python resta a tipizzazione dinamica.",
+          "summary": "Le annotazioni di tipo ( type annotations ) documentano che tipo di dati una funzione si aspetta e che tipo restituisce. Sono suggerimenti, non obblighi.",
           "points": [
             "`parametro: tipo` nella definizione descrive l'input; `-> tipo` descrive l'output.",
             "Documentano l'interfaccia, aiutano l'editor e permettono controlli con strumenti come `mypy`.",
@@ -4429,7 +3714,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                   "label": "Perché usarle",
                   "title": "Perché usarle",
                   "kind": "concept",
-                  "summary": "Documentano l'interfaccia: chi legge sa subito cosa passare e cosa aspettarsi. Aiutano l'editor: completamento automatico e suggerimenti migliori. Permettono controlli automatici con strumenti come `mypy`. Fanno emergere gli errori prima di eseguire il programma. Non cambiano il codice: Python resta a tipizzazione dinamica.",
+                  "summary": "Documentano l'interfaccia: chi legge sa subito cosa passare e cosa aspettarsi. Aiutano l'editor: completamento automatico e suggerimenti migliori. Permettono controlli automatici con strumenti come `mypy`. Fanno emergere gli errori prima di eseguire il programma. Non cambiano il codice: restano solo annotazioni.",
                   "points": [
                     "Documentano l'interfaccia: chi legge sa subito cosa passare e cosa aspettarsi.",
                     "Aiutano l'editor: completamento automatico e suggerimenti migliori.",

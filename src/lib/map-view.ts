@@ -130,7 +130,13 @@ function colorForBranch(index: number): string {
 
 function nodeButton(node: MapNode, branchIndex: number): string {
   const color = colorForBranch(branchIndex);
-  return `<button type="button" class="o-map-node o-map-node--${node.kind}" id="node-${escapeHtml(node.id)}" data-map-node="${escapeHtml(node.id)}" data-node-kind="${node.kind}" data-branch="${branchIndex}" aria-expanded="false" style="--branch-color:${color}">
+  const searchText = escapeHtml(
+    [node.title, node.summary, ...(node.points ?? []), ...(node.codes?.map((entry) => entry.code) ?? [])]
+      .join(' ')
+      .replace(/\s+/g, ' ')
+      .trim(),
+  );
+  return `<button type="button" class="o-map-node o-map-node--${node.kind}" id="node-${escapeHtml(node.id)}" data-map-node="${escapeHtml(node.id)}" data-node-kind="${node.kind}" data-branch="${branchIndex}" data-search-text="${searchText}" aria-expanded="false" style="--branch-color:${color}">
     <span class="o-map-node-label">${renderInline(node.label)}</span>
   </button>`;
 }

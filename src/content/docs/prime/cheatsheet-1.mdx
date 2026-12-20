@@ -1,0 +1,253 @@
+---
+title: Cheatsheet Python 1
+track: prime
+order: 5
+summary: Variabili, liste, condizioni, ciclo while, esempi ed errori comuni in formato schematico.
+---
+
+## Variabili e tipi
+
+Una **variabile** è un nome che punta a un valore; Python deduce il tipo dal valore scritto.
+
+### Variabili e tipi
+
+```python
+nome = "Ada"       # str   → testo
+eta = 36           # int   → intero
+prezzo = 3.5       # float → numero con la virgola
+ok = True          # bool  → True / False
+voti = [6, 7, 8]   # list  → lista di valori
+
+print(nome, eta)   # Ada 36
+print(type(eta))   # <class 'int'>
+```
+
+- `=` si legge «metti dentro» e assegna, non confronta.
+- Una variabile va inizializzata prima di usarla (`NameError`).
+- `print(...)` mostra a schermo; `type(...)` dice il tipo.
+
+### Liste: uso base
+
+```python
+voti = [6, 7, 8]
+voti[0]           # 6   → primo elemento
+voti[2] = 9       # modifica il terzo elemento
+len(voti)         # 3   → quanti elementi
+voti.append(10)   # [6, 7, 9, 10]
+```
+
+- Gli indici partono da `0`: in `n` elementi l'ultimo indice è `n - 1`.
+- `append(x)` aggiunge un elemento in fondo e modifica la lista.
+- `len(lista)` restituisce il numero di elementi.
+
+## Condizioni: `if` / `elif` / `else`
+
+Esegui un blocco solo se una condizione è vera; `elif` ed `else` provano le alternative in ordine.
+
+### Sintassi
+
+```python
+if condizione:
+    print("condizione vera")
+```
+
+- Dopo la condizione serve `:`.
+- Il corpo è indentato di un tab (o 4 spazi).
+- Il blocco parte solo se la condizione vale `True`.
+
+### `if` / `elif` / `else`
+
+```python
+voto = 7
+
+if voto >= 9:
+    print("Ottimo")
+elif voto >= 6:
+    print("Sufficiente")
+else:
+    print("Insufficiente")
+```
+
+- `if` è il primo controllo, obbligatorio.
+- `elif` viene controllato solo se i precedenti erano falsi.
+- `else` non ha condizione ed è l'ultima alternativa.
+- Di tutta la catena si esegue un solo blocco.
+
+### `if` separati vs `elif`
+
+```python
+# if separati: si controllano tutti
+if x > 0:
+    print("positivo")
+if x > 10:
+    print("grande")
+
+# if / elif: si ferma al primo vero
+if x > 0:
+    print("positivo")
+elif x > 10:
+    print("grande")
+```
+
+`elif` serve quando le alternative si escludono a vicenda.
+
+### Condizioni e operatori
+
+```python
+5 == 5    # True   uguale
+5 != 3    # True   diverso
+5 > 3     # True   maggiore
+5 <= 5    # True   minore o uguale
+```
+
+- `and` = entrambe vere; `or` = almeno una; `not` = nega.
+- `voto >= 6 and voto <= 10` controlla un intervallo.
+- `=` assegna, `==` confronta: `if x = 5:` è un errore.
+
+## Ciclo `while`
+
+Ripete un blocco finché la condizione è vera: servono inizializzazione, condizione e aggiornamento.
+
+### Sintassi ed esempio completo
+
+```python
+i = 0             # 1. inizializza il controllo
+while i < 3:      # 2. condizione controllata ogni giro
+    print(i)      #    corpo
+    i = i + 1     # 3. aggiorna (altrimenti ciclo infinito)
+print("fine")
+```
+
+Output: `0`, `1`, `2`, `fine`.
+
+- La condizione è controllata **prima** del corpo.
+- Se è subito falsa, il corpo non viene eseguito nemmeno una volta.
+- La variabile di controllo va aggiornata **dentro** il ciclo.
+
+### Traccia e attenzione
+
+| controllo | corpo | `i` dopo |
+| --- | --- | --- |
+| `0 < 3` vero | stampa `0` | `1` |
+| `1 < 3` vero | stampa `1` | `2` |
+| `2 < 3` vero | stampa `2` | `3` |
+| `3 < 3` falso | esce | `3` |
+
+> **N.B.** Se la condizione non diventa mai falsa il ciclo è infinito: controlla sempre l'aggiornamento.
+
+## Esempi ultra comuni
+
+Pattern di base da riconoscere a colpo d'occhio.
+
+### Scorrere da `0` a `n - 1`
+
+```python
+n = 5
+i = 0
+while i < n:
+    print(i)      # 0 1 2 3 4
+    i = i + 1
+```
+
+Scorciatoia equivalente:
+
+```python
+for i in range(n):
+    print(i)      # 0 1 2 3 4
+```
+
+### Sommare da `1` a `n`
+
+```python
+n = 5
+somma = 0
+i = 1
+while i <= n:
+    somma = somma + i
+    i = i + 1
+print(somma)      # 15
+```
+
+### Pari o dispari
+
+`n % 2` è il resto della divisione: vale `0` se `n` è pari.
+
+```python
+n = 8
+if n % 2 == 0:
+    print("pari")
+else:
+    print("dispari")
+```
+
+### Scorrere e contare in una lista
+
+```python
+voti = [6, 7, 8]
+i = 0
+while i < len(voti):
+    print(voti[i])
+    i = i + 1
+
+numeri = [3, 8, 5, 10]
+conta = 0
+for n in numeri:
+    if n % 2 == 0:
+        conta = conta + 1
+print(conta)      # 2
+```
+
+- Con il `while` e `len(lista)` si usano gli indici `0 ... n - 1`.
+- Con il `for` si leggono direttamente i valori.
+
+## Errori ultra comuni
+
+Leggere il messaggio d'errore è metà del lavoro: Python indica riga e motivo.
+
+### Leggere un errore
+
+- `SyntaxError`: Python non capisce la sintassi; guarda la riga indicata.
+- `IndentationError`: il rientro del blocco non è corretto.
+- `NameError`: variabile o funzione usata con un nome sbagliato o prima di crearla.
+- In VS Code la parte sbagliata è sottolineata in rosso: passa il mouse e leggi.
+
+### Due punti e indentazione
+
+```python
+if x > 0        # ✗ SyntaxError: manca ':'
+    print("sì")
+
+if x > 0:       # ✓
+    print("sì")
+```
+
+```python
+if a < b:
+print("a")      # ✗ IndentationError
+
+if a < b:
+    print("a")  # ✓
+```
+
+- I due punti servono dopo `if`, `elif`, `else`, `while`, `for`, `def`.
+- Tutte le righe dello stesso blocco hanno lo stesso rientro.
+- Non mischiare tab e spazi.
+
+### `=` contro `==`, `<` contro `<=`
+
+```python
+if x = 5:       # ✗ assegna, non confronta
+if x == 5:      # ✓ confronta
+```
+
+```python
+while i < 3:    # si ferma a 2 → 0 1 2
+while i <= 3:   # include il 3 → 0 1 2 3
+```
+
+### Altri classici
+
+- Maiuscole e minuscole contano: `Voto` e `voto` sono variabili diverse.
+- Dimenticare `i = i + 1` dentro un `while` produce un ciclo infinito.
+- `else` non vuole una condizione: si scrive `else:`, non `else x > 0:`.
+- Parentesi o virgolette non chiuse danno `SyntaxError`.

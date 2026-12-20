@@ -13,6 +13,7 @@ import {
 } from './data/dashboard';
 import {
   findModule,
+  isCheatsheetModule,
   type ModuleEntry,
 } from './lib/content';
 import {
@@ -586,25 +587,35 @@ function renderHome(): string {
 function renderDispenseCard(slide: Slide, module: ModuleEntry, section: SectionDef): string {
   const moduleUrl = `/${module.id}/`;
   const mapUrl = `/${module.id}/mappa/`;
+  const cheatsheet = isCheatsheetModule(module.id);
+  const cardCount = cheatsheet ? module.stats.subsections : module.stats.details;
   const stats = module.hasSections
-    ? `<span>[${module.stats.sections} sezioni]</span><span>[${module.stats.details} schede]</span><span>[${module.stats.readTime} min]</span>`
+    ? `<span>[${module.stats.sections} sezioni]</span><span>[${cardCount} schede]</span><span>[${module.stats.readTime} min]</span>`
     : '<span>[in preparazione]</span>';
-  return `<article class="o-dash-card o-disp-card" style="--hue:${section.hue}">
+  const code = cheatsheet
+    ? `CS.${module.slug.split('-').pop() ?? ''}`
+    : `MOD.${String(module.order).padStart(2, '0')}`;
+  const kind = cheatsheet ? 'CHEATSHEET' : 'DISPENSA';
+  const links = cheatsheet
+    ? `<a class="o-disp-link" href="/pdf/${escapeHtml(module.id)}.pdf" target="_blank" rel="noopener noreferrer">PDF ↗</a>`
+    : `<a class="o-disp-link" href="${escapeHtml(slide.href)}" target="_blank" rel="noopener noreferrer">Versione legacy ↗</a>
+      <a class="o-disp-link" href="${escapeHtml(mapUrl)}" data-link>Mappa →</a>`;
+  const cta = cheatsheet ? 'Apri cheatsheet' : 'Apri dispensa';
+  return `<article class="o-dash-card o-disp-card${cheatsheet ? ' o-disp-card--cheatsheet' : ''}" style="--hue:${section.hue}">
     <a class="o-disp-card-main" href="${escapeHtml(moduleUrl)}" data-link>
       <div class="o-dash-card-top">
-        <span class="o-dash-code" aria-hidden="true">MOD.${String(module.order).padStart(2, '0')}</span>
-        <span class="o-dash-kind">DISPENSA</span>
+        <span class="o-dash-code" aria-hidden="true">${escapeHtml(code)}</span>
+        <span class="o-dash-kind">${kind}</span>
         <span class="o-dash-arrow" aria-hidden="true">→</span>
       </div>
       <h3>${escapeHtml(module.title)}</h3>
       <p>${escapeHtml(module.summary)}</p>
     </a>
     <div class="o-disp-card-links">
-      <a class="o-disp-link" href="${escapeHtml(slide.href)}" target="_blank" rel="noopener noreferrer">Versione legacy ↗</a>
-      <a class="o-disp-link" href="${escapeHtml(mapUrl)}" data-link>Mappa →</a>
+      ${links}
     </div>
     <div class="o-dash-card-foot">
-      <a class="o-dash-cta o-disp-cta" href="${escapeHtml(moduleUrl)}" data-link>Apri dispensa →</a>
+      <a class="o-dash-cta o-disp-cta" href="${escapeHtml(moduleUrl)}" data-link>${cta} →</a>
       <span class="o-dash-meta">${stats}</span>
     </div>
   </article>`;
@@ -659,10 +670,15 @@ function renderMiscCard(slide: Slide, section: SectionDef): string {
 
 const LEGACY_SLIDES_HOST = 'slides.didattica.mattia-marini.com';
 
-/** Match a legacy slide deck URL to its merged dispense module id. */
+/** Match a legacy slide URL or an internal module route to its dispense module. */
 function dispenseModuleForHref(href: string): ModuleEntry | undefined {
   try {
-    const url = new URL(href);
+    const url = new URL(href, window.location.origin);
+    if (url.origin === window.location.origin) {
+      const id = url.pathname.replace(/^\/+|\/+$/g, '');
+      if (!id || id.endsWith('/mappa')) return undefined;
+      return findModule(id);
+    }
     if (url.hostname !== LEGACY_SLIDES_HOST) return undefined;
     const id = url.pathname.replace(/^\/+|\/+$/g, '');
     return id ? findModule(id) : undefined;

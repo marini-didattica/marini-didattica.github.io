@@ -3223,7 +3223,11 @@
             },
             {
               "type": "prose",
-              "html": "<ul>\n<li>Funzione come <strong>ricetta</strong>: la scriviamo una volta, poi la usiamo quando serve.</li>\n<li>Modello mentale: <strong>input → funzione → output</strong>.</li>\n<li>Chi usa la funzione deve sapere solo <strong>cosa entra</strong> e <strong>cosa esce</strong>, non come funziona dentro.</li>\n<li>Ogni volta che un pezzo di codice compare più di una volta, dovrebbe diventare una funzione.</li>\n</ul>"
+              "html": "<p>I <strong>4 punti chiave</strong>:</p>"
+            },
+            {
+              "type": "prose",
+              "html": "<ul>\n<li><strong>Rimuovere duplicazione di codice</strong>: lo stesso calcolo si scrive una volta sola.</li>\n<li><strong>Introdurre logica centralizzata</strong>: se la formula cambia, si corregge in un solo punto.</li>\n<li><strong>Introdurre modularità e riusabilità</strong>: ogni funzione è un pezzo indipendente che si può richiamare più volte.</li>\n<li><strong>Introdurre astrazione e semplificazione del codice</strong>: chi legge vede input e output senza perdersi nei dettagli.</li>\n</ul>"
             }
           ],
           "groups": [
@@ -3298,30 +3302,28 @@
               "titleHtml": "Il modello input → funzione → output",
               "blocks": [
                 {
-                  "type": "collapse",
+                  "type": "heading",
+                  "depth": 4,
+                  "id": "la-funzione-come-scatola-input-elaborazione-output",
                   "title": "La funzione come scatola: input, elaborazione, output",
-                  "titleHtml": "La funzione come scatola: input, elaborazione, output",
-                  "variant": "plain",
-                  "open": false,
-                  "blocks": [
-                    {
-                      "type": "prose",
-                      "html": "<p>Una funzione si comporta come una <strong>scatola</strong>:</p>"
-                    },
-                    {
-                      "type": "code",
-                      "lang": "text",
-                      "code": "   input  ─────▶  FUNZIONE  ─────▶  output\n (argomenti)                       (valore di ritorno)"
-                    },
-                    {
-                      "type": "prose",
-                      "html": "<ul>\n<li><strong>input</strong>: i dati che diamo alla funzione quando la chiamiamo;</li>\n<li><strong>funzione</strong>: le istruzioni che elaborano quei dati;</li>\n<li><strong>output</strong>: il risultato che la funzione ci restituisce.</li>\n</ul>"
-                    },
-                    {
-                      "type": "prose",
-                      "html": "<p>Chi usa la funzione non deve sapere <strong>come</strong> funziona dentro: gli basta sapere <strong>cosa entra</strong> e <strong>cosa esce</strong>.</p>"
-                    }
-                  ]
+                  "titleHtml": "La funzione come scatola: input, elaborazione, output"
+                },
+                {
+                  "type": "prose",
+                  "html": "<p>Una funzione si comporta come una <strong>scatola</strong>:</p>"
+                },
+                {
+                  "type": "code",
+                  "lang": "text",
+                  "code": "   input  ─────▶  FUNZIONE  ─────▶  output\n (argomenti)                       (valore di ritorno)"
+                },
+                {
+                  "type": "prose",
+                  "html": "<ul>\n<li><strong>input</strong>: i dati che diamo alla funzione quando la chiamiamo;</li>\n<li><strong>funzione</strong>: le istruzioni che elaborano quei dati;</li>\n<li><strong>output</strong>: il risultato che la funzione ci restituisce.</li>\n</ul>"
+                },
+                {
+                  "type": "prose",
+                  "html": "<p>Chi usa la funzione non deve sapere <strong>come</strong> funziona dentro: gli basta sapere <strong>cosa entra</strong> e <strong>cosa esce</strong>.</p>"
                 },
                 {
                   "type": "collapse",
@@ -3360,51 +3362,35 @@
               "titleHtml": "Perché conviene usarle",
               "blocks": [
                 {
-                  "type": "collapse",
-                  "title": "I vantaggi concreti e un esempio",
-                  "titleHtml": "I vantaggi concreti e un esempio",
-                  "variant": "plain",
-                  "open": false,
-                  "blocks": [
-                    {
-                      "type": "heading",
-                      "depth": 4,
-                      "id": "i-vantaggi",
-                      "title": "I vantaggi",
-                      "titleHtml": "I vantaggi"
-                    },
-                    {
-                      "type": "prose",
-                      "html": "<ul>\n<li><strong>Evitano le ripetizioni</strong>: un solo posto da correggere.</li>\n<li><strong>Danno un nome alle idee</strong>: <code>calcola_media(voti)</code> si legge come l'enunciato.</li>\n<li><strong>Isolano la complessità</strong>: per usarla basta conoscere input e output.</li>\n<li><strong>Semplificano i test</strong>: si prova la funzione una volta, non ogni copia.</li>\n<li><strong>Permettono di riusarla</strong>: anche in un altro programma.</li>\n<li><strong>Rendono il <code>main</code> leggibile</strong>: poche righe che raccontano la storia.</li>\n</ul>"
-                    },
-                    {
-                      "type": "heading",
-                      "depth": 4,
-                      "id": "un-esempio-concreto",
-                      "title": "Un esempio concreto",
-                      "titleHtml": "Un esempio concreto"
-                    },
-                    {
-                      "type": "prose",
-                      "html": "<p>Un programma fatto di funzioni:</p>"
-                    },
-                    {
-                      "type": "code",
-                      "lang": "python",
-                      "code": "def leggi_voti():\n    return [7, 4, 9, 6]\n\ndef calcola_media(voti):\n    return sum(voti) / len(voti)\n\ndef stampa_risultato(media):\n    print(\"La media è\", media)\n\ndef main():\n    voti = leggi_voti()\n    media = calcola_media(voti)\n    stampa_risultato(media)\n\nmain()"
-                    },
-                    {
-                      "type": "prose",
-                      "html": "<p>Ogni funzione fa <strong>una cosa sola</strong>, con un nome che lo dice.</p>"
-                    },
-                    {
-                      "type": "callout",
-                      "label": "N.B.",
-                      "labelHtml": "N.B.",
-                      "tone": "note",
-                      "html": "<p>Scomporre un problema in funzioni è il primo passo per scrivere programmi grandi senza perdersi.</p>"
-                    }
-                  ]
+                  "type": "prose",
+                  "html": "<p>In sintesi: usare le funzioni conviene perché la logica si scrive una volta, si corregge in un unico punto e si riusa in più programmi. Ogni funzione ha un nome che dice cosa fa; il codice diventa più astratto, più corto e più facile da leggere.</p>"
+                },
+                {
+                  "type": "heading",
+                  "depth": 4,
+                  "id": "un-esempio-concreto",
+                  "title": "Un esempio concreto",
+                  "titleHtml": "Un esempio concreto"
+                },
+                {
+                  "type": "prose",
+                  "html": "<p>Un programma fatto di funzioni:</p>"
+                },
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "def leggi_voti():\n    return [7, 4, 9, 6]\n\ndef calcola_media(voti):\n    return sum(voti) / len(voti)\n\ndef stampa_risultato(media):\n    print(\"La media è\", media)\n\ndef main():\n    voti = leggi_voti()\n    media = calcola_media(voti)\n    stampa_risultato(media)\n\nmain()"
+                },
+                {
+                  "type": "prose",
+                  "html": "<p>Ogni funzione fa <strong>una cosa sola</strong>, con un nome che lo dice.</p>"
+                },
+                {
+                  "type": "callout",
+                  "label": "N.B.",
+                  "labelHtml": "N.B.",
+                  "tone": "note",
+                  "html": "<p>Scomporre un problema in funzioni è il primo passo per scrivere programmi grandi senza perdersi.</p>"
                 }
               ]
             }
@@ -3961,7 +3947,7 @@
           "lead": [
             {
               "type": "prose",
-              "html": "<p><code>return</code> è il modo in cui una funzione <strong>restituisce</strong> un risultato a chi l'ha chiamata ed è l'<strong>output</strong> del modello input → funzione → output.</p>"
+              "html": "<p><code>return</code> è la parola chiave che <strong>consegna</strong> il risultato di una funzione a chi l'ha chiamata ed è l'<strong>output</strong> del modello input → funzione → output.</p>"
             },
             {
               "type": "prose",
@@ -3970,94 +3956,90 @@
           ],
           "groups": [
             {
-              "id": "return-e-print",
+              "id": "la-keyword-return",
               "number": "4.1",
-              "title": "Return e print",
-              "titleHtml": "Return e print",
+              "title": "La keyword return",
+              "titleHtml": "La keyword <code>return</code>",
               "blocks": [
                 {
+                  "type": "prose",
+                  "html": "<p><code>return</code> può essere scritto in due forme:</p>"
+                },
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "return espressione   # restituisce il valore dell'espressione\nreturn               # restituisce None"
+                },
+                {
+                  "type": "prose",
+                  "html": "<ul>\n<li><code>return espressione</code> valuta l'espressione e la restituisce come risultato della chiamata.</li>\n<li>Il valore restituito <strong>sostituisce</strong> la chiamata: <code>x = somma(2, 3)</code> assegna <code>5</code> a <code>x</code>; dentro un'altra espressione <code>somma(2, 3) * 2</code> usa <code>5</code>.</li>\n<li><code>return</code> <strong>termina subito</strong> la funzione: tutte le istruzioni successive non vengono eseguite.</li>\n<li>Dopo un <code>return</code> non serve un <code>else</code>, perché il resto del blocco è già escluso.</li>\n<li>Una funzione può contenere più <code>return</code>, per esempio in rami diversi di un <code>if</code>: viene usato il <strong>primo</strong> che si incontra.</li>\n<li>Se una funzione non esegue nessun <code>return</code> (o esegue <code>return</code> senza valore), il risultato è <code>None</code>.</li>\n<li>Il valore restituito può essere salvato in una variabile, stampato o passato come input a un'altra funzione.</li>\n</ul>"
+                },
+                {
+                  "type": "callout",
+                  "label": "N.B.",
+                  "labelHtml": "N.B.",
+                  "tone": "note",
+                  "html": "<p><code>return</code> restituisce un valore al programma, non lo mostra a schermo: per vederlo serve <code>print</code>.</p>"
+                },
+                {
                   "type": "collapse",
-                  "title": "Mostrare non è consegnare",
-                  "titleHtml": "Mostrare non è consegnare",
-                  "variant": "plain",
+                  "title": "Esempi con return",
+                  "titleHtml": "Esempi con return",
+                  "variant": "boxed",
                   "open": false,
                   "blocks": [
                     {
                       "type": "heading",
                       "depth": 4,
-                      "id": "il-valore-sostituisce-la-chiamata",
-                      "title": "Il valore sostituisce la chiamata",
-                      "titleHtml": "Il valore sostituisce la chiamata"
-                    },
-                    {
-                      "type": "code",
-                      "lang": "python",
-                      "code": "def somma(a, b):\n    return a + b\n\nrisultato = somma(2, 3)\nprint(risultato)      # 5"
+                      "id": "return-termina-subito-la-funzione",
+                      "title": "return termina subito la funzione",
+                      "titleHtml": "<code>return</code> termina subito la funzione"
                     },
                     {
                       "type": "prose",
-                      "html": "<p>Il valore prodotto da <code>somma(2, 3)</code> <strong>sostituisce</strong> la chiamata:</p>"
+                      "html": "<p>Quando Python incontra <code>return</code>, esce immediatamente dalla funzione:</p>"
                     },
                     {
                       "type": "code",
                       "lang": "python",
-                      "code": "print(somma(2, 3))    # equivale a print(5)"
+                      "code": "def classifica(voto):\n    if voto < 6:\n        return \"insufficiente\"\n    if voto < 8:\n        return \"sufficiente\"\n    return \"ottimo\"\n\nprint(classifica(5))    # insufficiente\nprint(classifica(7))    # sufficiente\nprint(classifica(9))    # ottimo"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<ul>\n<li>non serve un <code>else</code> dopo un <code>return</code>;</li>\n<li>il codice dopo il <code>return</code> <strong>non viene eseguito</strong>;</li>\n<li>i controlli precoci rendono la funzione più leggibile.</li>\n</ul>"
                     },
                     {
                       "type": "heading",
                       "depth": 4,
-                      "id": "solo-print",
-                      "title": "Solo print",
-                      "titleHtml": "Solo <code>print</code>"
+                      "id": "return-allinterno-di-un-ciclo",
+                      "title": "return all'interno di un ciclo",
+                      "titleHtml": "<code>return</code> all'interno di un ciclo"
                     },
                     {
                       "type": "code",
                       "lang": "python",
-                      "code": "def somma_stampa(a, b):\n    print(a + b)\n\nx = somma_stampa(2, 3)\nprint(\"x =\", x)"
-                    },
-                    {
-                      "type": "code",
-                      "lang": "text",
-                      "code": "5\nx = None"
-                    },
-                    {
-                      "type": "heading",
-                      "depth": 4,
-                      "id": "con-return",
-                      "title": "Con return",
-                      "titleHtml": "Con <code>return</code>"
-                    },
-                    {
-                      "type": "code",
-                      "lang": "python",
-                      "code": "def somma_ritorna(a, b):\n    return a + b\n\ny = somma_ritorna(2, 3)\nprint(\"y =\", y)"
-                    },
-                    {
-                      "type": "code",
-                      "lang": "text",
-                      "code": "y = 5"
+                      "code": "def primo_negativo(lista):\n    for valore in lista:\n        if valore < 0:\n            return valore\n    return None\n\nprint(primo_negativo([4, -2, 8]))   # -2\nprint(primo_negativo([4, 2, 8]))    # None"
                     },
                     {
                       "type": "prose",
-                      "html": "<p><code>print</code> <strong>mostra</strong> un valore sullo schermo, ma non lo consegna al programma. <code>return</code> <strong>consegna</strong> il valore a chi ha chiamato la funzione: solo così possiamo riusarlo, salvarlo o passarlo a un'altra funzione.</p>"
+                      "html": "<p><code>return valore</code> interrompe subito il ciclo e la funzione appena trova il primo negativo; se il ciclo finisce senza trovarlo, si arriva a <code>return None</code>.</p>"
                     }
                   ]
-                }
-              ]
-            },
-            {
-              "id": "none-e-casi-senza-risultato",
-              "number": "4.2",
-              "title": "None e casi senza risultato",
-              "titleHtml": "None e casi senza risultato",
-              "blocks": [
+                },
                 {
                   "type": "collapse",
-                  "title": "Quando manca un ritorno esplicito",
-                  "titleHtml": "Quando manca un ritorno esplicito",
+                  "title": "None e casi senza risultato",
+                  "titleHtml": "None e casi senza risultato",
                   "variant": "plain",
                   "open": false,
                   "blocks": [
+                    {
+                      "type": "heading",
+                      "depth": 4,
+                      "id": "quando-manca-un-ritorno-esplicito",
+                      "title": "Quando manca un ritorno esplicito",
+                      "titleHtml": "Quando manca un ritorno esplicito"
+                    },
                     {
                       "type": "prose",
                       "html": "<p>In Python <strong>ogni funzione restituisce qualcosa</strong>. Se manca <code>return</code>, il risultato è <code>None</code>:</p>"
@@ -4079,22 +4061,13 @@
                     {
                       "type": "prose",
                       "html": "<ul>\n<li><code>None</code> è un valore speciale che significa \"niente\";</li>\n<li>le funzioni che <strong>stampano soltanto</strong> sono spesso chiamate <strong>procedure</strong>;</li>\n<li>le funzioni che <strong>calcolano</strong> usano <code>return</code>.</li>\n</ul>"
-                    }
-                  ]
-                },
-                {
-                  "type": "collapse",
-                  "title": "Segnalare «non trovato» con `None`",
-                  "titleHtml": "Segnalare «non trovato» con <code>None</code>",
-                  "variant": "boxed",
-                  "open": false,
-                  "blocks": [
+                    },
                     {
                       "type": "heading",
                       "depth": 4,
-                      "id": "la-ricerca-dellindice",
-                      "title": "La ricerca dell'indice",
-                      "titleHtml": "La ricerca dell'indice"
+                      "id": "segnalare-non-trovato-con-none",
+                      "title": "Segnalare «non trovato» con None",
+                      "titleHtml": "Segnalare «non trovato» con <code>None</code>"
                     },
                     {
                       "type": "prose",
@@ -4104,13 +4077,6 @@
                       "type": "code",
                       "lang": "python",
                       "code": "def trova_indice(lista, cercato):\n    for i in range(len(lista)):\n        if lista[i] == cercato:\n            return i\n    return None\n\nprint(trova_indice([4, 8, 15], 8))     # 1\nprint(trova_indice([4, 8, 15], 99))    # None"
-                    },
-                    {
-                      "type": "heading",
-                      "depth": 4,
-                      "id": "controllare-il-risultato",
-                      "title": "Controllare il risultato",
-                      "titleHtml": "Controllare il risultato"
                     },
                     {
                       "type": "prose",
@@ -4133,62 +4099,113 @@
               ]
             },
             {
-              "id": "uscita-anticipata-e-valori-multipli",
-              "number": "4.3",
-              "title": "Uscita anticipata e valori multipli",
-              "titleHtml": "Uscita anticipata e valori multipli",
+              "id": "return-vs-print",
+              "number": "4.2",
+              "title": "Return vs print",
+              "titleHtml": "Return vs print",
               "blocks": [
                 {
-                  "type": "collapse",
-                  "title": "`return` termina subito la funzione",
-                  "titleHtml": "<code>return</code> termina subito la funzione",
-                  "variant": "plain",
-                  "open": false,
-                  "blocks": [
-                    {
-                      "type": "prose",
-                      "html": "<p>Quando Python incontra <code>return</code>, esce immediatamente dalla funzione:</p>"
-                    },
-                    {
-                      "type": "code",
-                      "lang": "python",
-                      "code": "def classifica(voto):\n    if voto < 6:\n        return \"insufficiente\"\n    if voto < 8:\n        return \"sufficiente\"\n    return \"ottimo\"\n\nprint(classifica(5))    # insufficiente\nprint(classifica(7))    # sufficiente\nprint(classifica(9))    # ottimo"
-                    },
-                    {
-                      "type": "prose",
-                      "html": "<ul>\n<li>non serve un <code>else</code> dopo un <code>return</code>;</li>\n<li>il codice dopo il <code>return</code> <strong>non viene eseguito</strong>;</li>\n<li>i controlli precoci rendono la funzione più leggibile.</li>\n</ul>"
-                    }
-                  ]
+                  "type": "prose",
+                  "html": "<p><code>print</code> e <code>return</code> fanno due cose diverse:</p>"
+                },
+                {
+                  "type": "prose",
+                  "html": "<ul>\n<li><code>print</code> <strong>mostra</strong> un valore sullo schermo, ma non lo consegna al programma: una funzione che usa solo <code>print</code> restituisce <code>None</code>.</li>\n<li><code>return</code> <strong>consegna</strong> il valore a chi ha chiamato la funzione, così possiamo salvarlo, riusarlo o passarlo a un'altra funzione.</li>\n</ul>"
+                },
+                {
+                  "type": "prose",
+                  "html": "<p>Il risultato di <code>return</code> <strong>sostituisce</strong> la chiamata a funzione: <code>risultato = somma(2, 3)</code> salva <code>5</code> in <code>risultato</code>, mentre <code>print(somma(2, 3))</code> equivale a <code>print(5)</code>.</p>"
+                },
+                {
+                  "type": "callout",
+                  "label": "N.B.",
+                  "labelHtml": "N.B.",
+                  "tone": "note",
+                  "html": "<p>Mostrare un risultato e calcolarlo sono operazioni diverse: se serve il valore per continuare il programma, bisogna restituirlo con <code>return</code>.</p>"
                 },
                 {
                   "type": "collapse",
-                  "title": "Restituire più valori",
-                  "titleHtml": "Restituire più valori",
+                  "title": "Esempi: return e print",
+                  "titleHtml": "Esempi: return e print",
                   "variant": "boxed",
                   "open": false,
                   "blocks": [
                     {
+                      "type": "heading",
+                      "depth": 4,
+                      "id": "solo-print",
+                      "title": "Solo print",
+                      "titleHtml": "Solo <code>print</code>"
+                    },
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "def somma_stampa(a, b):\n    print(a + b)\n\nx = somma_stampa(2, 3)\nprint(\"x =\", x)"
+                    },
+                    {
+                      "type": "code",
+                      "lang": "text",
+                      "code": "5\nx = None"
+                    },
+                    {
                       "type": "prose",
-                      "html": "<p><code>return</code> può restituire più valori separati da virgole: in realtà restituisce una <strong>tupla</strong>.</p>"
+                      "html": "<p><code>print(a + b)</code> mostra <code>5</code>, ma non restituisce niente: <code>x</code> vale <code>None</code>.</p>"
+                    },
+                    {
+                      "type": "heading",
+                      "depth": 4,
+                      "id": "con-return",
+                      "title": "Con return",
+                      "titleHtml": "Con <code>return</code>"
                     },
                     {
                       "type": "code",
                       "lang": "python",
-                      "code": "def minimo_e_massimo(lista):\n    minimo = lista[0]\n    massimo = lista[0]\n    for valore in lista:\n        if valore < minimo:\n            minimo = valore\n        if valore > massimo:\n            massimo = valore\n    return minimo, massimo\n\nbasso, alto = minimo_e_massimo([3, 7, 2, 9])\nprint(basso)    # 2\nprint(alto)     # 9"
+                      "code": "def somma_ritorna(a, b):\n    return a + b\n\ny = somma_ritorna(2, 3)\nprint(\"y =\", y)"
                     },
                     {
                       "type": "code",
-                      "lang": "python",
-                      "code": "risultato = minimo_e_massimo([3, 7, 2, 9])\nprint(risultato)    # (2, 9)"
+                      "lang": "text",
+                      "code": "y = 5"
                     },
                     {
-                      "type": "callout",
-                      "label": "N.B.",
-                      "labelHtml": "N.B.",
-                      "tone": "note",
-                      "html": "<p>A sinistra dell'assegnazione possiamo \"scompattare\" la tupla in due variabili.</p>"
+                      "type": "prose",
+                      "html": "<p>Solo con <code>return</code> il valore arriva a chi ha chiamato la funzione e può essere salvato in <code>y</code>.</p>"
                     }
                   ]
+                }
+              ]
+            },
+            {
+              "id": "restituire-più-valori",
+              "number": "4.3",
+              "title": "Restituire più valori",
+              "titleHtml": "Restituire più valori",
+              "blocks": [
+                {
+                  "type": "prose",
+                  "html": "<p><code>return</code> può restituire più valori separati da virgole: in realtà restituisce una <strong>tupla</strong>.</p>"
+                },
+                {
+                  "type": "prose",
+                  "html": "<p>Una <strong>tupla</strong> non è altro che una <strong>lista immutabile</strong>: contiene più valori in ordine, si può leggere e scompattare, ma non si può modificare dopo la creazione.</p>"
+                },
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "def minimo_e_massimo(lista):\n    minimo = lista[0]\n    massimo = lista[0]\n    for valore in lista:\n        if valore < minimo:\n            minimo = valore\n        if valore > massimo:\n            massimo = valore\n    return minimo, massimo\n\nbasso, alto = minimo_e_massimo([3, 7, 2, 9])\nprint(basso)    # 2\nprint(alto)     # 9"
+                },
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "risultato = minimo_e_massimo([3, 7, 2, 9])\nprint(risultato)    # (2, 9)"
+                },
+                {
+                  "type": "callout",
+                  "label": "N.B.",
+                  "labelHtml": "N.B.",
+                  "tone": "note",
+                  "html": "<p>A sinistra dell'assegnazione possiamo \"scompattare\" la tupla in due variabili. I singoli elementi si leggono con <code>risultato[0]</code> e <code>risultato[1]</code>, ma non si possono modificare: una tupla è immutabile.</p>"
                 }
               ]
             },
@@ -4233,7 +4250,7 @@
           "lead": [
             {
               "type": "prose",
-              "html": "<p>Le <strong>annotazioni di tipo</strong> (<em>type annotations</em>) documentano che tipo di dati una funzione si aspetta e che tipo restituisce. Sono <strong>suggerimenti</strong>, non obblighi: Python resta a tipizzazione dinamica.</p>"
+              "html": "<p>Le <strong>annotazioni di tipo</strong> (<em>type annotations</em>) documentano che tipo di dati una funzione si aspetta e che tipo restituisce. Sono <strong>suggerimenti</strong>, non obblighi.</p>"
             },
             {
               "type": "prose",
@@ -4283,7 +4300,7 @@
                     },
                     {
                       "type": "prose",
-                      "html": "<ul>\n<li><strong>Documentano</strong> l'interfaccia: chi legge sa subito cosa passare e cosa aspettarsi.</li>\n<li><strong>Aiutano l'editor</strong>: completamento automatico e suggerimenti migliori.</li>\n<li><strong>Permettono controlli automatici</strong> con strumenti come <code>mypy</code>.</li>\n<li><strong>Fanno emergere gli errori</strong> prima di eseguire il programma.</li>\n<li><strong>Non cambiano il codice</strong>: Python resta a tipizzazione dinamica.</li>\n</ul>"
+                      "html": "<ul>\n<li><strong>Documentano</strong> l'interfaccia: chi legge sa subito cosa passare e cosa aspettarsi.</li>\n<li><strong>Aiutano l'editor</strong>: completamento automatico e suggerimenti migliori.</li>\n<li><strong>Permettono controlli automatici</strong> con strumenti come <code>mypy</code>.</li>\n<li><strong>Fanno emergere gli errori</strong> prima di eseguire il programma.</li>\n<li><strong>Non cambiano il codice</strong>: restano solo annotazioni.</li>\n</ul>"
                     },
                     {
                       "type": "code",
@@ -4618,9 +4635,820 @@
       "stats": {
         "sections": 6,
         "subsections": 21,
-        "details": 32,
-        "words": 2423,
-        "readTime": 13
+        "details": 28,
+        "words": 2723,
+        "readTime": 15
+      }
+    },
+    {
+      "id": "prime/cheatsheet-1",
+      "slug": "cheatsheet-1",
+      "track": "prime",
+      "title": "Cheatsheet Python 1",
+      "order": 5,
+      "summary": "Variabili, liste, condizioni, ciclo while, esempi ed errori comuni in formato schematico.",
+      "hasSections": true,
+      "sections": [
+        {
+          "id": "variabili-e-tipi",
+          "number": "01",
+          "index": 1,
+          "title": "Variabili e tipi",
+          "titleHtml": "Variabili e tipi",
+          "lead": [
+            {
+              "type": "prose",
+              "html": "<p>Una <strong>variabile</strong> è un nome che punta a un valore; Python deduce il tipo dal valore scritto.</p>"
+            }
+          ],
+          "groups": [
+            {
+              "id": "variabili-e-tipi-1",
+              "number": "1.1",
+              "title": "Variabili e tipi",
+              "titleHtml": "Variabili e tipi",
+              "blocks": [
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "nome = \"Ada\"       # str   → testo\neta = 36           # int   → intero\nprezzo = 3.5       # float → numero con la virgola\nok = True          # bool  → True / False\nvoti = [6, 7, 8]   # list  → lista di valori\n\nprint(nome, eta)   # Ada 36\nprint(type(eta))   # <class 'int'>"
+                },
+                {
+                  "type": "prose",
+                  "html": "<ul>\n<li><code>=</code> si legge «metti dentro» e assegna, non confronta.</li>\n<li>Una variabile va inizializzata prima di usarla (<code>NameError</code>).</li>\n<li><code>print(...)</code> mostra a schermo; <code>type(...)</code> dice il tipo.</li>\n</ul>"
+                }
+              ]
+            },
+            {
+              "id": "liste-uso-base",
+              "number": "1.2",
+              "title": "Liste: uso base",
+              "titleHtml": "Liste: uso base",
+              "blocks": [
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "voti = [6, 7, 8]\nvoti[0]           # 6   → primo elemento\nvoti[2] = 9       # modifica il terzo elemento\nlen(voti)         # 3   → quanti elementi\nvoti.append(10)   # [6, 7, 9, 10]"
+                },
+                {
+                  "type": "prose",
+                  "html": "<ul>\n<li>Gli indici partono da <code>0</code>: in <code>n</code> elementi l'ultimo indice è <code>n - 1</code>.</li>\n<li><code>append(x)</code> aggiunge un elemento in fondo e modifica la lista.</li>\n<li><code>len(lista)</code> restituisce il numero di elementi.</li>\n</ul>"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "condizioni-if--elif--else",
+          "number": "02",
+          "index": 2,
+          "title": "Condizioni: if / elif / else",
+          "titleHtml": "Condizioni: <code>if</code> / <code>elif</code> / <code>else</code>",
+          "lead": [
+            {
+              "type": "prose",
+              "html": "<p>Esegui un blocco solo se una condizione è vera; <code>elif</code> ed <code>else</code> provano le alternative in ordine.</p>"
+            }
+          ],
+          "groups": [
+            {
+              "id": "sintassi",
+              "number": "2.1",
+              "title": "Sintassi",
+              "titleHtml": "Sintassi",
+              "blocks": [
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "if condizione:\n    print(\"condizione vera\")"
+                },
+                {
+                  "type": "prose",
+                  "html": "<ul>\n<li>Dopo la condizione serve <code>:</code>.</li>\n<li>Il corpo è indentato di un tab (o 4 spazi).</li>\n<li>Il blocco parte solo se la condizione vale <code>True</code>.</li>\n</ul>"
+                }
+              ]
+            },
+            {
+              "id": "if--elif--else",
+              "number": "2.2",
+              "title": "if / elif / else",
+              "titleHtml": "<code>if</code> / <code>elif</code> / <code>else</code>",
+              "blocks": [
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "voto = 7\n\nif voto >= 9:\n    print(\"Ottimo\")\nelif voto >= 6:\n    print(\"Sufficiente\")\nelse:\n    print(\"Insufficiente\")"
+                },
+                {
+                  "type": "prose",
+                  "html": "<ul>\n<li><code>if</code> è il primo controllo, obbligatorio.</li>\n<li><code>elif</code> viene controllato solo se i precedenti erano falsi.</li>\n<li><code>else</code> non ha condizione ed è l'ultima alternativa.</li>\n<li>Di tutta la catena si esegue un solo blocco.</li>\n</ul>"
+                }
+              ]
+            },
+            {
+              "id": "if-separati-vs-elif",
+              "number": "2.3",
+              "title": "if separati vs elif",
+              "titleHtml": "<code>if</code> separati vs <code>elif</code>",
+              "blocks": [
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "# if separati: si controllano tutti\nif x > 0:\n    print(\"positivo\")\nif x > 10:\n    print(\"grande\")\n\n# if / elif: si ferma al primo vero\nif x > 0:\n    print(\"positivo\")\nelif x > 10:\n    print(\"grande\")"
+                },
+                {
+                  "type": "prose",
+                  "html": "<p><code>elif</code> serve quando le alternative si escludono a vicenda.</p>"
+                }
+              ]
+            },
+            {
+              "id": "condizioni-e-operatori",
+              "number": "2.4",
+              "title": "Condizioni e operatori",
+              "titleHtml": "Condizioni e operatori",
+              "blocks": [
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "5 == 5    # True   uguale\n5 != 3    # True   diverso\n5 > 3     # True   maggiore\n5 <= 5    # True   minore o uguale"
+                },
+                {
+                  "type": "prose",
+                  "html": "<ul>\n<li><code>and</code> = entrambe vere; <code>or</code> = almeno una; <code>not</code> = nega.</li>\n<li><code>voto >= 6 and voto &#x3C;= 10</code> controlla un intervallo.</li>\n<li><code>=</code> assegna, <code>==</code> confronta: <code>if x = 5:</code> è un errore.</li>\n</ul>"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ciclo-while",
+          "number": "03",
+          "index": 3,
+          "title": "Ciclo while",
+          "titleHtml": "Ciclo <code>while</code>",
+          "lead": [
+            {
+              "type": "prose",
+              "html": "<p>Ripete un blocco finché la condizione è vera: servono inizializzazione, condizione e aggiornamento.</p>"
+            }
+          ],
+          "groups": [
+            {
+              "id": "sintassi-ed-esempio-completo",
+              "number": "3.1",
+              "title": "Sintassi ed esempio completo",
+              "titleHtml": "Sintassi ed esempio completo",
+              "blocks": [
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "i = 0             # 1. inizializza il controllo\nwhile i < 3:      # 2. condizione controllata ogni giro\n    print(i)      #    corpo\n    i = i + 1     # 3. aggiorna (altrimenti ciclo infinito)\nprint(\"fine\")"
+                },
+                {
+                  "type": "prose",
+                  "html": "<p>Output: <code>0</code>, <code>1</code>, <code>2</code>, <code>fine</code>.</p>"
+                },
+                {
+                  "type": "prose",
+                  "html": "<ul>\n<li>La condizione è controllata <strong>prima</strong> del corpo.</li>\n<li>Se è subito falsa, il corpo non viene eseguito nemmeno una volta.</li>\n<li>La variabile di controllo va aggiornata <strong>dentro</strong> il ciclo.</li>\n</ul>"
+                }
+              ]
+            },
+            {
+              "id": "traccia-e-attenzione",
+              "number": "3.2",
+              "title": "Traccia e attenzione",
+              "titleHtml": "Traccia e attenzione",
+              "blocks": [
+                {
+                  "type": "table",
+                  "html": "<div class=\"table-wrap\"><table>\n<thead>\n<tr>\n<th>controllo</th>\n<th>corpo</th>\n<th><code>i</code> dopo</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>0 &#x3C; 3</code> vero</td>\n<td>stampa <code>0</code></td>\n<td><code>1</code></td>\n</tr>\n<tr>\n<td><code>1 &#x3C; 3</code> vero</td>\n<td>stampa <code>1</code></td>\n<td><code>2</code></td>\n</tr>\n<tr>\n<td><code>2 &#x3C; 3</code> vero</td>\n<td>stampa <code>2</code></td>\n<td><code>3</code></td>\n</tr>\n<tr>\n<td><code>3 &#x3C; 3</code> falso</td>\n<td>esce</td>\n<td><code>3</code></td>\n</tr>\n</tbody>\n</table></div>"
+                },
+                {
+                  "type": "callout",
+                  "label": "N.B.",
+                  "labelHtml": "N.B.",
+                  "tone": "note",
+                  "html": "<p>Se la condizione non diventa mai falsa il ciclo è infinito: controlla sempre l'aggiornamento.</p>"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "esempi-ultra-comuni",
+          "number": "04",
+          "index": 4,
+          "title": "Esempi ultra comuni",
+          "titleHtml": "Esempi ultra comuni",
+          "lead": [
+            {
+              "type": "prose",
+              "html": "<p>Pattern di base da riconoscere a colpo d'occhio.</p>"
+            }
+          ],
+          "groups": [
+            {
+              "id": "scorrere-da-0-a-n---1",
+              "number": "4.1",
+              "title": "Scorrere da 0 a n - 1",
+              "titleHtml": "Scorrere da <code>0</code> a <code>n - 1</code>",
+              "blocks": [
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "n = 5\ni = 0\nwhile i < n:\n    print(i)      # 0 1 2 3 4\n    i = i + 1"
+                },
+                {
+                  "type": "prose",
+                  "html": "<p>Scorciatoia equivalente:</p>"
+                },
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "for i in range(n):\n    print(i)      # 0 1 2 3 4"
+                }
+              ]
+            },
+            {
+              "id": "sommare-da-1-a-n",
+              "number": "4.2",
+              "title": "Sommare da 1 a n",
+              "titleHtml": "Sommare da <code>1</code> a <code>n</code>",
+              "blocks": [
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "n = 5\nsomma = 0\ni = 1\nwhile i <= n:\n    somma = somma + i\n    i = i + 1\nprint(somma)      # 15"
+                }
+              ]
+            },
+            {
+              "id": "pari-o-dispari",
+              "number": "4.3",
+              "title": "Pari o dispari",
+              "titleHtml": "Pari o dispari",
+              "blocks": [
+                {
+                  "type": "prose",
+                  "html": "<p><code>n % 2</code> è il resto della divisione: vale <code>0</code> se <code>n</code> è pari.</p>"
+                },
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "n = 8\nif n % 2 == 0:\n    print(\"pari\")\nelse:\n    print(\"dispari\")"
+                }
+              ]
+            },
+            {
+              "id": "scorrere-e-contare-in-una-lista",
+              "number": "4.4",
+              "title": "Scorrere e contare in una lista",
+              "titleHtml": "Scorrere e contare in una lista",
+              "blocks": [
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "voti = [6, 7, 8]\ni = 0\nwhile i < len(voti):\n    print(voti[i])\n    i = i + 1\n\nnumeri = [3, 8, 5, 10]\nconta = 0\nfor n in numeri:\n    if n % 2 == 0:\n        conta = conta + 1\nprint(conta)      # 2"
+                },
+                {
+                  "type": "prose",
+                  "html": "<ul>\n<li>Con il <code>while</code> e <code>len(lista)</code> si usano gli indici <code>0 ... n - 1</code>.</li>\n<li>Con il <code>for</code> si leggono direttamente i valori.</li>\n</ul>"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "errori-ultra-comuni",
+          "number": "05",
+          "index": 5,
+          "title": "Errori ultra comuni",
+          "titleHtml": "Errori ultra comuni",
+          "lead": [
+            {
+              "type": "prose",
+              "html": "<p>Leggere il messaggio d'errore è metà del lavoro: Python indica riga e motivo.</p>"
+            }
+          ],
+          "groups": [
+            {
+              "id": "leggere-un-errore",
+              "number": "5.1",
+              "title": "Leggere un errore",
+              "titleHtml": "Leggere un errore",
+              "blocks": [
+                {
+                  "type": "prose",
+                  "html": "<ul>\n<li><code>SyntaxError</code>: Python non capisce la sintassi; guarda la riga indicata.</li>\n<li><code>IndentationError</code>: il rientro del blocco non è corretto.</li>\n<li><code>NameError</code>: variabile o funzione usata con un nome sbagliato o prima di crearla.</li>\n<li>In VS Code la parte sbagliata è sottolineata in rosso: passa il mouse e leggi.</li>\n</ul>"
+                }
+              ]
+            },
+            {
+              "id": "due-punti-e-indentazione",
+              "number": "5.2",
+              "title": "Due punti e indentazione",
+              "titleHtml": "Due punti e indentazione",
+              "blocks": [
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "if x > 0        # ✗ SyntaxError: manca ':'\n    print(\"sì\")\n\nif x > 0:       # ✓\n    print(\"sì\")"
+                },
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "if a < b:\nprint(\"a\")      # ✗ IndentationError\n\nif a < b:\n    print(\"a\")  # ✓"
+                },
+                {
+                  "type": "prose",
+                  "html": "<ul>\n<li>I due punti servono dopo <code>if</code>, <code>elif</code>, <code>else</code>, <code>while</code>, <code>for</code>, <code>def</code>.</li>\n<li>Tutte le righe dello stesso blocco hanno lo stesso rientro.</li>\n<li>Non mischiare tab e spazi.</li>\n</ul>"
+                }
+              ]
+            },
+            {
+              "id": "-contro---contro-",
+              "number": "5.3",
+              "title": "= contro ==, < contro <=",
+              "titleHtml": "<code>=</code> contro <code>==</code>, <code>&#x3C;</code> contro <code>&#x3C;=</code>",
+              "blocks": [
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "if x = 5:       # ✗ assegna, non confronta\nif x == 5:      # ✓ confronta"
+                },
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "while i < 3:    # si ferma a 2 → 0 1 2\nwhile i <= 3:   # include il 3 → 0 1 2 3"
+                }
+              ]
+            },
+            {
+              "id": "altri-classici",
+              "number": "5.4",
+              "title": "Altri classici",
+              "titleHtml": "Altri classici",
+              "blocks": [
+                {
+                  "type": "prose",
+                  "html": "<ul>\n<li>Maiuscole e minuscole contano: <code>Voto</code> e <code>voto</code> sono variabili diverse.</li>\n<li>Dimenticare <code>i = i + 1</code> dentro un <code>while</code> produce un ciclo infinito.</li>\n<li><code>else</code> non vuole una condizione: si scrive <code>else:</code>, non <code>else x > 0:</code>.</li>\n<li>Parentesi o virgolette non chiuse danno <code>SyntaxError</code>.</li>\n</ul>"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "preamble": [],
+      "stats": {
+        "sections": 5,
+        "subsections": 16,
+        "details": 0,
+        "words": 405,
+        "readTime": 2
+      }
+    },
+    {
+      "id": "prime/cheatsheet-2",
+      "slug": "cheatsheet-2",
+      "track": "prime",
+      "title": "Cheatsheet Python 2",
+      "order": 6,
+      "summary": "Ciclo for, range, for each, enumerate, funzioni utili, f-string, slicing e funzioni in formato schematico.",
+      "hasSections": true,
+      "sections": [
+        {
+          "id": "ciclo-for-e-range",
+          "number": "01",
+          "index": 1,
+          "title": "Ciclo for e range()",
+          "titleHtml": "Ciclo <code>for</code> e <code>range()</code>",
+          "lead": [
+            {
+              "type": "prose",
+              "html": "<p>Il <code>for</code> ripete un blocco su una sequenza o sui valori generati da <code>range()</code>.</p>"
+            }
+          ],
+          "groups": [
+            {
+              "id": "sintassi-del-for",
+              "number": "1.1",
+              "title": "Sintassi del for",
+              "titleHtml": "Sintassi del <code>for</code>",
+              "blocks": [
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "for variabile in sequenza:\n    # corpo: una volta per ogni elemento"
+                },
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "for v in [6, 7, 8]:\n    print(v)          # 6 7 8\n\nfor c in \"ciao\":\n    print(c)          # c i a o"
+                },
+                {
+                  "type": "prose",
+                  "html": "<ul>\n<li><code>for</code> + nome + <code>in</code> + sequenza + <code>:</code>.</li>\n<li>Il corpo è indentato; <code>variabile</code> assume un elemento per giro.</li>\n<li>Il numero di giri è già deciso dalla lunghezza della sequenza.</li>\n</ul>"
+                }
+              ]
+            },
+            {
+              "id": "range-1-2-3-parametri",
+              "number": "1.2",
+              "title": "range(): 1, 2, 3 parametri",
+              "titleHtml": "<code>range()</code>: 1, 2, 3 parametri",
+              "blocks": [
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "range(4)              # 0 1 2 3\nrange(2, 6)           # 2 3 4 5\nrange(0, 10, 2)       # 0 2 4 6 8\nrange(5, 0, -1)       # 5 4 3 2 1"
+                },
+                {
+                  "type": "table",
+                  "html": "<div class=\"table-wrap\"><table>\n<thead>\n<tr>\n<th>Scrittura</th>\n<th>Valori</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>range(fine)</code></td>\n<td><code>0 ... fine - 1</code></td>\n</tr>\n<tr>\n<td><code>range(inizio, fine)</code></td>\n<td><code>inizio ... fine - 1</code></td>\n</tr>\n<tr>\n<td><code>range(inizio, fine, passo)</code></td>\n<td>avanza di <code>passo</code></td>\n</tr>\n</tbody>\n</table></div>"
+                },
+                {
+                  "type": "prose",
+                  "html": "<ul>\n<li><code>inizio</code> è incluso, <code>fine</code> è sempre escluso.</li>\n<li>Il passo predefinito è <code>1</code>; se è negativo si conta all'indietro.</li>\n<li>Se il passo va nella direzione sbagliata il ciclo è vuoto.</li>\n</ul>"
+                }
+              ]
+            },
+            {
+              "id": "for-sugli-indici",
+              "number": "1.3",
+              "title": "for sugli indici",
+              "titleHtml": "<code>for</code> sugli indici",
+              "blocks": [
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "voti = [6, 7, 8]\nfor i in range(len(voti)):\n    print(i, voti[i])      # 0 6 | 1 7 | 2 8"
+                },
+                {
+                  "type": "prose",
+                  "html": "<p><code>range(len(voti))</code> copre tutti gli indici validi: serve quando bisogna modificare gli elementi o confrontarli con i vicini.</p>"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "for-each-e-enumerate",
+          "number": "02",
+          "index": 2,
+          "title": "for each e enumerate",
+          "titleHtml": "<code>for each</code> e <code>enumerate</code>",
+          "lead": [
+            {
+              "type": "prose",
+              "html": "<p>Scorrere direttamente i valori o avere insieme posizione e valore.</p>"
+            }
+          ],
+          "groups": [
+            {
+              "id": "for-each",
+              "number": "2.1",
+              "title": "for each",
+              "titleHtml": "<code>for each</code>",
+              "blocks": [
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "voti = [6, 7, 8]\nfor voto in voti:\n    print(voto)            # 6 7 8\n\nfor c in \"ciao\":\n    print(c)               # c i a o"
+                },
+                {
+                  "type": "prose",
+                  "html": "<ul>\n<li>Scorre i <strong>valori</strong>, senza <code>range()</code> né <code>lista[i]</code>.</li>\n<li><code>voto</code> è una copia: riassegnarla non modifica la lista.</li>\n<li>Funziona su liste, stringhe e altre collezioni.</li>\n</ul>"
+                }
+              ]
+            },
+            {
+              "id": "enumerate",
+              "number": "2.2",
+              "title": "enumerate()",
+              "titleHtml": "<code>enumerate()</code>",
+              "blocks": [
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "for i, voto in enumerate(voti):\n    print(i, voto)         # 0 6 | 1 7 | 2 8\n\nfor pos, nome in enumerate([\"Ada\", \"Luca\"], start=1):\n    print(pos, nome)       # 1 Ada | 2 Luca"
+                },
+                {
+                  "type": "prose",
+                  "html": "<ul>\n<li>Restituisce una coppia <code>(indice, valore)</code> a ogni giro.</li>\n<li><code>start=1</code> fa partire il conteggio da <code>1</code> (default <code>0</code>).</li>\n<li>È la scelta giusta quando servono sia indice sia valore.</li>\n</ul>"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "funzioni-utili",
+          "number": "03",
+          "index": 3,
+          "title": "Funzioni utili",
+          "titleHtml": "Funzioni utili",
+          "lead": [
+            {
+              "type": "prose",
+              "html": "<p>Funzioni già pronte: non modificano l'originale, tranne i metodi della lista.</p>"
+            }
+          ],
+          "groups": [
+            {
+              "id": "sum-min-e-max",
+              "number": "3.1",
+              "title": "sum(), min() e max()",
+              "titleHtml": "<code>sum()</code>, <code>min()</code> e <code>max()</code>",
+              "blocks": [
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "numeri = [3, 8, 5, 10]\nsum(numeri)                 # 26\nmin(numeri)                 # 3\nmax(numeri)                 # 10\nsum(numeri) / len(numeri)   # 6.5\n\nsum([1, 2, 3], 10)          # 16 (parte da 10)"
+                },
+                {
+                  "type": "prose",
+                  "html": "<ul>\n<li><code>sum([])</code> vale <code>0</code>.</li>\n<li><code>min([])</code> e <code>max([])</code> danno <code>ValueError</code>: controlla prima <code>len(lista) > 0</code>.</li>\n<li><code>max(3, 7, 2)</code> vale <code>7</code>: accettano anche più argomenti.</li>\n<li><code>key=...</code> è opzionale: <code>max(parole, key=len)</code> sceglie la più lunga.</li>\n</ul>"
+                }
+              ]
+            },
+            {
+              "id": "sorted-e-sort",
+              "number": "3.2",
+              "title": "sorted() e sort()",
+              "titleHtml": "<code>sorted()</code> e <code>sort()</code>",
+              "blocks": [
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "voti = [8, 6, 9, 7]\n\nordinati = sorted(voti)     # nuova lista: [6, 7, 8, 9]\nvoti.sort()                 # modifica sul posto: [6, 7, 8, 9]\n\nsorted(voti, reverse=True)  # [9, 8, 7, 6]\nsorted(parole, key=len)     # ordina per lunghezza"
+                },
+                {
+                  "type": "prose",
+                  "html": "<ul>\n<li><code>sorted()</code> restituisce una nuova lista e non tocca l'originale.</li>\n<li><code>sort()</code> modifica la lista e restituisce <code>None</code>.</li>\n<li><code>reverse=True</code> ordina al contrario; non è <code>.reverse()</code>.</li>\n<li><code>key</code> è una funzione opzionale applicata a ogni elemento.</li>\n</ul>"
+                }
+              ]
+            },
+            {
+              "id": "reverse",
+              "number": "3.3",
+              "title": "reverse()",
+              "titleHtml": "<code>reverse()</code>",
+              "blocks": [
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "v = [1, 2, 3]\nv[::-1]        # [3, 2, 1]  nuova lista invertita\nv.reverse()    # [3, 2, 1]  sul posto, restituisce None"
+                }
+              ]
+            },
+            {
+              "id": "operatore-in",
+              "number": "3.4",
+              "title": "Operatore in",
+              "titleHtml": "Operatore <code>in</code>",
+              "blocks": [
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "lista = [4, 8, 15]\n15 in lista              # True\n7 in lista               # False\n\"a\" in \"casa\"            # True\n\"z\" not in \"casa\"        # True"
+                },
+                {
+                  "type": "prose",
+                  "html": "<p><code>in</code> controlla se un elemento compare nella sequenza; <code>not in</code> è la forma negata.</p>"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "f-string",
+          "number": "04",
+          "index": 4,
+          "title": "f-string",
+          "titleHtml": "f-string",
+          "lead": [
+            {
+              "type": "prose",
+              "html": "<p>Una stringa preceduta da <code>f</code> con espressioni dentro <code>{}</code> sostituite dal loro valore.</p>"
+            }
+          ],
+          "groups": [
+            {
+              "id": "uso-base",
+              "number": "4.1",
+              "title": "Uso base",
+              "titleHtml": "Uso base",
+              "blocks": [
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "nome = \"Ada\"\neta = 36\n\nprint(f\"Ciao {nome}, hai {eta} anni.\")\n# Ciao Ada, hai 36 anni.\n\nprint(f\"Media: {sum([7, 4, 9, 6]) / 4}\")   # Media: 6.5"
+                },
+                {
+                  "type": "prose",
+                  "html": "<ul>\n<li>La <code>f</code> davanti alle virgolette attiva le sostituzioni.</li>\n<li>Dentro <code>{...}</code> va una variabile o un'espressione valida.</li>\n<li>Non serve <code>str()</code>: la f-string converte da sola.</li>\n</ul>"
+                }
+              ]
+            },
+            {
+              "id": "graffe-letterali",
+              "number": "4.2",
+              "title": "Graffe letterali",
+              "titleHtml": "Graffe letterali",
+              "blocks": [
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "print(f\"{{}} contiene un'espressione\")\n# {} contiene un'espressione"
+                },
+                {
+                  "type": "prose",
+                  "html": "<ul>\n<li><code>{{</code> produce <code>{</code>, <code>}}</code> produce <code>}</code>.</li>\n<li>Una graffa singola apre sempre una sostituzione.</li>\n</ul>"
+                }
+              ]
+            },
+            {
+              "id": "formattazione",
+              "number": "4.3",
+              "title": "Formattazione",
+              "titleHtml": "Formattazione",
+              "blocks": [
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "media = 6.5\nprint(f\"{media:.2f}\")       # 6.50   due decimali\nprint(f\"{0.734:.1%}\")       # 73.4%  percentuale\nprint(f\"{7:02d}\")           # 07     due cifre con zero\n\nore, minuti = 9, 5\nprint(f\"{ore:02d}:{minuti:02d}\")   # 09:05\n\nprint(f\"{'Ada':<10}{8:>5}\")        # Ada            8"
+                },
+                {
+                  "type": "prose",
+                  "html": "<ul>\n<li>Dopo <code>:</code> va la specifica di formato.</li>\n<li><code>.Nf</code> = <code>N</code> cifre decimali; <code>%</code> moltiplica per 100 e aggiunge il simbolo.</li>\n<li><code>0Nd</code> = almeno <code>N</code> cifre riempite con zeri.</li>\n<li><code>&#x3C;</code>, <code>></code>, <code>^</code> = sinistra, destra, centro; il numero è la larghezza minima.</li>\n</ul>"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "indici-negativi-e-slicing",
+          "number": "05",
+          "index": 5,
+          "title": "Indici negativi e slicing",
+          "titleHtml": "Indici negativi e slicing",
+          "lead": [
+            {
+              "type": "prose",
+              "html": "<p>Gli indici negativi contano dalla fine; lo slicing prende una sottosequenza in una riga.</p>"
+            }
+          ],
+          "groups": [
+            {
+              "id": "indici-negativi",
+              "number": "5.1",
+              "title": "Indici negativi",
+              "titleHtml": "Indici negativi",
+              "blocks": [
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "v = [10, 20, 30, 40, 50]\nv[-1]     # 50   ultimo    = v[len(v) - 1]\nv[-2]     # 40   penultimo"
+                },
+                {
+                  "type": "prose",
+                  "html": "<ul>\n<li><code>v[-i]</code> equivale a <code>v[len(v) - i]</code>.</li>\n<li>Un indice fuori range dà <code>IndexError</code>.</li>\n</ul>"
+                }
+              ]
+            },
+            {
+              "id": "sintassi-e-forme",
+              "number": "5.2",
+              "title": "Sintassi e forme",
+              "titleHtml": "Sintassi e forme",
+              "blocks": [
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "sequenza[inizio:fine:passo]"
+                },
+                {
+                  "type": "table",
+                  "html": "<div class=\"table-wrap\"><table>\n<thead>\n<tr>\n<th>Forma</th>\n<th>Significato</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>v[1:4]</code></td>\n<td>indici 1, 2, 3 (4 escluso)</td>\n</tr>\n<tr>\n<td><code>v[:3]</code></td>\n<td>dall'inizio a 3 escluso</td>\n</tr>\n<tr>\n<td><code>v[3:]</code></td>\n<td>da 3 fino alla fine</td>\n</tr>\n<tr>\n<td><code>v[:]</code></td>\n<td>copia completa</td>\n</tr>\n<tr>\n<td><code>v[::2]</code></td>\n<td>uno ogni due</td>\n</tr>\n<tr>\n<td><code>v[::-1]</code></td>\n<td>tutta la sequenza al contrario</td>\n</tr>\n</tbody>\n</table></div>"
+                },
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "v = [10, 20, 30, 40, 50]\nv[1:3]    # [20, 30]\nv[-2:]    # [40, 50]\nv[:-2]    # [10, 20, 30]\nv[::-1]   # [50, 40, 30, 20, 10]"
+                },
+                {
+                  "type": "prose",
+                  "html": "<ul>\n<li><code>inizio</code> è incluso, <code>fine</code> è escluso, <code>passo</code> default <code>1</code>.</li>\n<li>Lo slice restituisce sempre una <strong>nuova</strong> sequenza.</li>\n<li>Uno slice fuori range restituisce <code>[]</code> senza errore.</li>\n</ul>"
+                }
+              ]
+            },
+            {
+              "id": "casi-utili",
+              "number": "5.3",
+              "title": "Casi utili",
+              "titleHtml": "Casi utili",
+              "blocks": [
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "copia = v[:]             # copia indipendente (non alias)\nv[1:] + v[:1]            # ruota a sinistra\nv[-1:] + v[:-1]          # ruota a destra\npalindroma = s == s[::-1]"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "funzioni",
+          "number": "06",
+          "index": 6,
+          "title": "Funzioni",
+          "titleHtml": "Funzioni",
+          "lead": [
+            {
+              "type": "prose",
+              "html": "<p>Una funzione raggruppa un calcolo con un nome e restituisce un risultato.</p>"
+            }
+          ],
+          "groups": [
+            {
+              "id": "sintassi-e-chiamata",
+              "number": "6.1",
+              "title": "Sintassi e chiamata",
+              "titleHtml": "Sintassi e chiamata",
+              "blocks": [
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "def somma(a, b):\n    return a + b\n\nx = somma(2, 3)      # x riceve 5\nprint(somma(2, 3))   # 5"
+                },
+                {
+                  "type": "prose",
+                  "html": "<ul>\n<li><code>def nome(parametri):</code> definisce; il corpo è indentato.</li>\n<li><code>def</code> prepara la funzione, <code>nome(argomenti)</code> la chiama.</li>\n<li><code>return</code> consegna il risultato a chi ha chiamato; senza <code>return</code> il risultato è <code>None</code>.</li>\n<li>La funzione va definita prima della chiamata.</li>\n</ul>"
+                }
+              ]
+            },
+            {
+              "id": "parametri-default-e-nomi",
+              "number": "6.2",
+              "title": "Parametri: default e nomi",
+              "titleHtml": "Parametri: default e nomi",
+              "blocks": [
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "def saluta(nome, saluto=\"Ciao\"):\n    return saluto + \" \" + nome\n\nsaluta(\"Ada\")                    # Ciao Ada\nsaluta(\"Ada\", \"Buongiorno\")      # Buongiorno Ada\nsaluta(saluto=\"Ehi\", nome=\"Ada\") # Ehi Ada"
+                },
+                {
+                  "type": "prose",
+                  "html": "<ul>\n<li>Un parametro con default è opzionale.</li>\n<li>I parametri con default vanno dopo quelli obbligatori.</li>\n<li>Gli argomenti per nome si leggono meglio e possono cambiare ordine.</li>\n</ul>"
+                }
+              ]
+            },
+            {
+              "id": "return-print-e-più-valori",
+              "number": "6.3",
+              "title": "return, print e più valori",
+              "titleHtml": "<code>return</code>, <code>print</code> e più valori",
+              "blocks": [
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "def somma_stampa(a, b):\n    print(a + b)          # mostra, ma restituisce None\n\ndef somma_ritorna(a, b):\n    return a + b          # consegna il valore\n\ndef min_max(lista):\n    return min(lista), max(lista)\n\nbasso, alto = min_max([3, 7, 2])   # 2 7"
+                },
+                {
+                  "type": "prose",
+                  "html": "<ul>\n<li><code>print</code> mostra a schermo; <code>return</code> consegna al programma.</li>\n<li><code>return</code> termina subito la funzione: il codice dopo non viene eseguito.</li>\n<li><code>return a, b</code> restituisce una <strong>tupla</strong>, cioè una lista immutabile, che si può spacchettare.</li>\n</ul>"
+                }
+              ]
+            },
+            {
+              "id": "annotazioni-di-tipo",
+              "number": "6.4",
+              "title": "Annotazioni di tipo",
+              "titleHtml": "Annotazioni di tipo",
+              "blocks": [
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "def somma(a: int, b: int) -> int:\n    return a + b\n\ndef saluta(nome: str) -> str:\n    return \"Ciao \" + nome\n\ndef saluta_nessuno(nome: str) -> None:\n    print(\"Ciao\", nome)"
+                },
+                {
+                  "type": "prose",
+                  "html": "<ul>\n<li><code>parametro: tipo</code> indica l'input atteso; <code>-> tipo</code> l'output.</li>\n<li>Sono suggerimenti e documentazione, non obblighi controllati a runtime.</li>\n<li><code>list[int]</code> richiede Python 3.9+; <code>int | None</code> richiede Python 3.10+.</li>\n</ul>"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "preamble": [],
+      "stats": {
+        "sections": 6,
+        "subsections": 19,
+        "details": 0,
+        "words": 652,
+        "readTime": 4
       }
     },
     {
@@ -9559,7 +10387,11 @@
             },
             {
               "type": "prose",
-              "html": "<ul>\n<li>Funzione come <strong>ricetta</strong>: la scriviamo una volta, poi la usiamo quando serve.</li>\n<li>Modello mentale: <strong>input → funzione → output</strong>.</li>\n<li>Chi usa la funzione deve sapere solo <strong>cosa entra</strong> e <strong>cosa esce</strong>, non come funziona dentro.</li>\n<li>Ogni volta che un pezzo di codice compare più di una volta, dovrebbe diventare una funzione.</li>\n</ul>"
+              "html": "<p>I <strong>4 punti chiave</strong>:</p>"
+            },
+            {
+              "type": "prose",
+              "html": "<ul>\n<li><strong>Rimuovere duplicazione di codice</strong>: lo stesso calcolo si scrive una volta sola.</li>\n<li><strong>Introdurre logica centralizzata</strong>: se la formula cambia, si corregge in un solo punto.</li>\n<li><strong>Introdurre modularità e riusabilità</strong>: ogni funzione è un pezzo indipendente che si può richiamare più volte.</li>\n<li><strong>Introdurre astrazione e semplificazione del codice</strong>: chi legge vede input e output senza perdersi nei dettagli.</li>\n</ul>"
             }
           ],
           "groups": [
@@ -9634,30 +10466,28 @@
               "titleHtml": "Il modello input → funzione → output",
               "blocks": [
                 {
-                  "type": "collapse",
+                  "type": "heading",
+                  "depth": 4,
+                  "id": "la-funzione-come-scatola-input-elaborazione-output",
                   "title": "La funzione come scatola: input, elaborazione, output",
-                  "titleHtml": "La funzione come scatola: input, elaborazione, output",
-                  "variant": "plain",
-                  "open": false,
-                  "blocks": [
-                    {
-                      "type": "prose",
-                      "html": "<p>Una funzione si comporta come una <strong>scatola</strong>:</p>"
-                    },
-                    {
-                      "type": "code",
-                      "lang": "text",
-                      "code": "   input  ─────▶  FUNZIONE  ─────▶  output\n (argomenti)                       (valore di ritorno)"
-                    },
-                    {
-                      "type": "prose",
-                      "html": "<ul>\n<li><strong>input</strong>: i dati che diamo alla funzione quando la chiamiamo;</li>\n<li><strong>funzione</strong>: le istruzioni che elaborano quei dati;</li>\n<li><strong>output</strong>: il risultato che la funzione ci restituisce.</li>\n</ul>"
-                    },
-                    {
-                      "type": "prose",
-                      "html": "<p>Chi usa la funzione non deve sapere <strong>come</strong> funziona dentro: gli basta sapere <strong>cosa entra</strong> e <strong>cosa esce</strong>.</p>"
-                    }
-                  ]
+                  "titleHtml": "La funzione come scatola: input, elaborazione, output"
+                },
+                {
+                  "type": "prose",
+                  "html": "<p>Una funzione si comporta come una <strong>scatola</strong>:</p>"
+                },
+                {
+                  "type": "code",
+                  "lang": "text",
+                  "code": "   input  ─────▶  FUNZIONE  ─────▶  output\n (argomenti)                       (valore di ritorno)"
+                },
+                {
+                  "type": "prose",
+                  "html": "<ul>\n<li><strong>input</strong>: i dati che diamo alla funzione quando la chiamiamo;</li>\n<li><strong>funzione</strong>: le istruzioni che elaborano quei dati;</li>\n<li><strong>output</strong>: il risultato che la funzione ci restituisce.</li>\n</ul>"
+                },
+                {
+                  "type": "prose",
+                  "html": "<p>Chi usa la funzione non deve sapere <strong>come</strong> funziona dentro: gli basta sapere <strong>cosa entra</strong> e <strong>cosa esce</strong>.</p>"
                 },
                 {
                   "type": "collapse",
@@ -9696,51 +10526,35 @@
               "titleHtml": "Perché conviene usarle",
               "blocks": [
                 {
-                  "type": "collapse",
-                  "title": "I vantaggi concreti e un esempio",
-                  "titleHtml": "I vantaggi concreti e un esempio",
-                  "variant": "plain",
-                  "open": false,
-                  "blocks": [
-                    {
-                      "type": "heading",
-                      "depth": 4,
-                      "id": "i-vantaggi",
-                      "title": "I vantaggi",
-                      "titleHtml": "I vantaggi"
-                    },
-                    {
-                      "type": "prose",
-                      "html": "<ul>\n<li><strong>Evitano le ripetizioni</strong>: un solo posto da correggere.</li>\n<li><strong>Danno un nome alle idee</strong>: <code>calcola_media(voti)</code> si legge come l'enunciato.</li>\n<li><strong>Isolano la complessità</strong>: per usarla basta conoscere input e output.</li>\n<li><strong>Semplificano i test</strong>: si prova la funzione una volta, non ogni copia.</li>\n<li><strong>Permettono di riusarla</strong>: anche in un altro programma.</li>\n<li><strong>Rendono il <code>main</code> leggibile</strong>: poche righe che raccontano la storia.</li>\n</ul>"
-                    },
-                    {
-                      "type": "heading",
-                      "depth": 4,
-                      "id": "un-esempio-concreto",
-                      "title": "Un esempio concreto",
-                      "titleHtml": "Un esempio concreto"
-                    },
-                    {
-                      "type": "prose",
-                      "html": "<p>Un programma fatto di funzioni:</p>"
-                    },
-                    {
-                      "type": "code",
-                      "lang": "python",
-                      "code": "def leggi_voti():\n    return [7, 4, 9, 6]\n\ndef calcola_media(voti):\n    return sum(voti) / len(voti)\n\ndef stampa_risultato(media):\n    print(\"La media è\", media)\n\ndef main():\n    voti = leggi_voti()\n    media = calcola_media(voti)\n    stampa_risultato(media)\n\nmain()"
-                    },
-                    {
-                      "type": "prose",
-                      "html": "<p>Ogni funzione fa <strong>una cosa sola</strong>, con un nome che lo dice.</p>"
-                    },
-                    {
-                      "type": "callout",
-                      "label": "N.B.",
-                      "labelHtml": "N.B.",
-                      "tone": "note",
-                      "html": "<p>Scomporre un problema in funzioni è il primo passo per scrivere programmi grandi senza perdersi.</p>"
-                    }
-                  ]
+                  "type": "prose",
+                  "html": "<p>In sintesi: usare le funzioni conviene perché la logica si scrive una volta, si corregge in un unico punto e si riusa in più programmi. Ogni funzione ha un nome che dice cosa fa; il codice diventa più astratto, più corto e più facile da leggere.</p>"
+                },
+                {
+                  "type": "heading",
+                  "depth": 4,
+                  "id": "un-esempio-concreto",
+                  "title": "Un esempio concreto",
+                  "titleHtml": "Un esempio concreto"
+                },
+                {
+                  "type": "prose",
+                  "html": "<p>Un programma fatto di funzioni:</p>"
+                },
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "def leggi_voti():\n    return [7, 4, 9, 6]\n\ndef calcola_media(voti):\n    return sum(voti) / len(voti)\n\ndef stampa_risultato(media):\n    print(\"La media è\", media)\n\ndef main():\n    voti = leggi_voti()\n    media = calcola_media(voti)\n    stampa_risultato(media)\n\nmain()"
+                },
+                {
+                  "type": "prose",
+                  "html": "<p>Ogni funzione fa <strong>una cosa sola</strong>, con un nome che lo dice.</p>"
+                },
+                {
+                  "type": "callout",
+                  "label": "N.B.",
+                  "labelHtml": "N.B.",
+                  "tone": "note",
+                  "html": "<p>Scomporre un problema in funzioni è il primo passo per scrivere programmi grandi senza perdersi.</p>"
                 }
               ]
             }
@@ -10297,7 +11111,7 @@
           "lead": [
             {
               "type": "prose",
-              "html": "<p><code>return</code> è il modo in cui una funzione <strong>restituisce</strong> un risultato a chi l'ha chiamata ed è l'<strong>output</strong> del modello input → funzione → output.</p>"
+              "html": "<p><code>return</code> è la parola chiave che <strong>consegna</strong> il risultato di una funzione a chi l'ha chiamata ed è l'<strong>output</strong> del modello input → funzione → output.</p>"
             },
             {
               "type": "prose",
@@ -10306,94 +11120,90 @@
           ],
           "groups": [
             {
-              "id": "return-e-print",
+              "id": "la-keyword-return",
               "number": "4.1",
-              "title": "Return e print",
-              "titleHtml": "Return e print",
+              "title": "La keyword return",
+              "titleHtml": "La keyword <code>return</code>",
               "blocks": [
                 {
+                  "type": "prose",
+                  "html": "<p><code>return</code> può essere scritto in due forme:</p>"
+                },
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "return espressione   # restituisce il valore dell'espressione\nreturn               # restituisce None"
+                },
+                {
+                  "type": "prose",
+                  "html": "<ul>\n<li><code>return espressione</code> valuta l'espressione e la restituisce come risultato della chiamata.</li>\n<li>Il valore restituito <strong>sostituisce</strong> la chiamata: <code>x = somma(2, 3)</code> assegna <code>5</code> a <code>x</code>; dentro un'altra espressione <code>somma(2, 3) * 2</code> usa <code>5</code>.</li>\n<li><code>return</code> <strong>termina subito</strong> la funzione: tutte le istruzioni successive non vengono eseguite.</li>\n<li>Dopo un <code>return</code> non serve un <code>else</code>, perché il resto del blocco è già escluso.</li>\n<li>Una funzione può contenere più <code>return</code>, per esempio in rami diversi di un <code>if</code>: viene usato il <strong>primo</strong> che si incontra.</li>\n<li>Se una funzione non esegue nessun <code>return</code> (o esegue <code>return</code> senza valore), il risultato è <code>None</code>.</li>\n<li>Il valore restituito può essere salvato in una variabile, stampato o passato come input a un'altra funzione.</li>\n</ul>"
+                },
+                {
+                  "type": "callout",
+                  "label": "N.B.",
+                  "labelHtml": "N.B.",
+                  "tone": "note",
+                  "html": "<p><code>return</code> restituisce un valore al programma, non lo mostra a schermo: per vederlo serve <code>print</code>.</p>"
+                },
+                {
                   "type": "collapse",
-                  "title": "Mostrare non è consegnare",
-                  "titleHtml": "Mostrare non è consegnare",
-                  "variant": "plain",
+                  "title": "Esempi con return",
+                  "titleHtml": "Esempi con return",
+                  "variant": "boxed",
                   "open": false,
                   "blocks": [
                     {
                       "type": "heading",
                       "depth": 4,
-                      "id": "il-valore-sostituisce-la-chiamata",
-                      "title": "Il valore sostituisce la chiamata",
-                      "titleHtml": "Il valore sostituisce la chiamata"
-                    },
-                    {
-                      "type": "code",
-                      "lang": "python",
-                      "code": "def somma(a, b):\n    return a + b\n\nrisultato = somma(2, 3)\nprint(risultato)      # 5"
+                      "id": "return-termina-subito-la-funzione",
+                      "title": "return termina subito la funzione",
+                      "titleHtml": "<code>return</code> termina subito la funzione"
                     },
                     {
                       "type": "prose",
-                      "html": "<p>Il valore prodotto da <code>somma(2, 3)</code> <strong>sostituisce</strong> la chiamata:</p>"
+                      "html": "<p>Quando Python incontra <code>return</code>, esce immediatamente dalla funzione:</p>"
                     },
                     {
                       "type": "code",
                       "lang": "python",
-                      "code": "print(somma(2, 3))    # equivale a print(5)"
+                      "code": "def classifica(voto):\n    if voto < 6:\n        return \"insufficiente\"\n    if voto < 8:\n        return \"sufficiente\"\n    return \"ottimo\"\n\nprint(classifica(5))    # insufficiente\nprint(classifica(7))    # sufficiente\nprint(classifica(9))    # ottimo"
+                    },
+                    {
+                      "type": "prose",
+                      "html": "<ul>\n<li>non serve un <code>else</code> dopo un <code>return</code>;</li>\n<li>il codice dopo il <code>return</code> <strong>non viene eseguito</strong>;</li>\n<li>i controlli precoci rendono la funzione più leggibile.</li>\n</ul>"
                     },
                     {
                       "type": "heading",
                       "depth": 4,
-                      "id": "solo-print",
-                      "title": "Solo print",
-                      "titleHtml": "Solo <code>print</code>"
+                      "id": "return-allinterno-di-un-ciclo",
+                      "title": "return all'interno di un ciclo",
+                      "titleHtml": "<code>return</code> all'interno di un ciclo"
                     },
                     {
                       "type": "code",
                       "lang": "python",
-                      "code": "def somma_stampa(a, b):\n    print(a + b)\n\nx = somma_stampa(2, 3)\nprint(\"x =\", x)"
-                    },
-                    {
-                      "type": "code",
-                      "lang": "text",
-                      "code": "5\nx = None"
-                    },
-                    {
-                      "type": "heading",
-                      "depth": 4,
-                      "id": "con-return",
-                      "title": "Con return",
-                      "titleHtml": "Con <code>return</code>"
-                    },
-                    {
-                      "type": "code",
-                      "lang": "python",
-                      "code": "def somma_ritorna(a, b):\n    return a + b\n\ny = somma_ritorna(2, 3)\nprint(\"y =\", y)"
-                    },
-                    {
-                      "type": "code",
-                      "lang": "text",
-                      "code": "y = 5"
+                      "code": "def primo_negativo(lista):\n    for valore in lista:\n        if valore < 0:\n            return valore\n    return None\n\nprint(primo_negativo([4, -2, 8]))   # -2\nprint(primo_negativo([4, 2, 8]))    # None"
                     },
                     {
                       "type": "prose",
-                      "html": "<p><code>print</code> <strong>mostra</strong> un valore sullo schermo, ma non lo consegna al programma. <code>return</code> <strong>consegna</strong> il valore a chi ha chiamato la funzione: solo così possiamo riusarlo, salvarlo o passarlo a un'altra funzione.</p>"
+                      "html": "<p><code>return valore</code> interrompe subito il ciclo e la funzione appena trova il primo negativo; se il ciclo finisce senza trovarlo, si arriva a <code>return None</code>.</p>"
                     }
                   ]
-                }
-              ]
-            },
-            {
-              "id": "none-e-casi-senza-risultato",
-              "number": "4.2",
-              "title": "None e casi senza risultato",
-              "titleHtml": "None e casi senza risultato",
-              "blocks": [
+                },
                 {
                   "type": "collapse",
-                  "title": "Quando manca un ritorno esplicito",
-                  "titleHtml": "Quando manca un ritorno esplicito",
+                  "title": "None e casi senza risultato",
+                  "titleHtml": "None e casi senza risultato",
                   "variant": "plain",
                   "open": false,
                   "blocks": [
+                    {
+                      "type": "heading",
+                      "depth": 4,
+                      "id": "quando-manca-un-ritorno-esplicito",
+                      "title": "Quando manca un ritorno esplicito",
+                      "titleHtml": "Quando manca un ritorno esplicito"
+                    },
                     {
                       "type": "prose",
                       "html": "<p>In Python <strong>ogni funzione restituisce qualcosa</strong>. Se manca <code>return</code>, il risultato è <code>None</code>:</p>"
@@ -10415,22 +11225,13 @@
                     {
                       "type": "prose",
                       "html": "<ul>\n<li><code>None</code> è un valore speciale che significa \"niente\";</li>\n<li>le funzioni che <strong>stampano soltanto</strong> sono spesso chiamate <strong>procedure</strong>;</li>\n<li>le funzioni che <strong>calcolano</strong> usano <code>return</code>.</li>\n</ul>"
-                    }
-                  ]
-                },
-                {
-                  "type": "collapse",
-                  "title": "Segnalare «non trovato» con `None`",
-                  "titleHtml": "Segnalare «non trovato» con <code>None</code>",
-                  "variant": "boxed",
-                  "open": false,
-                  "blocks": [
+                    },
                     {
                       "type": "heading",
                       "depth": 4,
-                      "id": "la-ricerca-dellindice",
-                      "title": "La ricerca dell'indice",
-                      "titleHtml": "La ricerca dell'indice"
+                      "id": "segnalare-non-trovato-con-none",
+                      "title": "Segnalare «non trovato» con None",
+                      "titleHtml": "Segnalare «non trovato» con <code>None</code>"
                     },
                     {
                       "type": "prose",
@@ -10440,13 +11241,6 @@
                       "type": "code",
                       "lang": "python",
                       "code": "def trova_indice(lista, cercato):\n    for i in range(len(lista)):\n        if lista[i] == cercato:\n            return i\n    return None\n\nprint(trova_indice([4, 8, 15], 8))     # 1\nprint(trova_indice([4, 8, 15], 99))    # None"
-                    },
-                    {
-                      "type": "heading",
-                      "depth": 4,
-                      "id": "controllare-il-risultato",
-                      "title": "Controllare il risultato",
-                      "titleHtml": "Controllare il risultato"
                     },
                     {
                       "type": "prose",
@@ -10469,62 +11263,113 @@
               ]
             },
             {
-              "id": "uscita-anticipata-e-valori-multipli",
-              "number": "4.3",
-              "title": "Uscita anticipata e valori multipli",
-              "titleHtml": "Uscita anticipata e valori multipli",
+              "id": "return-vs-print",
+              "number": "4.2",
+              "title": "Return vs print",
+              "titleHtml": "Return vs print",
               "blocks": [
                 {
-                  "type": "collapse",
-                  "title": "`return` termina subito la funzione",
-                  "titleHtml": "<code>return</code> termina subito la funzione",
-                  "variant": "plain",
-                  "open": false,
-                  "blocks": [
-                    {
-                      "type": "prose",
-                      "html": "<p>Quando Python incontra <code>return</code>, esce immediatamente dalla funzione:</p>"
-                    },
-                    {
-                      "type": "code",
-                      "lang": "python",
-                      "code": "def classifica(voto):\n    if voto < 6:\n        return \"insufficiente\"\n    if voto < 8:\n        return \"sufficiente\"\n    return \"ottimo\"\n\nprint(classifica(5))    # insufficiente\nprint(classifica(7))    # sufficiente\nprint(classifica(9))    # ottimo"
-                    },
-                    {
-                      "type": "prose",
-                      "html": "<ul>\n<li>non serve un <code>else</code> dopo un <code>return</code>;</li>\n<li>il codice dopo il <code>return</code> <strong>non viene eseguito</strong>;</li>\n<li>i controlli precoci rendono la funzione più leggibile.</li>\n</ul>"
-                    }
-                  ]
+                  "type": "prose",
+                  "html": "<p><code>print</code> e <code>return</code> fanno due cose diverse:</p>"
+                },
+                {
+                  "type": "prose",
+                  "html": "<ul>\n<li><code>print</code> <strong>mostra</strong> un valore sullo schermo, ma non lo consegna al programma: una funzione che usa solo <code>print</code> restituisce <code>None</code>.</li>\n<li><code>return</code> <strong>consegna</strong> il valore a chi ha chiamato la funzione, così possiamo salvarlo, riusarlo o passarlo a un'altra funzione.</li>\n</ul>"
+                },
+                {
+                  "type": "prose",
+                  "html": "<p>Il risultato di <code>return</code> <strong>sostituisce</strong> la chiamata a funzione: <code>risultato = somma(2, 3)</code> salva <code>5</code> in <code>risultato</code>, mentre <code>print(somma(2, 3))</code> equivale a <code>print(5)</code>.</p>"
+                },
+                {
+                  "type": "callout",
+                  "label": "N.B.",
+                  "labelHtml": "N.B.",
+                  "tone": "note",
+                  "html": "<p>Mostrare un risultato e calcolarlo sono operazioni diverse: se serve il valore per continuare il programma, bisogna restituirlo con <code>return</code>.</p>"
                 },
                 {
                   "type": "collapse",
-                  "title": "Restituire più valori",
-                  "titleHtml": "Restituire più valori",
+                  "title": "Esempi: return e print",
+                  "titleHtml": "Esempi: return e print",
                   "variant": "boxed",
                   "open": false,
                   "blocks": [
                     {
+                      "type": "heading",
+                      "depth": 4,
+                      "id": "solo-print",
+                      "title": "Solo print",
+                      "titleHtml": "Solo <code>print</code>"
+                    },
+                    {
+                      "type": "code",
+                      "lang": "python",
+                      "code": "def somma_stampa(a, b):\n    print(a + b)\n\nx = somma_stampa(2, 3)\nprint(\"x =\", x)"
+                    },
+                    {
+                      "type": "code",
+                      "lang": "text",
+                      "code": "5\nx = None"
+                    },
+                    {
                       "type": "prose",
-                      "html": "<p><code>return</code> può restituire più valori separati da virgole: in realtà restituisce una <strong>tupla</strong>.</p>"
+                      "html": "<p><code>print(a + b)</code> mostra <code>5</code>, ma non restituisce niente: <code>x</code> vale <code>None</code>.</p>"
+                    },
+                    {
+                      "type": "heading",
+                      "depth": 4,
+                      "id": "con-return",
+                      "title": "Con return",
+                      "titleHtml": "Con <code>return</code>"
                     },
                     {
                       "type": "code",
                       "lang": "python",
-                      "code": "def minimo_e_massimo(lista):\n    minimo = lista[0]\n    massimo = lista[0]\n    for valore in lista:\n        if valore < minimo:\n            minimo = valore\n        if valore > massimo:\n            massimo = valore\n    return minimo, massimo\n\nbasso, alto = minimo_e_massimo([3, 7, 2, 9])\nprint(basso)    # 2\nprint(alto)     # 9"
+                      "code": "def somma_ritorna(a, b):\n    return a + b\n\ny = somma_ritorna(2, 3)\nprint(\"y =\", y)"
                     },
                     {
                       "type": "code",
-                      "lang": "python",
-                      "code": "risultato = minimo_e_massimo([3, 7, 2, 9])\nprint(risultato)    # (2, 9)"
+                      "lang": "text",
+                      "code": "y = 5"
                     },
                     {
-                      "type": "callout",
-                      "label": "N.B.",
-                      "labelHtml": "N.B.",
-                      "tone": "note",
-                      "html": "<p>A sinistra dell'assegnazione possiamo \"scompattare\" la tupla in due variabili.</p>"
+                      "type": "prose",
+                      "html": "<p>Solo con <code>return</code> il valore arriva a chi ha chiamato la funzione e può essere salvato in <code>y</code>.</p>"
                     }
                   ]
+                }
+              ]
+            },
+            {
+              "id": "restituire-più-valori",
+              "number": "4.3",
+              "title": "Restituire più valori",
+              "titleHtml": "Restituire più valori",
+              "blocks": [
+                {
+                  "type": "prose",
+                  "html": "<p><code>return</code> può restituire più valori separati da virgole: in realtà restituisce una <strong>tupla</strong>.</p>"
+                },
+                {
+                  "type": "prose",
+                  "html": "<p>Una <strong>tupla</strong> non è altro che una <strong>lista immutabile</strong>: contiene più valori in ordine, si può leggere e scompattare, ma non si può modificare dopo la creazione.</p>"
+                },
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "def minimo_e_massimo(lista):\n    minimo = lista[0]\n    massimo = lista[0]\n    for valore in lista:\n        if valore < minimo:\n            minimo = valore\n        if valore > massimo:\n            massimo = valore\n    return minimo, massimo\n\nbasso, alto = minimo_e_massimo([3, 7, 2, 9])\nprint(basso)    # 2\nprint(alto)     # 9"
+                },
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "risultato = minimo_e_massimo([3, 7, 2, 9])\nprint(risultato)    # (2, 9)"
+                },
+                {
+                  "type": "callout",
+                  "label": "N.B.",
+                  "labelHtml": "N.B.",
+                  "tone": "note",
+                  "html": "<p>A sinistra dell'assegnazione possiamo \"scompattare\" la tupla in due variabili. I singoli elementi si leggono con <code>risultato[0]</code> e <code>risultato[1]</code>, ma non si possono modificare: una tupla è immutabile.</p>"
                 }
               ]
             },
@@ -10569,7 +11414,7 @@
           "lead": [
             {
               "type": "prose",
-              "html": "<p>Le <strong>annotazioni di tipo</strong> (<em>type annotations</em>) documentano che tipo di dati una funzione si aspetta e che tipo restituisce. Sono <strong>suggerimenti</strong>, non obblighi: Python resta a tipizzazione dinamica.</p>"
+              "html": "<p>Le <strong>annotazioni di tipo</strong> (<em>type annotations</em>) documentano che tipo di dati una funzione si aspetta e che tipo restituisce. Sono <strong>suggerimenti</strong>, non obblighi.</p>"
             },
             {
               "type": "prose",
@@ -10619,7 +11464,7 @@
                     },
                     {
                       "type": "prose",
-                      "html": "<ul>\n<li><strong>Documentano</strong> l'interfaccia: chi legge sa subito cosa passare e cosa aspettarsi.</li>\n<li><strong>Aiutano l'editor</strong>: completamento automatico e suggerimenti migliori.</li>\n<li><strong>Permettono controlli automatici</strong> con strumenti come <code>mypy</code>.</li>\n<li><strong>Fanno emergere gli errori</strong> prima di eseguire il programma.</li>\n<li><strong>Non cambiano il codice</strong>: Python resta a tipizzazione dinamica.</li>\n</ul>"
+                      "html": "<ul>\n<li><strong>Documentano</strong> l'interfaccia: chi legge sa subito cosa passare e cosa aspettarsi.</li>\n<li><strong>Aiutano l'editor</strong>: completamento automatico e suggerimenti migliori.</li>\n<li><strong>Permettono controlli automatici</strong> con strumenti come <code>mypy</code>.</li>\n<li><strong>Fanno emergere gli errori</strong> prima di eseguire il programma.</li>\n<li><strong>Non cambiano il codice</strong>: restano solo annotazioni.</li>\n</ul>"
                     },
                     {
                       "type": "code",
@@ -10954,9 +11799,9 @@
       "stats": {
         "sections": 6,
         "subsections": 21,
-        "details": 32,
-        "words": 2423,
-        "readTime": 13
+        "details": 28,
+        "words": 2723,
+        "readTime": 15
       }
     },
     {
@@ -11697,6 +12542,844 @@
         "details": 17,
         "words": 1133,
         "readTime": 6
+      }
+    },
+    {
+      "id": "seconde/cheatsheet-1",
+      "slug": "cheatsheet-1",
+      "track": "seconde",
+      "title": "Cheatsheet Python 1",
+      "order": 6,
+      "summary": "Variabili, liste, condizioni, cicli while e for, range ed errori comuni in formato schematico.",
+      "hasSections": true,
+      "sections": [
+        {
+          "id": "variabili-e-tipi",
+          "number": "01",
+          "index": 1,
+          "title": "Variabili e tipi",
+          "titleHtml": "Variabili e tipi",
+          "lead": [
+            {
+              "type": "prose",
+              "html": "<p>Una <strong>variabile</strong> è un nome che punta a un valore; il tipo viene dedotto dal valore.</p>"
+            }
+          ],
+          "groups": [
+            {
+              "id": "variabili-e-tipi-1",
+              "number": "1.1",
+              "title": "Variabili e tipi",
+              "titleHtml": "Variabili e tipi",
+              "blocks": [
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "nome = \"Ada\"       # str   → testo\neta = 36           # int   → intero\nprezzo = 3.5       # float → numero con la virgola\nok = True          # bool  → True / False\nvoti = [6, 7, 8]   # list  → lista di valori\n\nprint(nome, eta)   # Ada 36\nprint(type(voti))  # <class 'list'>"
+                },
+                {
+                  "type": "prose",
+                  "html": "<ul>\n<li><code>=</code> assegna («metti dentro»), non confronta.</li>\n<li>Una variabile va inizializzata prima di usarla (<code>NameError</code>).</li>\n<li><code>print(...)</code> mostra; <code>type(...)</code> restituisce il tipo.</li>\n</ul>"
+                }
+              ]
+            },
+            {
+              "id": "numeri-stringhe-e-conversioni",
+              "number": "1.2",
+              "title": "Numeri, stringhe e conversioni",
+              "titleHtml": "Numeri, stringhe e conversioni",
+              "blocks": [
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "x = 7\ny = 2\n\nx / y      # 3.5    divisione\nx // y     # 3      divisione intera\nx % y      # 1      resto\nx ** y     # 49     potenza\n\nlen(\"casa\")       # 4\n\"a\" in \"casa\"     # True\nint(\"42\")         # 42\nstr(42)           # \"42\""
+                },
+                {
+                  "type": "prose",
+                  "html": "<ul>\n<li><code>/</code> produce sempre un <code>float</code>.</li>\n<li><code>//</code> produce un intero: utile per gli indici (es. <code>len(v) // 2</code>).</li>\n<li><code>%</code> dà il resto: <code>n % 2 == 0</code> significa numero pari.</li>\n</ul>"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "liste",
+          "number": "02",
+          "index": 2,
+          "title": "Liste",
+          "titleHtml": "Liste",
+          "lead": [
+            {
+              "type": "prose",
+              "html": "<p>Una lista è una sequenza <strong>ordinata</strong> e <strong>modificabile</strong> di valori.</p>"
+            }
+          ],
+          "groups": [
+            {
+              "id": "creare-e-accedere",
+              "number": "2.1",
+              "title": "Creare e accedere",
+              "titleHtml": "Creare e accedere",
+              "blocks": [
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "voti = [6, 7, 8]\nvuota = []\nvoti[0]      # 6    primo elemento\nvoti[2]      # 8    ultimo\nvoti[-1]     # 8    ultimo (indice negativo)\nlen(voti)    # 3    quanti elementi"
+                },
+                {
+                  "type": "prose",
+                  "html": "<ul>\n<li>Gli indici partono da <code>0</code>; l'ultimo di <code>n</code> elementi è <code>n - 1</code>.</li>\n<li>Gli indici negativi contano dalla fine: <code>-1</code> è l'ultimo.</li>\n<li>Un indice fuori range dà <code>IndexError</code>.</li>\n</ul>"
+                }
+              ]
+            },
+            {
+              "id": "modificare-una-lista",
+              "number": "2.2",
+              "title": "Modificare una lista",
+              "titleHtml": "Modificare una lista",
+              "blocks": [
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "voti = [6, 7, 8]\nvoti[1] = 10          # [6, 10, 8]     modifica per posizione\nvoti.append(9)        # [6, 10, 8, 9]  aggiunge in fondo\nvoti.insert(1, 10)    # [6, 10, 10, 8, 9] inserisce in posizione 1\nvoti.remove(7)        # toglie il primo 7 (per valore)\nvoti.pop()            # toglie e restituisce l'ultimo\nvoti.pop(0)           # toglie e restituisce l'elemento in posizione 0\ndel voti[0]           # toglie per posizione, senza restituire"
+                },
+                {
+                  "type": "prose",
+                  "html": "<ul>\n<li><code>append(x)</code> aggiunge <strong>un</strong> elemento; <code>extend(lista)</code> aggiunge gli elementi uno per uno.</li>\n<li><code>remove(x)</code> cerca per valore → <code>ValueError</code> se non c'è.</li>\n<li><code>pop(i)</code> lavora per posizione e restituisce il valore rimosso.</li>\n<li>Questi metodi modificano la lista e restituiscono <code>None</code>.</li>\n</ul>"
+                }
+              ]
+            },
+            {
+              "id": "cercare-e-copiare",
+              "number": "2.3",
+              "title": "Cercare e copiare",
+              "titleHtml": "Cercare e copiare",
+              "blocks": [
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "voti = [6, 7, 8, 7]\n7 in voti          # True\nvoti.index(7)      # 1   prima posizione\nvoti.count(7)      # 2   quante occorrenze\n\ncopia = voti[:]    # copia vera (o voti.copy())\nalias = voti       # NON è una copia: stesso oggetto"
+                },
+                {
+                  "type": "prose",
+                  "html": "<ul>\n<li><code>in</code> è il modo sicuro per chiedersi «c'è?».</li>\n<li><code>index(x)</code> dà <code>ValueError</code> se <code>x</code> non è presente.</li>\n<li>Modificare <code>copia</code> non cambia <code>voti</code>; modificare <code>alias</code> sì.</li>\n</ul>"
+                }
+              ]
+            },
+            {
+              "id": "scorrere-una-lista",
+              "number": "2.4",
+              "title": "Scorrere una lista",
+              "titleHtml": "Scorrere una lista",
+              "blocks": [
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "voti = [6, 7, 8]\nfor v in voti:\n    print(v)       # 6 7 8\n\nfor i in range(len(voti)):\n    print(i, voti[i])   # 0 6 | 1 7 | 2 8"
+                },
+                {
+                  "type": "prose",
+                  "html": "<ul>\n<li><code>for v in lista</code> dà i <strong>valori</strong>; riassegnare <code>v</code> non cambia la lista.</li>\n<li>Il <code>for</code> con indice serve per <strong>modificare</strong> in place o confrontare vicini.</li>\n</ul>"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "condizioni-if--elif--else",
+          "number": "03",
+          "index": 3,
+          "title": "Condizioni: if / elif / else",
+          "titleHtml": "Condizioni: <code>if</code> / <code>elif</code> / <code>else</code>",
+          "lead": [
+            {
+              "type": "prose",
+              "html": "<p>Esegui un blocco solo se una condizione è vera; <code>elif</code> ed <code>else</code> provano le alternative in ordine.</p>"
+            }
+          ],
+          "groups": [
+            {
+              "id": "sintassi-ed-esempi",
+              "number": "3.1",
+              "title": "Sintassi ed esempi",
+              "titleHtml": "Sintassi ed esempi",
+              "blocks": [
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "voto = 7\n\nif voto >= 9:\n    print(\"Ottimo\")\nelif voto >= 6:\n    print(\"Sufficiente\")\nelse:\n    print(\"Insufficiente\")"
+                },
+                {
+                  "type": "prose",
+                  "html": "<ul>\n<li>Dopo la condizione servono i due punti <code>:</code> e un corpo indentato.</li>\n<li><code>elif</code> viene controllato solo se i precedenti erano falsi.</li>\n<li><code>else</code> non ha condizione; di tutta la catena si esegue un solo blocco.</li>\n<li><code>if</code> separati, invece, si controllano tutti.</li>\n</ul>"
+                }
+              ]
+            },
+            {
+              "id": "condizioni-e-operatori",
+              "number": "3.2",
+              "title": "Condizioni e operatori",
+              "titleHtml": "Condizioni e operatori",
+              "blocks": [
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "5 == 5    # True   uguale\n5 != 3    # True   diverso\n5 > 3     # True   maggiore\n5 <= 5    # True   minore o uguale"
+                },
+                {
+                  "type": "prose",
+                  "html": "<ul>\n<li><code>and</code> = entrambe vere; <code>or</code> = almeno una; <code>not</code> = nega.</li>\n<li><code>6 &#x3C;= voto &#x3C;= 10</code> controlla un intervallo.</li>\n<li><code>=</code> assegna, <code>==</code> confronta: <code>if x = 5:</code> è un errore.</li>\n</ul>"
+                }
+              ]
+            },
+            {
+              "id": "condizioni-su-liste-e-stringhe",
+              "number": "3.3",
+              "title": "Condizioni su liste e stringhe",
+              "titleHtml": "Condizioni su liste e stringhe",
+              "blocks": [
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "voti = [6, 7, 8]\nif len(voti) > 0:\n    print(\"lista non vuota\")\n\nif 7 in voti:\n    print(\"presente\")\n\nif \"a\" in \"casa\":\n    print(\"contiene a\")"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ciclo-while",
+          "number": "04",
+          "index": 4,
+          "title": "Ciclo while",
+          "titleHtml": "Ciclo <code>while</code>",
+          "lead": [
+            {
+              "type": "prose",
+              "html": "<p>Ripete un blocco finché la condizione è vera: inizializza, controlla, aggiorna.</p>"
+            }
+          ],
+          "groups": [
+            {
+              "id": "sintassi-ed-esempio",
+              "number": "4.1",
+              "title": "Sintassi ed esempio",
+              "titleHtml": "Sintassi ed esempio",
+              "blocks": [
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "i = 0             # 1. inizializza\nwhile i < 3:      # 2. condizione controllata ogni giro\n    print(i)      #    corpo\n    i = i + 1     # 3. aggiorna (altrimenti ciclo infinito)\nprint(\"fine\")"
+                },
+                {
+                  "type": "prose",
+                  "html": "<p>Output: <code>0</code>, <code>1</code>, <code>2</code>, <code>fine</code>.</p>"
+                },
+                {
+                  "type": "table",
+                  "html": "<div class=\"table-wrap\"><table>\n<thead>\n<tr>\n<th>controllo</th>\n<th>corpo</th>\n<th><code>i</code> dopo</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>0 &#x3C; 3</code> vero</td>\n<td>stampa <code>0</code></td>\n<td><code>1</code></td>\n</tr>\n<tr>\n<td><code>1 &#x3C; 3</code> vero</td>\n<td>stampa <code>1</code></td>\n<td><code>2</code></td>\n</tr>\n<tr>\n<td><code>2 &#x3C; 3</code> vero</td>\n<td>stampa <code>2</code></td>\n<td><code>3</code></td>\n</tr>\n<tr>\n<td><code>3 &#x3C; 3</code> falso</td>\n<td>esce</td>\n<td><code>3</code></td>\n</tr>\n</tbody>\n</table></div>"
+                },
+                {
+                  "type": "prose",
+                  "html": "<ul>\n<li>La condizione è controllata <strong>prima</strong> del corpo.</li>\n<li>Se è subito falsa il corpo non parte.</li>\n<li>La variabile di controllo va aggiornata <strong>dentro</strong> il ciclo.</li>\n</ul>"
+                }
+              ]
+            },
+            {
+              "id": "attenzione",
+              "number": "4.2",
+              "title": "Attenzione",
+              "titleHtml": "Attenzione",
+              "blocks": [
+                {
+                  "type": "prose",
+                  "html": "<ul>\n<li>Dimenticare l'aggiornamento produce un <strong>ciclo infinito</strong>.</li>\n<li>Un <code>while</code> è comodo quando il numero di giri <strong>non è noto</strong> in anticipo.</li>\n<li>Se il numero di giri è già deciso da una lista o da <code>range()</code>, spesso è più chiaro il <code>for</code>.</li>\n</ul>"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ciclo-for-e-range",
+          "number": "05",
+          "index": 5,
+          "title": "Ciclo for e range()",
+          "titleHtml": "Ciclo <code>for</code> e <code>range()</code>",
+          "lead": [
+            {
+              "type": "prose",
+              "html": "<p>Il <code>for</code> scorre gli elementi di una sequenza o i valori generati da <code>range()</code>.</p>"
+            }
+          ],
+          "groups": [
+            {
+              "id": "sintassi-del-for",
+              "number": "5.1",
+              "title": "Sintassi del for",
+              "titleHtml": "Sintassi del <code>for</code>",
+              "blocks": [
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "for variabile in sequenza:\n    # corpo: una volta per ogni elemento"
+                },
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "for v in [6, 7, 8]:\n    print(v)          # 6 7 8\n\nfor c in \"ciao\":\n    print(c)          # c i a o"
+                },
+                {
+                  "type": "prose",
+                  "html": "<ul>\n<li><code>for</code> + nome + <code>in</code> + sequenza + <code>:</code>.</li>\n<li>La variabile assume un elemento per giro.</li>\n<li>Il numero di giri è deciso dalla lunghezza della sequenza.</li>\n</ul>"
+                }
+              ]
+            },
+            {
+              "id": "range-1-2-3-parametri",
+              "number": "5.2",
+              "title": "range(): 1, 2, 3 parametri",
+              "titleHtml": "<code>range()</code>: 1, 2, 3 parametri",
+              "blocks": [
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "range(4)              # 0 1 2 3\nrange(2, 6)           # 2 3 4 5\nrange(0, 10, 2)       # 0 2 4 6 8\nrange(5, 0, -1)       # 5 4 3 2 1"
+                },
+                {
+                  "type": "table",
+                  "html": "<div class=\"table-wrap\"><table>\n<thead>\n<tr>\n<th>Scrittura</th>\n<th>Valori</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>range(fine)</code></td>\n<td><code>0 ... fine - 1</code></td>\n</tr>\n<tr>\n<td><code>range(inizio, fine)</code></td>\n<td><code>inizio ... fine - 1</code></td>\n</tr>\n<tr>\n<td><code>range(inizio, fine, passo)</code></td>\n<td>avanza di <code>passo</code></td>\n</tr>\n</tbody>\n</table></div>"
+                },
+                {
+                  "type": "prose",
+                  "html": "<ul>\n<li><code>inizio</code> è incluso, <code>fine</code> è sempre escluso.</li>\n<li>Il passo predefinito è <code>1</code>; con passo negativo si conta all'indietro.</li>\n<li>Se il passo va nella direzione sbagliata il ciclo è vuoto.</li>\n<li><code>range()</code> vuole interi: usa <code>//</code>, non <code>/</code>.</li>\n</ul>"
+                }
+              ]
+            },
+            {
+              "id": "for-sugli-indici",
+              "number": "5.3",
+              "title": "for sugli indici",
+              "titleHtml": "<code>for</code> sugli indici",
+              "blocks": [
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "voti = [6, 7, 8]\nfor i in range(len(voti)):\n    print(i, voti[i])      # 0 6 | 1 7 | 2 8"
+                },
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "for i in range(len(voti)):\n    voti[i] = voti[i] + 1  # modifica la lista in place"
+                },
+                {
+                  "type": "prose",
+                  "html": "<p><code>range(len(voti))</code> copre tutti gli indici validi: serve quando bisogna modificare gli elementi o confrontarli con i vicini.</p>"
+                }
+              ]
+            },
+            {
+              "id": "esempi-con-range",
+              "number": "5.4",
+              "title": "Esempi con range()",
+              "titleHtml": "Esempi con <code>range()</code>",
+              "blocks": [
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "# Numeri da 1 a n\nfor i in range(1, n + 1):\n    print(i)\n\n# Vettore al contrario\nfor i in range(len(v) - 1, -1, -1):\n    print(v[i])\n\n# Contare i pari in una lista\npari = 0\nfor x in v:\n    if x % 2 == 0:\n        pari = pari + 1"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "errori-ultra-comuni",
+          "number": "06",
+          "index": 6,
+          "title": "Errori ultra comuni",
+          "titleHtml": "Errori ultra comuni",
+          "lead": [
+            {
+              "type": "prose",
+              "html": "<p>Leggere il messaggio d'errore è metà del lavoro: Python indica riga e motivo.</p>"
+            }
+          ],
+          "groups": [
+            {
+              "id": "sintassi-due-punti-e-indentazione",
+              "number": "6.1",
+              "title": "Sintassi, due punti e indentazione",
+              "titleHtml": "Sintassi, due punti e indentazione",
+              "blocks": [
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "for i in range(3)     # ✗ SyntaxError: manca ':'\n    print(i)\n\nfor i in range(3):    # ✓\n    print(i)"
+                },
+                {
+                  "type": "prose",
+                  "html": "<ul>\n<li>I due punti servono dopo <code>if</code>, <code>elif</code>, <code>else</code>, <code>while</code>, <code>for</code>, <code>def</code>.</li>\n<li>Tutte le righe dello stesso blocco hanno lo stesso rientro.</li>\n<li>Non mischiare tab e spazi.</li>\n<li><code>else</code> non vuole condizione: si scrive <code>else:</code>.</li>\n</ul>"
+                }
+              ]
+            },
+            {
+              "id": "indexerror-e-range",
+              "number": "6.2",
+              "title": "IndexError e range",
+              "titleHtml": "<code>IndexError</code> e range",
+              "blocks": [
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "voti = [6, 7, 8]\nvoti[3]      # ✗ IndexError: list index out of range\nvoti[2]      # ✓ ultimo elemento\nvoti[-1]     # ✓ ultimo elemento"
+                },
+                {
+                  "type": "prose",
+                  "html": "<ul>\n<li>Con <code>n</code> elementi l'ultimo indice è <code>n - 1</code>, non <code>n</code>.</li>\n<li><code>range(5)</code> non comprende <code>5</code>.</li>\n<li><code>range(0, 5, -1)</code> e <code>range(5, 0, 1)</code> sono vuoti: il passo va nella direzione sbagliata.</li>\n<li><code>range(len(v) / 2)</code> dà <code>TypeError</code>: serve <code>len(v) // 2</code>.</li>\n</ul>"
+                }
+              ]
+            },
+            {
+              "id": "modificare-una-lista-mentre-la-scorri",
+              "number": "6.3",
+              "title": "Modificare una lista mentre la scorri",
+              "titleHtml": "Modificare una lista mentre la scorri",
+              "blocks": [
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "voti = [6, 7, 8]\nfor v in voti:\n    if v == 7:\n        voti.remove(v)    # ✗ può saltare elementi\n\nok = []\nfor v in voti:\n    if v != 7:\n        ok.append(v)      # ✓ costruisce una nuova lista"
+                },
+                {
+                  "type": "prose",
+                  "html": "<p>Togliere elementi sposta gli indici successivi: usa una nuova lista oppure il <code>for</code> con indice.</p>"
+                }
+              ]
+            },
+            {
+              "id": "errori-con-i-metodi-della-lista",
+              "number": "6.4",
+              "title": "Errori con i metodi della lista",
+              "titleHtml": "Errori con i metodi della lista",
+              "blocks": [
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "v = [3, 1, 2]\nv = v.sort()        # ✗ v diventa None\nv.sort()            # ✓ ordina sul posto\nordinata = sorted(v)   # ✓ nuova lista ordinata\n\nv.append([4, 5])    # [3, 1, 2, [4, 5]]  lista annidata\nv.extend([4, 5])    # [3, 1, 2, 4, 5]    elementi uno per uno\n\nvoti.remove(1)      # ✗ ValueError se 1 non è un valore\nvoti.pop(1)         # ✓ toglie l'elemento in posizione 1"
+                }
+              ]
+            },
+            {
+              "id": "altri-classici",
+              "number": "6.5",
+              "title": "Altri classici",
+              "titleHtml": "Altri classici",
+              "blocks": [
+                {
+                  "type": "prose",
+                  "html": "<ul>\n<li><code>=</code> assegna, <code>==</code> confronta: <code>if n % 2 = 0:</code> è <code>SyntaxError</code>.</li>\n<li>Maiuscole e minuscole contano: <code>Voto</code> e <code>voto</code> sono variabili diverse.</li>\n<li><code>lista.apend(5)</code> → <code>AttributeError</code>: attenzione al nome <code>append</code>.</li>\n<li>Modificare <code>v</code> dentro <code>for v in lista: v = v + 1</code> non cambia la lista.</li>\n<li>Dopo un ciclo la variabile del <code>for</code> esiste ancora con l'ultimo valore.</li>\n<li><code>b = a</code> non copia la lista: <code>b = a[:]</code> (o <code>a.copy()</code>) sì.</li>\n</ul>"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "preamble": [],
+      "stats": {
+        "sections": 6,
+        "subsections": 20,
+        "details": 0,
+        "words": 795,
+        "readTime": 4
+      }
+    },
+    {
+      "id": "seconde/cheatsheet-2",
+      "slug": "cheatsheet-2",
+      "track": "seconde",
+      "title": "Cheatsheet Python 2",
+      "order": 7,
+      "summary": "for each, enumerate, operatore in, funzioni utili, f-string, slicing e funzioni in formato schematico.",
+      "hasSections": true,
+      "sections": [
+        {
+          "id": "for-each-enumerate-e-operatore-in",
+          "number": "01",
+          "index": 1,
+          "title": "for each, enumerate e operatore in",
+          "titleHtml": "<code>for each</code>, <code>enumerate</code> e operatore <code>in</code>",
+          "lead": [
+            {
+              "type": "prose",
+              "html": "<p>Scorrere i valori, avere indice e valore, controllare l'appartenenza.</p>"
+            }
+          ],
+          "groups": [
+            {
+              "id": "for-each",
+              "number": "1.1",
+              "title": "for each",
+              "titleHtml": "<code>for each</code>",
+              "blocks": [
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "voti = [6, 7, 8]\nfor voto in voti:\n    print(voto)            # 6 7 8\n\nfor c in \"ciao\":\n    print(c)               # c i a o"
+                },
+                {
+                  "type": "prose",
+                  "html": "<ul>\n<li>Scorre direttamente i <strong>valori</strong>, senza <code>range()</code> né <code>lista[i]</code>.</li>\n<li><code>voto</code> è una copia: riassegnarla non modifica la lista.</li>\n<li>Funziona su liste, stringhe e altre collezioni.</li>\n<li>Quando serve l'indice per modificare o confrontare vicini, usa <code>range(len(...))</code>.</li>\n</ul>"
+                }
+              ]
+            },
+            {
+              "id": "enumerate",
+              "number": "1.2",
+              "title": "enumerate()",
+              "titleHtml": "<code>enumerate()</code>",
+              "blocks": [
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "for i, voto in enumerate(voti):\n    print(i, voto)         # 0 6 | 1 7 | 2 8\n\nfor pos, nome in enumerate([\"Ada\", \"Luca\"], start=1):\n    print(pos, nome)       # 1 Ada | 2 Luca"
+                },
+                {
+                  "type": "prose",
+                  "html": "<ul>\n<li>Restituisce la coppia <code>(indice, valore)</code> a ogni giro.</li>\n<li><code>start=1</code> fa partire il conteggio da <code>1</code> (default <code>0</code>).</li>\n<li>Utile per numerare, trovare posizioni, modificare in place e fermarsi alla prima occorrenza.</li>\n</ul>"
+                },
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "# Posizione del massimo\nvoti = [6, 9, 7, 8]\nmassimo = voti[0]\nindice = 0\nfor i, voto in enumerate(voti):\n    if voto > massimo:\n        massimo = voto\n        indice = i\nprint(indice)              # 1"
+                }
+              ]
+            },
+            {
+              "id": "operatore-in",
+              "number": "1.3",
+              "title": "Operatore in",
+              "titleHtml": "Operatore <code>in</code>",
+              "blocks": [
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "lista = [4, 8, 15, 16, 23]\n15 in lista              # True\n7 in lista               # False\n\"a\" in \"casa\"            # True\n\"z\" not in \"casa\"        # True"
+                },
+                {
+                  "type": "prose",
+                  "html": "<p><code>in</code> controlla se un elemento compare nella sequenza; <code>not in</code> è la forma negata.</p>"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "funzioni-utili",
+          "number": "02",
+          "index": 2,
+          "title": "Funzioni utili",
+          "titleHtml": "Funzioni utili",
+          "lead": [
+            {
+              "type": "prose",
+              "html": "<p>Funzioni già pronte: non modificano l'originale, tranne i metodi della lista.</p>"
+            }
+          ],
+          "groups": [
+            {
+              "id": "sum-min-e-max",
+              "number": "2.1",
+              "title": "sum(), min() e max()",
+              "titleHtml": "<code>sum()</code>, <code>min()</code> e <code>max()</code>",
+              "blocks": [
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "numeri = [3, 8, 5, 10]\nsum(numeri)                 # 26\nmin(numeri)                 # 3\nmax(numeri)                 # 10\nsum(numeri) / len(numeri)   # 6.5\n\nsum([1, 2, 3], 10)          # 16 (parte da 10)"
+                },
+                {
+                  "type": "prose",
+                  "html": "<ul>\n<li><code>sum([])</code> vale <code>0</code>.</li>\n<li><code>min([])</code> e <code>max([])</code> danno <code>ValueError</code>: controlla prima <code>len(lista) > 0</code>.</li>\n<li><code>max(3, 7, 2)</code> vale <code>7</code>: accettano anche più argomenti.</li>\n<li><code>key=...</code> è opzionale: <code>max(parole, key=len)</code> sceglie la più lunga.</li>\n</ul>"
+                }
+              ]
+            },
+            {
+              "id": "sorted-e-sort",
+              "number": "2.2",
+              "title": "sorted() e sort()",
+              "titleHtml": "<code>sorted()</code> e <code>sort()</code>",
+              "blocks": [
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "voti = [8, 6, 9, 7]\n\nordinati = sorted(voti)     # nuova lista: [6, 7, 8, 9]\nvoti.sort()                 # modifica sul posto: [6, 7, 8, 9]\n\nsorted(voti, reverse=True)  # [9, 8, 7, 6]\nsorted(parole, key=len)     # ordina per lunghezza"
+                },
+                {
+                  "type": "prose",
+                  "html": "<ul>\n<li><code>sorted()</code> restituisce una nuova lista e non tocca l'originale.</li>\n<li><code>sort()</code> modifica la lista e restituisce <code>None</code>.</li>\n<li><code>reverse=True</code> ordina al contrario; non è <code>.reverse()</code>.</li>\n<li><code>key</code> è una funzione opzionale applicata a ogni elemento (es. <code>len</code>, <code>abs</code>).</li>\n</ul>"
+                }
+              ]
+            },
+            {
+              "id": "reverse",
+              "number": "2.3",
+              "title": "reverse()",
+              "titleHtml": "<code>reverse()</code>",
+              "blocks": [
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "v = [1, 2, 3]\nv[::-1]        # [3, 2, 1]  nuova lista invertita\nv.reverse()    # [3, 2, 1]  sul posto, restituisce None"
+                }
+              ]
+            },
+            {
+              "id": "key-e-ordinamenti-particolari",
+              "number": "2.4",
+              "title": "key e ordinamenti particolari",
+              "titleHtml": "<code>key</code> e ordinamenti particolari",
+              "blocks": [
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "parole = [\"programma\", \"re\", \"casa\", \"sole\"]\n\nsorted(parole, key=len)      # ['re', 'casa', 'sole', 'programma']\nmax(parole, key=len)         # 'programma'\nmin(parole, key=len)         # 're'\n\nnumeri = [-8, 3, -1, 5]\nsorted(numeri, key=abs)      # [-1, 3, 5, -8]"
+                },
+                {
+                  "type": "prose",
+                  "html": "<p><code>key</code> si passa <strong>senza parentesi</strong>: <code>key=len</code>, non <code>key=len()</code>.</p>"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "f-string",
+          "number": "03",
+          "index": 3,
+          "title": "f-string",
+          "titleHtml": "f-string",
+          "lead": [
+            {
+              "type": "prose",
+              "html": "<p>Una stringa preceduta da <code>f</code> con espressioni dentro <code>{}</code> sostituite dal loro valore.</p>"
+            }
+          ],
+          "groups": [
+            {
+              "id": "uso-base",
+              "number": "3.1",
+              "title": "Uso base",
+              "titleHtml": "Uso base",
+              "blocks": [
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "nome = \"Ada\"\neta = 36\n\nprint(f\"Ciao {nome}, hai {eta} anni.\")\n# Ciao Ada, hai 36 anni.\n\nprint(f\"Media: {sum([7, 4, 9, 6]) / 4}\")   # Media: 6.5"
+                },
+                {
+                  "type": "prose",
+                  "html": "<ul>\n<li>La <code>f</code> davanti alle virgolette attiva le sostituzioni.</li>\n<li>Dentro <code>{...}</code> va una variabile o un'espressione valida.</li>\n<li>Non serve <code>str()</code>: la f-string converte da sola.</li>\n</ul>"
+                }
+              ]
+            },
+            {
+              "id": "graffe-letterali",
+              "number": "3.2",
+              "title": "Graffe letterali",
+              "titleHtml": "Graffe letterali",
+              "blocks": [
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "print(f\"{{}} contiene un'espressione\")\n# {} contiene un'espressione"
+                },
+                {
+                  "type": "prose",
+                  "html": "<ul>\n<li><code>{{</code> produce <code>{</code>, <code>}}</code> produce <code>}</code>.</li>\n<li>Una graffa singola apre sempre una sostituzione.</li>\n<li><code>f\"{a +}\"</code> è un errore di sintassi: dentro le graffe serve un'espressione valida.</li>\n</ul>"
+                }
+              ]
+            },
+            {
+              "id": "formattazione",
+              "number": "3.3",
+              "title": "Formattazione",
+              "titleHtml": "Formattazione",
+              "blocks": [
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "media = 6.5\nprint(f\"{media:.2f}\")       # 6.50   due decimali\nprint(f\"{0.734:.1%}\")       # 73.4%  percentuale\nprint(f\"{7:02d}\")           # 07     due cifre con zero\n\nore, minuti = 9, 5\nprint(f\"{ore:02d}:{minuti:02d}\")   # 09:05\n\nprint(f\"{'Ada':<10}{8:>5}\")        # Ada            8"
+                },
+                {
+                  "type": "prose",
+                  "html": "<ul>\n<li>Dopo <code>:</code> va la specifica di formato.</li>\n<li><code>.Nf</code> = <code>N</code> cifre decimali; <code>%</code> moltiplica per 100 e aggiunge il simbolo.</li>\n<li><code>0Nd</code> = almeno <code>N</code> cifre riempite con zeri.</li>\n<li><code>&#x3C;</code>, <code>></code>, <code>^</code> = sinistra, destra, centro; il numero è la larghezza minima.</li>\n</ul>"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "indici-negativi-e-slicing",
+          "number": "04",
+          "index": 4,
+          "title": "Indici negativi e slicing",
+          "titleHtml": "Indici negativi e slicing",
+          "lead": [
+            {
+              "type": "prose",
+              "html": "<p>Gli indici negativi contano dalla fine; lo slicing prende una sottosequenza in una riga.</p>"
+            }
+          ],
+          "groups": [
+            {
+              "id": "indici-negativi",
+              "number": "4.1",
+              "title": "Indici negativi",
+              "titleHtml": "Indici negativi",
+              "blocks": [
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "v = [10, 20, 30, 40, 50]\nv[-1]     # 50   ultimo    = v[len(v) - 1]\nv[-2]     # 40   penultimo"
+                },
+                {
+                  "type": "prose",
+                  "html": "<ul>\n<li><code>v[-i]</code> equivale a <code>v[len(v) - i]</code>.</li>\n<li>Un indice fuori range dà <code>IndexError</code>.</li>\n</ul>"
+                }
+              ]
+            },
+            {
+              "id": "sintassi-e-forme",
+              "number": "4.2",
+              "title": "Sintassi e forme",
+              "titleHtml": "Sintassi e forme",
+              "blocks": [
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "sequenza[inizio:fine:passo]"
+                },
+                {
+                  "type": "table",
+                  "html": "<div class=\"table-wrap\"><table>\n<thead>\n<tr>\n<th>Forma</th>\n<th>Significato</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>v[1:4]</code></td>\n<td>indici 1, 2, 3 (4 escluso)</td>\n</tr>\n<tr>\n<td><code>v[:3]</code></td>\n<td>dall'inizio a 3 escluso</td>\n</tr>\n<tr>\n<td><code>v[3:]</code></td>\n<td>da 3 fino alla fine</td>\n</tr>\n<tr>\n<td><code>v[:]</code></td>\n<td>copia completa</td>\n</tr>\n<tr>\n<td><code>v[::2]</code></td>\n<td>uno ogni due</td>\n</tr>\n<tr>\n<td><code>v[::-1]</code></td>\n<td>tutta la sequenza al contrario</td>\n</tr>\n</tbody>\n</table></div>"
+                },
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "v = [10, 20, 30, 40, 50]\nv[1:3]    # [20, 30]\nv[-2:]    # [40, 50]\nv[:-2]    # [10, 20, 30]\nv[::2]    # [10, 30, 50]\nv[::-1]   # [50, 40, 30, 20, 10]"
+                },
+                {
+                  "type": "prose",
+                  "html": "<ul>\n<li><code>inizio</code> è incluso, <code>fine</code> è escluso, <code>passo</code> default <code>1</code>.</li>\n<li>Lo slice restituisce sempre una <strong>nuova</strong> sequenza.</li>\n<li>Uno slice fuori range restituisce <code>[]</code> senza errore.</li>\n</ul>"
+                }
+              ]
+            },
+            {
+              "id": "casi-utili",
+              "number": "4.3",
+              "title": "Casi utili",
+              "titleHtml": "Casi utili",
+              "blocks": [
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "copia = v[:]             # copia indipendente (non alias)\nv[1:] + v[:1]            # ruota a sinistra\nv[-1:] + v[:-1]          # ruota a destra\npalindroma = s == s[::-1]\npulita = frase.lower().replace(\" \", \"\")\nprint(pulita == pulita[::-1])   # palindroma vera"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "funzioni",
+          "number": "05",
+          "index": 5,
+          "title": "Funzioni",
+          "titleHtml": "Funzioni",
+          "lead": [
+            {
+              "type": "prose",
+              "html": "<p>Una funzione raggruppa un calcolo con un nome e restituisce un risultato.</p>"
+            }
+          ],
+          "groups": [
+            {
+              "id": "sintassi-e-chiamata",
+              "number": "5.1",
+              "title": "Sintassi e chiamata",
+              "titleHtml": "Sintassi e chiamata",
+              "blocks": [
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "def somma(a, b):\n    return a + b\n\nx = somma(2, 3)      # x riceve 5\nprint(somma(2, 3))   # 5"
+                },
+                {
+                  "type": "prose",
+                  "html": "<ul>\n<li><code>def nome(parametri):</code> definisce; il corpo è indentato.</li>\n<li><code>def</code> prepara la funzione, <code>nome(argomenti)</code> la chiama.</li>\n<li><code>return</code> consegna il risultato a chi ha chiamato; senza <code>return</code> il risultato è <code>None</code>.</li>\n<li>La funzione va definita prima della chiamata.</li>\n</ul>"
+                }
+              ]
+            },
+            {
+              "id": "parametri-default-e-nomi",
+              "number": "5.2",
+              "title": "Parametri: default e nomi",
+              "titleHtml": "Parametri: default e nomi",
+              "blocks": [
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "def saluta(nome, saluto=\"Ciao\"):\n    return saluto + \" \" + nome\n\nsaluta(\"Ada\")                    # Ciao Ada\nsaluta(\"Ada\", \"Buongiorno\")      # Buongiorno Ada\nsaluta(saluto=\"Ehi\", nome=\"Ada\") # Ehi Ada"
+                },
+                {
+                  "type": "prose",
+                  "html": "<ul>\n<li>Un parametro con default è opzionale.</li>\n<li>I parametri con default vanno dopo quelli obbligatori.</li>\n<li>Gli argomenti per nome si leggono meglio e possono cambiare ordine.</li>\n<li>Le variabili create dentro la funzione sono locali: non esistono fuori.</li>\n</ul>"
+                }
+              ]
+            },
+            {
+              "id": "return-print-e-più-valori",
+              "number": "5.3",
+              "title": "return, print e più valori",
+              "titleHtml": "<code>return</code>, <code>print</code> e più valori",
+              "blocks": [
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "def somma_stampa(a, b):\n    print(a + b)          # mostra, ma restituisce None\n\ndef somma_ritorna(a, b):\n    return a + b          # consegna il valore\n\ndef min_max(lista):\n    return min(lista), max(lista)\n\nbasso, alto = min_max([3, 7, 2])   # 2 7"
+                },
+                {
+                  "type": "prose",
+                  "html": "<ul>\n<li><code>print</code> mostra a schermo; <code>return</code> consegna al programma.</li>\n<li><code>return</code> termina subito la funzione: il codice dopo non viene eseguito.</li>\n<li><code>return a, b</code> restituisce una <strong>tupla</strong>, cioè una lista immutabile, che si può spacchettare.</li>\n<li>Se una funzione non esegue nessun <code>return</code>, restituisce <code>None</code>.</li>\n</ul>"
+                }
+              ]
+            },
+            {
+              "id": "annotazioni-di-tipo",
+              "number": "5.4",
+              "title": "Annotazioni di tipo",
+              "titleHtml": "Annotazioni di tipo",
+              "blocks": [
+                {
+                  "type": "code",
+                  "lang": "python",
+                  "code": "def somma(a: int, b: int) -> int:\n    return a + b\n\ndef saluta(nome: str) -> str:\n    return \"Ciao \" + nome\n\ndef saluta_nessuno(nome: str) -> None:\n    print(\"Ciao\", nome)\n\ndef trova_indice(lista: list[int], cercato: int) -> int | None:\n    for i, valore in enumerate(lista):\n        if valore == cercato:\n            return i\n    return None"
+                },
+                {
+                  "type": "prose",
+                  "html": "<ul>\n<li><code>parametro: tipo</code> indica l'input atteso; <code>-> tipo</code> l'output.</li>\n<li>Sono suggerimenti e documentazione, non obblighi controllati a runtime.</li>\n<li><code>list[int]</code> richiede Python 3.9+; <code>int | None</code> richiede Python 3.10+.</li>\n</ul>"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "preamble": [],
+      "stats": {
+        "sections": 5,
+        "subsections": 17,
+        "details": 0,
+        "words": 596,
+        "readTime": 3
       }
     },
     {

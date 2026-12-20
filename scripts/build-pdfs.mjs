@@ -583,13 +583,18 @@ function renderModuleTypst(source) {
   const trackLabel = TRACK_LABELS[source.track] ?? source.track;
   const title = source.title ?? source.id;
   const sectionCount = source.sections.length;
-  const collapseCount = countCollapseNodes(source.tree);
+  const isCheatsheet = /\/cheatsheet-\d+$/.test(source.id);
+  const collapseCount = isCheatsheet
+    ? source.sections.reduce((total, section) => total + (section.groups?.length ?? 0), 0)
+    : countCollapseNodes(source.tree);
   const metaParts = [
     `${sectionCount} ${sectionCount === 1 ? 'sezione' : 'sezioni'}`,
     `${collapseCount} ${collapseCount === 1 ? 'scheda' : 'schede'}`,
     `${source.readTime} min di lettura`,
   ];
-  const kicker = `${trackLabel} · Modulo ${String(source.order ?? 0).padStart(2, '0')}`;
+  const kicker = isCheatsheet
+    ? `${trackLabel} · Cheatsheet`
+    : `${trackLabel} · Modulo ${String(source.order ?? 0).padStart(2, '0')}`;
 
   const parts = [
     '#import "/scripts/typst/dispensa.typ": dispensa, callout, codice, approfondimento',

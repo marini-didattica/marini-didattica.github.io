@@ -1,5 +1,6 @@
 import {
   hueForSection,
+  isCheatsheetModule,
   TRACK_LABELS,
   TRACK_HUES,
   type ModuleEntry,
@@ -11,6 +12,7 @@ import {
   moduleMapsForSection,
 } from '../data/maps';
 import { focusMapNode, mountMaps, renderMapCard } from './map-view';
+import { bindPageSearch, pageSearchMarkup } from './search';
 
 function escapeHtml(value: string): string {
   return String(value)
@@ -60,7 +62,7 @@ function moduleBackTarget(module: ModuleEntry): { href: string; label: string } 
   };
 }
 
-function moduleActionsMarkup(module: ModuleEntry, mapView = false): string {
+function moduleActionsMarkup(module: ModuleEntry, mapView = false, cheatsheet = false): string {
   const actions = [pdfDownloadMarkup(module)];
   if (mapView) {
     actions.push(
@@ -71,7 +73,7 @@ function moduleActionsMarkup(module: ModuleEntry, mapView = false): string {
       `<a class="o-module-btn" href="${escapeHtml(moduleMapPath(module))}" data-link><span>Mappa concettuale</span><span aria-hidden="true">→</span></a>`,
     );
   }
-  actions.push(legacyLinkMarkup(module));
+  if (!cheatsheet) actions.push(legacyLinkMarkup(module));
   return `<div class="o-module-actions">
         ${actions.join('\n        ')}
       </div>`;
@@ -87,6 +89,7 @@ export function renderModule(module: ModuleEntry): string {
   const trackHue = TRACK_HUES[module.track] ?? 200;
   const totalLabel = String(module.stats.sections).padStart(2, '0');
   const back = moduleBackTarget(module);
+  const cheatsheet = isCheatsheetModule(module.id);
 
   if (!module.hasSections) {
     return `<main id="contenuto" class="o-module">
@@ -142,7 +145,7 @@ export function renderModule(module: ModuleEntry): string {
         const body = singleCollapse
           ? renderBlocks(group.blocks[0].blocks ?? [])
           : renderBlocks(group.blocks);
-        return `<details class="o-group o-group--collapsible" id="${group.id}" style="--hue:${hue}" data-o-group>
+        return `<details class="o-group o-group--collapsible" id="${group.id}" style="--hue:${hue}" data-o-group${cheatsheet ? ' open' : ''}>
             <summary class="o-group-summary">
               <span class="o-group-num" aria-hidden="true">${group.number}</span>
               <span class="o-group-title">${group.titleHtml}</span>
@@ -186,26 +189,31 @@ export function renderModule(module: ModuleEntry): string {
 
   const firstSection = module.sections[0];
 
-  return `<main id="contenuto" class="o-module">
+  const cardLabel = 'SCHEDE';
+  const cardCount = cheatsheet ? module.stats.subsections : module.stats.details;
+  const indexTag = cheatsheet ? 'indice.cheatsheet' : 'indice.modulo';
+
+  return `<main id="contenuto" class="o-module${cheatsheet ? ' o-module--cheatsheet' : ''}">
     <header class="o-module-head" style="--hue:${trackHue}">
       <a class="o-back" data-link href="${escapeHtml(back.href)}">← ${escapeHtml(back.label)}</a>
-      <p class="o-kicker">${escapeHtml(trackLabel)} · MODULO ${String(module.order).padStart(2, '0')}</p>
+      <p class="o-kicker">${escapeHtml(trackLabel)} · ${cheatsheet ? 'CHEATSHEET' : `MODULO ${String(module.order).padStart(2, '0')}`}</p>
       <h1>${escapeHtml(module.title)}</h1>
       <p class="o-module-summary">${escapeHtml(module.summary)}</p>
-      ${moduleActionsMarkup(module)}
+      ${moduleActionsMarkup(module, false, cheatsheet)}
       <dl class="o-stats">
         <div><dt>SEZIONI</dt><dd>${module.stats.sections}</dd></div>
-        <div><dt>SCHEDE</dt><dd>${module.stats.details}</dd></div>
+        <div><dt>${cardLabel}</dt><dd>${cardCount}</dd></div>
         <div><dt>LETTURA</dt><dd>${module.stats.readTime}<small> min</small></dd></div>
       </dl>
     </header>
 
     <div class="o-layout">
-      <aside class="o-sidebar" aria-label="Indice del modulo">
+      <aside class="o-sidebar" aria-label="${cheatsheet ? 'Indice della cheatsheet' : 'Indice del modulo'}">
+        <div class="o-sidebar-search">${pageSearchMarkup('sidebar')}</div>
         <div class="o-console">
           <div class="o-console-head">
             <span class="o-console-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span>indice.modulo</span>
+            <span>${indexTag}</span>
           </div>
           <p class="o-console-title">${escapeHtml(module.title)}</p>
           <ol class="o-console-list">${consoleItems}</ol>
@@ -218,6 +226,7 @@ export function renderModule(module: ModuleEntry): string {
 
       <div class="o-content">
         <div class="o-mobile-index">
+          ${pageSearchMarkup('mobile')}
           <details>
             <summary>
               <span class="o-mobile-tag">indice</span>
@@ -382,6 +391,7 @@ export function renderMapPage(module: ModuleEntry): string {
 
     <div class="o-layout">
       <aside class="o-sidebar" aria-label="Indice del modulo">
+        <div class="o-sidebar-search">${pageSearchMarkup('sidebar')}</div>
         <div class="o-console">
           <div class="o-console-head">
             <span class="o-console-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -398,6 +408,7 @@ export function renderMapPage(module: ModuleEntry): string {
 
       <div class="o-content">
         <div class="o-mobile-index">
+          ${pageSearchMarkup('mobile')}
           <details>
             <summary>
               <span class="o-mobile-tag">indice</span>
@@ -426,6 +437,39 @@ function revealTarget(element: Element): void {
   }
 }
 
+/**
+ * Pick the section currently being read. A section becomes active when it
+ * occupies the largest visible area of the viewport, so the index still
+ * advances when a short section cannot scroll up to the header. At the very
+ * end of the page the last section is always active.
+ */
+function pickActiveSection(sheets: HTMLElement[]): HTMLElement | undefined {
+  if (sheets.length === 0) return undefined;
+
+  const viewportHeight = window.innerHeight;
+  const scrollHeight = document.documentElement.scrollHeight;
+  const canScroll = scrollHeight > viewportHeight + 2;
+  if (canScroll && window.scrollY + viewportHeight >= scrollHeight - 2) {
+    return sheets[sheets.length - 1];
+  }
+
+  const topOffset = Math.min(170, viewportHeight * 0.35);
+  let active = sheets[0];
+  let bestVisible = 0;
+  for (const sheet of sheets) {
+    const rect = sheet.getBoundingClientRect();
+    const visible = Math.max(
+      0,
+      Math.min(rect.bottom, viewportHeight) - Math.max(rect.top, topOffset),
+    );
+    if (visible > bestVisible) {
+      bestVisible = visible;
+      active = sheet;
+    }
+  }
+  return active;
+}
+
 export function bindModulePage(): () => void {
   const main = document.querySelector<HTMLElement>('.o-module');
   if (!main) return () => {};
@@ -438,15 +482,13 @@ export function bindModulePage(): () => void {
   const progressLabel = document.querySelector<HTMLElement>('[data-progress-label]');
   const mobileDetails = document.querySelector<HTMLDetailsElement>('.o-mobile-index details');
   const total = String(sheets.length).padStart(2, '0');
+  const destroySearch = bindPageSearch(main, 'module');
 
   let ticking = false;
 
   function update() {
     ticking = false;
-    let active = sheets[0];
-    for (const sheet of sheets) {
-      if (sheet.getBoundingClientRect().top <= 170) active = sheet;
-    }
+    const active = pickActiveSection(sheets);
     if (active) {
       const activeId = active.id;
       for (const item of consoleItems) {
@@ -490,6 +532,7 @@ export function bindModulePage(): () => void {
   }
 
   window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
   main.addEventListener('click', onClick);
   update();
 
@@ -507,7 +550,9 @@ export function bindModulePage(): () => void {
 
   return () => {
     window.removeEventListener('scroll', onScroll);
+    window.removeEventListener('resize', onScroll);
     main.removeEventListener('click', onClick);
+    destroySearch();
   };
 }
 
@@ -524,15 +569,13 @@ export function bindMapPage(): () => void {
   const progressLabel = document.querySelector<HTMLElement>('[data-progress-label]');
   const mobileDetails = document.querySelector<HTMLDetailsElement>('.o-mobile-index details');
   const total = String(sheets.length).padStart(2, '0');
+  const destroySearch = bindPageSearch(main, 'map');
 
   let ticking = false;
 
   function update() {
     ticking = false;
-    let active = sheets[0];
-    for (const sheet of sheets) {
-      if (sheet.getBoundingClientRect().top <= 170) active = sheet;
-    }
+    const active = pickActiveSection(sheets);
     if (active) {
       const activeId = active.id;
       for (const item of consoleItems) {
@@ -598,6 +641,7 @@ export function bindMapPage(): () => void {
   }
 
   window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
   main.addEventListener('click', onClick);
   update();
 
@@ -619,7 +663,9 @@ export function bindMapPage(): () => void {
 
   return () => {
     window.removeEventListener('scroll', onScroll);
+    window.removeEventListener('resize', onScroll);
     main.removeEventListener('click', onClick);
+    destroySearch();
     destroyMaps();
   };
 }

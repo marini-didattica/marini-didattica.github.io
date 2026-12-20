@@ -9,10 +9,12 @@ summary: Definire, chiamare e documentare funzioni, con parametri, valori di rit
 
 Una **funzione** è un blocco di codice con un **nome**, che possiamo eseguire (chiamare) ogni volta che serve. Serve a scrivere un calcolo **una volta sola** e riusarlo tutte le volte che vogliamo.
 
-- Funzione come **ricetta**: la scriviamo una volta, poi la usiamo quando serve.
-- Modello mentale: **input → funzione → output**.
-- Chi usa la funzione deve sapere solo **cosa entra** e **cosa esce**, non come funziona dentro.
-- Ogni volta che un pezzo di codice compare più di una volta, dovrebbe diventare una funzione.
+I **4 punti chiave**:
+
+- **Rimuovere duplicazione di codice**: lo stesso calcolo si scrive una volta sola.
+- **Introdurre logica centralizzata**: se la formula cambia, si corregge in un solo punto.
+- **Introdurre modularità e riusabilità**: ogni funzione è un pezzo indipendente che si può richiamare più volte.
+- **Introdurre astrazione e semplificazione del codice**: chi legge vede input e output senza perdersi nei dettagli.
 
 ### Il problema della ripetizione
 
@@ -72,7 +74,7 @@ print(calcola_media([6, 6, 5, 8]))
 
 ### Il modello input → funzione → output
 
-<Collapse title="La funzione come scatola: input, elaborazione, output" variant="plain">
+#### La funzione come scatola: input, elaborazione, output
 
 Una funzione si comporta come una **scatola**:
 
@@ -86,8 +88,6 @@ Una funzione si comporta come una **scatola**:
 - **output**: il risultato che la funzione ci restituisce.
 
 Chi usa la funzione non deve sapere **come** funziona dentro: gli basta sapere **cosa entra** e **cosa esce**.
-
-</Collapse>
 
 <Collapse title="Funzioni che usiamo già">
 
@@ -110,16 +110,7 @@ Anche senza saperlo, usiamo funzioni continuamente:
 
 ### Perché conviene usarle
 
-<Collapse title="I vantaggi concreti e un esempio" variant="plain">
-
-#### I vantaggi
-
-- **Evitano le ripetizioni**: un solo posto da correggere.
-- **Danno un nome alle idee**: `calcola_media(voti)` si legge come l'enunciato.
-- **Isolano la complessità**: per usarla basta conoscere input e output.
-- **Semplificano i test**: si prova la funzione una volta, non ogni copia.
-- **Permettono di riusarla**: anche in un altro programma.
-- **Rendono il `main` leggibile**: poche righe che raccontano la storia.
+In sintesi: usare le funzioni conviene perché la logica si scrive una volta, si corregge in un unico punto e si riusa in più programmi. Ogni funzione ha un nome che dice cosa fa; il codice diventa più astratto, più corto e più facile da leggere.
 
 #### Un esempio concreto
 
@@ -146,8 +137,6 @@ main()
 Ogni funzione fa **una cosa sola**, con un nome che lo dice.
 
 > **N.B.** Scomporre un problema in funzioni è il primo passo per scrivere programmi grandi senza perdersi.
-
-</Collapse>
 
 ## Definire e chiamare una funzione
 
@@ -516,7 +505,7 @@ area_rettangolo(base=3, altezza=5)   # 15
 
 ## Return: l'output della funzione
 
-`return` è il modo in cui una funzione **restituisce** un risultato a chi l'ha chiamata ed è l'**output** del modello input → funzione → output.
+`return` è la parola chiave che **consegna** il risultato di una funzione a chi l'ha chiamata ed è l'**output** del modello input → funzione → output.
 
 - Il valore restituito **sostituisce** la chiamata a funzione.
 - `print` **mostra** un valore, `return` lo **consegna**: solo così possiamo riusarlo, salvarlo o passarlo.
@@ -524,62 +513,68 @@ area_rettangolo(base=3, altezza=5)   # 15
 - `return` **termina subito** la funzione: il codice dopo non viene eseguito.
 - Il risultato di una funzione può diventare l'input di un'altra.
 
-### Return e print
+### La keyword `return`
 
-<Collapse title="Mostrare non è consegnare" variant="plain">
-
-#### Il valore sostituisce la chiamata
+`return` può essere scritto in due forme:
 
 ```python
-def somma(a, b):
-    return a + b
-
-risultato = somma(2, 3)
-print(risultato)      # 5
+return espressione   # restituisce il valore dell'espressione
+return               # restituisce None
 ```
 
-Il valore prodotto da `somma(2, 3)` **sostituisce** la chiamata:
+- `return espressione` valuta l'espressione e la restituisce come risultato della chiamata.
+- Il valore restituito **sostituisce** la chiamata: `x = somma(2, 3)` assegna `5` a `x`; dentro un'altra espressione `somma(2, 3) * 2` usa `5`.
+- `return` **termina subito** la funzione: tutte le istruzioni successive non vengono eseguite.
+- Dopo un `return` non serve un `else`, perché il resto del blocco è già escluso.
+- Una funzione può contenere più `return`, per esempio in rami diversi di un `if`: viene usato il **primo** che si incontra.
+- Se una funzione non esegue nessun `return` (o esegue `return` senza valore), il risultato è `None`.
+- Il valore restituito può essere salvato in una variabile, stampato o passato come input a un'altra funzione.
+
+> **N.B.** `return` restituisce un valore al programma, non lo mostra a schermo: per vederlo serve `print`.
+
+<Collapse title="Esempi con return">
+
+#### `return` termina subito la funzione
+
+Quando Python incontra `return`, esce immediatamente dalla funzione:
 
 ```python
-print(somma(2, 3))    # equivale a print(5)
+def classifica(voto):
+    if voto < 6:
+        return "insufficiente"
+    if voto < 8:
+        return "sufficiente"
+    return "ottimo"
+
+print(classifica(5))    # insufficiente
+print(classifica(7))    # sufficiente
+print(classifica(9))    # ottimo
 ```
 
-#### Solo `print`
+- non serve un `else` dopo un `return`;
+- il codice dopo il `return` **non viene eseguito**;
+- i controlli precoci rendono la funzione più leggibile.
+
+#### `return` all'interno di un ciclo
 
 ```python
-def somma_stampa(a, b):
-    print(a + b)
+def primo_negativo(lista):
+    for valore in lista:
+        if valore < 0:
+            return valore
+    return None
 
-x = somma_stampa(2, 3)
-print("x =", x)
+print(primo_negativo([4, -2, 8]))   # -2
+print(primo_negativo([4, 2, 8]))    # None
 ```
 
-```text
-5
-x = None
-```
-
-#### Con `return`
-
-```python
-def somma_ritorna(a, b):
-    return a + b
-
-y = somma_ritorna(2, 3)
-print("y =", y)
-```
-
-```text
-y = 5
-```
-
-`print` **mostra** un valore sullo schermo, ma non lo consegna al programma. `return` **consegna** il valore a chi ha chiamato la funzione: solo così possiamo riusarlo, salvarlo o passarlo a un'altra funzione.
+`return valore` interrompe subito il ciclo e la funzione appena trova il primo negativo; se il ciclo finisce senza trovarlo, si arriva a `return None`.
 
 </Collapse>
 
-### None e casi senza risultato
+<Collapse title="None e casi senza risultato" variant="plain">
 
-<Collapse title="Quando manca un ritorno esplicito" variant="plain">
+#### Quando manca un ritorno esplicito
 
 In Python **ogni funzione restituisce qualcosa**. Se manca `return`, il risultato è `None`:
 
@@ -602,11 +597,7 @@ None
 - le funzioni che **stampano soltanto** sono spesso chiamate **procedure**;
 - le funzioni che **calcolano** usano `return`.
 
-</Collapse>
-
-<Collapse title="Segnalare «non trovato» con `None`">
-
-#### La ricerca dell'indice
+#### Segnalare «non trovato» con `None`
 
 Un uso frequente di `None` è indicare che il risultato non esiste:
 
@@ -621,8 +612,6 @@ print(trova_indice([4, 8, 15], 8))     # 1
 print(trova_indice([4, 8, 15], 99))    # None
 ```
 
-#### Controllare il risultato
-
 Chi chiama la funzione deve controllare il risultato:
 
 ```python
@@ -635,34 +624,59 @@ if posizione is None:
 
 </Collapse>
 
-### Uscita anticipata e valori multipli
+### Return vs print
 
-<Collapse title="`return` termina subito la funzione" variant="plain">
+`print` e `return` fanno due cose diverse:
 
-Quando Python incontra `return`, esce immediatamente dalla funzione:
+- `print` **mostra** un valore sullo schermo, ma non lo consegna al programma: una funzione che usa solo `print` restituisce `None`.
+- `return` **consegna** il valore a chi ha chiamato la funzione, così possiamo salvarlo, riusarlo o passarlo a un'altra funzione.
+
+Il risultato di `return` **sostituisce** la chiamata a funzione: `risultato = somma(2, 3)` salva `5` in `risultato`, mentre `print(somma(2, 3))` equivale a `print(5)`.
+
+> **N.B.** Mostrare un risultato e calcolarlo sono operazioni diverse: se serve il valore per continuare il programma, bisogna restituirlo con `return`.
+
+<Collapse title="Esempi: return e print">
+
+#### Solo `print`
 
 ```python
-def classifica(voto):
-    if voto < 6:
-        return "insufficiente"
-    if voto < 8:
-        return "sufficiente"
-    return "ottimo"
+def somma_stampa(a, b):
+    print(a + b)
 
-print(classifica(5))    # insufficiente
-print(classifica(7))    # sufficiente
-print(classifica(9))    # ottimo
+x = somma_stampa(2, 3)
+print("x =", x)
 ```
 
-- non serve un `else` dopo un `return`;
-- il codice dopo il `return` **non viene eseguito**;
-- i controlli precoci rendono la funzione più leggibile.
+```text
+5
+x = None
+```
+
+`print(a + b)` mostra `5`, ma non restituisce niente: `x` vale `None`.
+
+#### Con `return`
+
+```python
+def somma_ritorna(a, b):
+    return a + b
+
+y = somma_ritorna(2, 3)
+print("y =", y)
+```
+
+```text
+y = 5
+```
+
+Solo con `return` il valore arriva a chi ha chiamato la funzione e può essere salvato in `y`.
 
 </Collapse>
 
-<Collapse title="Restituire più valori">
+### Restituire più valori
 
 `return` può restituire più valori separati da virgole: in realtà restituisce una **tupla**.
+
+Una **tupla** non è altro che una **lista immutabile**: contiene più valori in ordine, si può leggere e scompattare, ma non si può modificare dopo la creazione.
 
 ```python
 def minimo_e_massimo(lista):
@@ -685,9 +699,7 @@ risultato = minimo_e_massimo([3, 7, 2, 9])
 print(risultato)    # (2, 9)
 ```
 
-> **N.B.** A sinistra dell'assegnazione possiamo "scompattare" la tupla in due variabili.
-
-</Collapse>
+> **N.B.** A sinistra dell'assegnazione possiamo "scompattare" la tupla in due variabili. I singoli elementi si leggono con `risultato[0]` e `risultato[1]`, ma non si possono modificare: una tupla è immutabile.
 
 ### Comporre funzioni
 
@@ -718,7 +730,7 @@ main()
 
 ## Annotazioni di tipo
 
-Le **annotazioni di tipo** (*type annotations*) documentano che tipo di dati una funzione si aspetta e che tipo restituisce. Sono **suggerimenti**, non obblighi: Python resta a tipizzazione dinamica.
+Le **annotazioni di tipo** (*type annotations*) documentano che tipo di dati una funzione si aspetta e che tipo restituisce. Sono **suggerimenti**, non obblighi.
 
 - `parametro: tipo` nella definizione descrive l'input; `-> tipo` descrive l'output.
 - Documentano l'interfaccia, aiutano l'editor e permettono controlli con strumenti come `mypy`.
@@ -747,7 +759,7 @@ def somma(a: int, b: int) -> int:
 - **Aiutano l'editor**: completamento automatico e suggerimenti migliori.
 - **Permettono controlli automatici** con strumenti come `mypy`.
 - **Fanno emergere gli errori** prima di eseguire il programma.
-- **Non cambiano il codice**: Python resta a tipizzazione dinamica.
+- **Non cambiano il codice**: restano solo annotazioni.
 
 ```python
 def saluta(nome: str) -> str:

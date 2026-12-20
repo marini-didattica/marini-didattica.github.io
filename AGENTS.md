@@ -34,8 +34,9 @@ done. Do not commit generated `dist/` or `public/pdf/`.
 - `scripts/build-content.mjs` converts the shared AST to the normalized JSON
   tree used by the reader (`modules -> sections -> lead/groups -> blocks`).
 - `scripts/build-maps.mjs` derives the conceptual maps from `content.json`;
-  `src/data/python-idiomatico-map.ts` remains hand-curated for Prime → Python
-  idiomatico.
+  `src/data/python-idiomatico-map.ts` remains hand-curated for Prime and
+  Seconde → Python idiomatico. Cheatsheet decks (`cheatsheet-N.mdx`) are
+  rendered by the reader but excluded from concept maps.
 - `scripts/build-pdfs.mjs` + `scripts/typst/dispensa.typ` render the same AST
   as Typst and compile one PDF per deck at `public/pdf/<module>.pdf`. Only the
   reading-page content is exported (no Mappa concettuale). JSX components not
@@ -43,7 +44,8 @@ done. Do not commit generated `dist/` or `public/pdf/`.
   omitted entirely from PDFs.
 - `src/lib/app.ts` owns routing, the dashboard/class cards, header/footer,
   settings panel and event handlers. `src/lib/reader.ts` renders the module
-  reader and map views and binds their scroll/map interactions.
+  reader, map views and cheatsheet pages and binds their scroll/map/search
+  interactions; `src/lib/search.ts` implements the page-local search bar.
 - `src/lib/settings.ts` stores theme/font/size/spacing/align in the shared
   `didattica-settings` cookie/localStorage contract; layout is local
   (`didattica-dispense-layout`, default `column`).

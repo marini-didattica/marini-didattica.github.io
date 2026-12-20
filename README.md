@@ -13,6 +13,8 @@ It merges the dashboard and the dispense site into one app.
   material cards
 - `/prime/<deck>/`, `/seconde/<deck>/`, `/olimpiadi/<deck>/`,
   `/extra/vscode-web/` — dispense module reader
+- `/<track>/cheatsheet-1/` and `/<track>/cheatsheet-2/` — schematic
+  cheatsheet readers for Prime and Seconde
 - `/<track>/<deck>/mappa/` — Mappa concettuale view
 - `/pdf/<track>/<deck>.pdf` — generated PDF handout for every deck
 - `/area-riservata/` — access code form forwarded to the materiale site
@@ -67,6 +69,11 @@ Generated PDFs are written to `public/pdf/` (gitignored, copied into `dist/`).
 - Every module page has a **Scarica PDF** button and a **Mappa concettuale**
   button. The PDF is generated from the same MDX AST with Typst (print-oriented
   presentation, all collapses open, no map, no interactive JSX components).
+- Module readers, map pages and cheatsheets include a page-local search bar
+  (`/` focuses it): results search section/card/detail titles and text, map
+  nodes on map pages, and jump directly to the matching content.
+- Cheatsheets are compact MDX decks under `<track>/cheatsheet-N.mdx`; they reuse
+  the reader shell, start with cards open and are excluded from concept maps.
 - JSX components other than `Collapse` are omitted from PDFs by default; add a
   component to `PDF_STATIC_COMPONENTS` in `scripts/build-pdfs.mjs` only if it is
   static and safe to print.

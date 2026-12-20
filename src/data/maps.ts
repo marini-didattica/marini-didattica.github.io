@@ -2,6 +2,8 @@ import type { SectionMap } from './python-idiomatico-map';
 import {
   PYTHON_IDIOMATICO_ID,
   PYTHON_IDIOMATICO_MAPS,
+  PYTHON_IDIOMATICO_SECONDE_ID,
+  PYTHON_IDIOMATICO_SECONDE_MAPS,
   countMapNodes,
 } from './python-idiomatico-map';
 import { GENERATED_MODULE_MAPS } from './module-maps';
@@ -9,12 +11,13 @@ import { GENERATED_MODULE_MAPS } from './module-maps';
 export type { MapCode, MapNode, MapNodeKind, SectionMap } from './python-idiomatico-map';
 
 /**
- * Every module has conceptual maps for all its sections. Prime → Python
- * idiomatico keeps its original curated maps; the other modules are generated
- * from the compiled content by scripts/build-maps.mjs.
+ * Every module has conceptual maps for all its sections. Prime and Seconde →
+ * Python idiomatico keep curated maps; the other modules are generated from
+ * the compiled content by scripts/build-maps.mjs.
  */
 export const MAPS_BY_MODULE: Record<string, Record<string, SectionMap[]>> = {
   [PYTHON_IDIOMATICO_ID]: PYTHON_IDIOMATICO_MAPS,
+  [PYTHON_IDIOMATICO_SECONDE_ID]: PYTHON_IDIOMATICO_SECONDE_MAPS,
   ...GENERATED_MODULE_MAPS,
 };
 

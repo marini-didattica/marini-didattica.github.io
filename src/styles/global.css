@@ -5177,3 +5177,324 @@ html[data-layout="column"] .o-module--map .o-layout {
     margin-left: 0;
   }
 }
+
+/* ==========================================================================
+   Page search (module readers, maps and cheatsheets)
+   ========================================================================== */
+
+.o-sidebar-search {
+  margin-bottom: 0.55rem;
+}
+
+.o-mobile-index .o-search {
+  margin-bottom: 0.45rem;
+}
+
+.o-search {
+  position: relative;
+  z-index: 45;
+  font-family: var(--font-body);
+}
+
+.o-search-field {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.52rem;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--panel);
+  box-shadow: var(--shadow-sm);
+  transition:
+    border-color 140ms ease,
+    box-shadow 140ms ease;
+}
+
+.o-search-field:focus-within {
+  border-color: color-mix(in oklch, var(--cyan) 58%, var(--border));
+  box-shadow: 0 0 0 2px color-mix(in oklch, var(--cyan) 18%, transparent);
+}
+
+.o-search-field > svg {
+  flex-shrink: 0;
+  width: 0.95rem;
+  height: 0.95rem;
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.o-search-field:focus-within > svg {
+  stroke: var(--cyan);
+}
+
+.o-search-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.35;
+  appearance: none;
+}
+
+.o-search-input::placeholder {
+  color: var(--muted);
+  opacity: 0.9;
+}
+
+.o-search-key {
+  flex-shrink: 0;
+  min-width: 1.15rem;
+  padding: 0.12rem 0.28rem;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: var(--panel-2);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.o-search-results {
+  position: absolute;
+  top: calc(100% + 0.35rem);
+  right: 0;
+  left: 0;
+  z-index: 80;
+  max-height: min(62dvh, 24rem);
+  overflow-y: auto;
+  padding: 0.34rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 5px;
+  background: var(--panel);
+  box-shadow: var(--shadow-md);
+  scrollbar-width: thin;
+}
+
+.o-search-results[hidden] {
+  display: none !important;
+}
+
+.o-search-results-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.16rem 0.34rem 0.3rem;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.o-search-result {
+  display: flex;
+  flex-direction: column;
+  gap: 0.13rem;
+  width: 100%;
+  padding: 0.46rem 0.5rem;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 120ms ease,
+    background 120ms ease;
+}
+
+.o-search-result:hover,
+.o-search-result.is-active {
+  border-color: color-mix(in oklch, var(--cyan) 38%, var(--border));
+  background: color-mix(in oklch, var(--cyan) 10%, var(--panel-2));
+}
+
+.o-search-result-kind {
+  color: var(--cyan);
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.o-search-result-title {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.o-search-result-snippet {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 0.68rem;
+  line-height: 1.45;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.o-search-result mark {
+  padding: 0 0.05em;
+  border-radius: 2px;
+  background: color-mix(in oklch, var(--amber) 32%, transparent);
+  color: var(--ink);
+}
+
+.o-search-empty {
+  margin: 0;
+  padding: 0.58rem 0.5rem;
+  color: var(--muted);
+  font-size: 0.72rem;
+  line-height: 1.45;
+}
+
+/* ==========================================================================
+   Cheatsheets — same reader shell, denser schematic cards
+   ========================================================================== */
+
+.o-module--cheatsheet .o-sheet,
+html[data-layout="column"] .o-module--cheatsheet .o-sheet {
+  margin-bottom: 1.05rem;
+  padding: clamp(1.05rem, 2.1vw, 1.55rem);
+}
+
+.o-module--cheatsheet .o-sheet::before,
+html[data-layout="column"] .o-module--cheatsheet .o-sheet::before {
+  height: 3px;
+}
+
+.o-module--cheatsheet .o-sheet-head,
+html[data-layout="column"] .o-module--cheatsheet .o-sheet-head {
+  margin-bottom: 0.78rem;
+}
+
+.o-module--cheatsheet .o-sheet-num {
+  width: 2.6rem;
+  height: 2.6rem;
+  font-size: 1rem;
+}
+
+.o-module--cheatsheet .o-sheet h2 {
+  font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+}
+
+.o-module--cheatsheet .o-lead,
+html[data-layout="column"] .o-module--cheatsheet .o-lead {
+  margin-bottom: 0.85rem;
+  padding: 0.68rem 0.8rem;
+}
+
+.o-module--cheatsheet .o-lead-body > .o-block--prose:first-child p {
+  font-size: 0.92rem;
+  line-height: 1.58;
+}
+
+.o-module--cheatsheet .o-groups {
+  gap: 0.7rem;
+}
+
+.o-module--cheatsheet .o-group-summary {
+  padding: 0.64rem 0.75rem;
+}
+
+.o-module--cheatsheet .o-group-title {
+  font-size: clamp(0.96rem, 1.25vw, 1.08rem);
+}
+
+.o-module--cheatsheet .o-group-body {
+  padding: 0.66rem 0.78rem 0.78rem;
+}
+
+.o-module--cheatsheet .o-group-body > .o-block + .o-block {
+  margin-top: 0.58rem;
+}
+
+.o-module--cheatsheet .o-block p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.o-module--cheatsheet .o-block ul > li,
+.o-module--cheatsheet .o-block ol > li {
+  font-size: 0.88rem;
+  line-height: 1.58;
+}
+
+.o-module--cheatsheet .o-code code {
+  font-size: 0.76em;
+  line-height: 1.52;
+}
+
+.o-module--cheatsheet .o-code-head {
+  padding-top: 0.34rem;
+  padding-bottom: 0.34rem;
+}
+
+.o-module--cheatsheet .o-block--table table {
+  font-size: 0.82rem;
+}
+
+.o-module--cheatsheet .o-block--table th,
+.o-module--cheatsheet .o-block--table td {
+  padding: 0.38rem 0.5rem;
+  line-height: 1.45;
+}
+
+.o-module--cheatsheet .o-callout {
+  padding: 0.55rem 0.7rem;
+  font-size: 0.85rem;
+}
+
+.o-disp-card--cheatsheet {
+  border-color: color-mix(in oklch, var(--cyan) 24%, var(--border));
+}
+
+html[data-layout="column"] .o-module--cheatsheet .o-groups {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.7rem;
+}
+
+@media (min-width: 1380px) {
+  .o-module--cheatsheet .o-groups,
+  html[data-layout="column"] .o-module--cheatsheet .o-groups {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1900px) {
+  .o-module--cheatsheet .o-groups,
+  html[data-layout="column"] .o-module--cheatsheet .o-groups {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .o-search-key {
+    display: none;
+  }
+
+  .o-module--cheatsheet .o-sheet,
+  html[data-layout="column"] .o-module--cheatsheet .o-sheet {
+    padding: 0.85rem 0.72rem 0.9rem;
+  }
+}

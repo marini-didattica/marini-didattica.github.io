@@ -90,6 +90,11 @@ export function findModule(id: string): ModuleEntry | undefined {
   return content.modules.find((module) => module.id === id);
 }
 
+/** Cheatsheet decks live as regular content modules under /<track>/cheatsheet-N/. */
+export function isCheatsheetModule(moduleId: string): boolean {
+  return /\/cheatsheet-\d+$/.test(moduleId);
+}
+
 export function modulesByTrack(): Array<{ track: Track; modules: ModuleEntry[] }> {
   return content.tracks
     .map((track) => ({

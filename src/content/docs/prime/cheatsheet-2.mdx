@@ -1,0 +1,319 @@
+---
+title: Cheatsheet Python 2
+track: prime
+order: 6
+summary: Ciclo for, range, for each, enumerate, funzioni utili, f-string, slicing e funzioni in formato schematico.
+---
+
+## Ciclo `for` e `range()`
+
+Il `for` ripete un blocco su una sequenza o sui valori generati da `range()`.
+
+### Sintassi del `for`
+
+```python
+for variabile in sequenza:
+    # corpo: una volta per ogni elemento
+```
+
+```python
+for v in [6, 7, 8]:
+    print(v)          # 6 7 8
+
+for c in "ciao":
+    print(c)          # c i a o
+```
+
+- `for` + nome + `in` + sequenza + `:`.
+- Il corpo è indentato; `variabile` assume un elemento per giro.
+- Il numero di giri è già deciso dalla lunghezza della sequenza.
+
+### `range()`: 1, 2, 3 parametri
+
+```python
+range(4)              # 0 1 2 3
+range(2, 6)           # 2 3 4 5
+range(0, 10, 2)       # 0 2 4 6 8
+range(5, 0, -1)       # 5 4 3 2 1
+```
+
+| Scrittura | Valori |
+| --- | --- |
+| `range(fine)` | `0 ... fine - 1` |
+| `range(inizio, fine)` | `inizio ... fine - 1` |
+| `range(inizio, fine, passo)` | avanza di `passo` |
+
+- `inizio` è incluso, `fine` è sempre escluso.
+- Il passo predefinito è `1`; se è negativo si conta all'indietro.
+- Se il passo va nella direzione sbagliata il ciclo è vuoto.
+
+### `for` sugli indici
+
+```python
+voti = [6, 7, 8]
+for i in range(len(voti)):
+    print(i, voti[i])      # 0 6 | 1 7 | 2 8
+```
+
+`range(len(voti))` copre tutti gli indici validi: serve quando bisogna modificare gli elementi o confrontarli con i vicini.
+
+## `for each` e `enumerate`
+
+Scorrere direttamente i valori o avere insieme posizione e valore.
+
+### `for each`
+
+```python
+voti = [6, 7, 8]
+for voto in voti:
+    print(voto)            # 6 7 8
+
+for c in "ciao":
+    print(c)               # c i a o
+```
+
+- Scorre i **valori**, senza `range()` né `lista[i]`.
+- `voto` è una copia: riassegnarla non modifica la lista.
+- Funziona su liste, stringhe e altre collezioni.
+
+### `enumerate()`
+
+```python
+for i, voto in enumerate(voti):
+    print(i, voto)         # 0 6 | 1 7 | 2 8
+
+for pos, nome in enumerate(["Ada", "Luca"], start=1):
+    print(pos, nome)       # 1 Ada | 2 Luca
+```
+
+- Restituisce una coppia `(indice, valore)` a ogni giro.
+- `start=1` fa partire il conteggio da `1` (default `0`).
+- È la scelta giusta quando servono sia indice sia valore.
+
+## Funzioni utili
+
+Funzioni già pronte: non modificano l'originale, tranne i metodi della lista.
+
+### `sum()`, `min()` e `max()`
+
+```python
+numeri = [3, 8, 5, 10]
+sum(numeri)                 # 26
+min(numeri)                 # 3
+max(numeri)                 # 10
+sum(numeri) / len(numeri)   # 6.5
+
+sum([1, 2, 3], 10)          # 16 (parte da 10)
+```
+
+- `sum([])` vale `0`.
+- `min([])` e `max([])` danno `ValueError`: controlla prima `len(lista) > 0`.
+- `max(3, 7, 2)` vale `7`: accettano anche più argomenti.
+- `key=...` è opzionale: `max(parole, key=len)` sceglie la più lunga.
+
+### `sorted()` e `sort()`
+
+```python
+voti = [8, 6, 9, 7]
+
+ordinati = sorted(voti)     # nuova lista: [6, 7, 8, 9]
+voti.sort()                 # modifica sul posto: [6, 7, 8, 9]
+
+sorted(voti, reverse=True)  # [9, 8, 7, 6]
+sorted(parole, key=len)     # ordina per lunghezza
+```
+
+- `sorted()` restituisce una nuova lista e non tocca l'originale.
+- `sort()` modifica la lista e restituisce `None`.
+- `reverse=True` ordina al contrario; non è `.reverse()`.
+- `key` è una funzione opzionale applicata a ogni elemento.
+
+### `reverse()`
+
+```python
+v = [1, 2, 3]
+v[::-1]        # [3, 2, 1]  nuova lista invertita
+v.reverse()    # [3, 2, 1]  sul posto, restituisce None
+```
+
+### Operatore `in`
+
+```python
+lista = [4, 8, 15]
+15 in lista              # True
+7 in lista               # False
+"a" in "casa"            # True
+"z" not in "casa"        # True
+```
+
+`in` controlla se un elemento compare nella sequenza; `not in` è la forma negata.
+
+## f-string
+
+Una stringa preceduta da `f` con espressioni dentro `{}` sostituite dal loro valore.
+
+### Uso base
+
+```python
+nome = "Ada"
+eta = 36
+
+print(f"Ciao {nome}, hai {eta} anni.")
+# Ciao Ada, hai 36 anni.
+
+print(f"Media: {sum([7, 4, 9, 6]) / 4}")   # Media: 6.5
+```
+
+- La `f` davanti alle virgolette attiva le sostituzioni.
+- Dentro `{...}` va una variabile o un'espressione valida.
+- Non serve `str()`: la f-string converte da sola.
+
+### Graffe letterali
+
+```python
+print(f"{{}} contiene un'espressione")
+# {} contiene un'espressione
+```
+
+- `{{` produce `{`, `}}` produce `}`.
+- Una graffa singola apre sempre una sostituzione.
+
+### Formattazione
+
+```python
+media = 6.5
+print(f"{media:.2f}")       # 6.50   due decimali
+print(f"{0.734:.1%}")       # 73.4%  percentuale
+print(f"{7:02d}")           # 07     due cifre con zero
+
+ore, minuti = 9, 5
+print(f"{ore:02d}:{minuti:02d}")   # 09:05
+
+print(f"{'Ada':<10}{8:>5}")        # Ada            8
+```
+
+- Dopo `:` va la specifica di formato.
+- `.Nf` = `N` cifre decimali; `%` moltiplica per 100 e aggiunge il simbolo.
+- `0Nd` = almeno `N` cifre riempite con zeri.
+- `<`, `>`, `^` = sinistra, destra, centro; il numero è la larghezza minima.
+
+## Indici negativi e slicing
+
+Gli indici negativi contano dalla fine; lo slicing prende una sottosequenza in una riga.
+
+### Indici negativi
+
+```python
+v = [10, 20, 30, 40, 50]
+v[-1]     # 50   ultimo    = v[len(v) - 1]
+v[-2]     # 40   penultimo
+```
+
+- `v[-i]` equivale a `v[len(v) - i]`.
+- Un indice fuori range dà `IndexError`.
+
+### Sintassi e forme
+
+```python
+sequenza[inizio:fine:passo]
+```
+
+| Forma | Significato |
+| --- | --- |
+| `v[1:4]` | indici 1, 2, 3 (4 escluso) |
+| `v[:3]` | dall'inizio a 3 escluso |
+| `v[3:]` | da 3 fino alla fine |
+| `v[:]` | copia completa |
+| `v[::2]` | uno ogni due |
+| `v[::-1]` | tutta la sequenza al contrario |
+
+```python
+v = [10, 20, 30, 40, 50]
+v[1:3]    # [20, 30]
+v[-2:]    # [40, 50]
+v[:-2]    # [10, 20, 30]
+v[::-1]   # [50, 40, 30, 20, 10]
+```
+
+- `inizio` è incluso, `fine` è escluso, `passo` default `1`.
+- Lo slice restituisce sempre una **nuova** sequenza.
+- Uno slice fuori range restituisce `[]` senza errore.
+
+### Casi utili
+
+```python
+copia = v[:]             # copia indipendente (non alias)
+v[1:] + v[:1]            # ruota a sinistra
+v[-1:] + v[:-1]          # ruota a destra
+palindroma = s == s[::-1]
+```
+
+## Funzioni
+
+Una funzione raggruppa un calcolo con un nome e restituisce un risultato.
+
+### Sintassi e chiamata
+
+```python
+def somma(a, b):
+    return a + b
+
+x = somma(2, 3)      # x riceve 5
+print(somma(2, 3))   # 5
+```
+
+- `def nome(parametri):` definisce; il corpo è indentato.
+- `def` prepara la funzione, `nome(argomenti)` la chiama.
+- `return` consegna il risultato a chi ha chiamato; senza `return` il risultato è `None`.
+- La funzione va definita prima della chiamata.
+
+### Parametri: default e nomi
+
+```python
+def saluta(nome, saluto="Ciao"):
+    return saluto + " " + nome
+
+saluta("Ada")                    # Ciao Ada
+saluta("Ada", "Buongiorno")      # Buongiorno Ada
+saluta(saluto="Ehi", nome="Ada") # Ehi Ada
+```
+
+- Un parametro con default è opzionale.
+- I parametri con default vanno dopo quelli obbligatori.
+- Gli argomenti per nome si leggono meglio e possono cambiare ordine.
+
+### `return`, `print` e più valori
+
+```python
+def somma_stampa(a, b):
+    print(a + b)          # mostra, ma restituisce None
+
+def somma_ritorna(a, b):
+    return a + b          # consegna il valore
+
+def min_max(lista):
+    return min(lista), max(lista)
+
+basso, alto = min_max([3, 7, 2])   # 2 7
+```
+
+- `print` mostra a schermo; `return` consegna al programma.
+- `return` termina subito la funzione: il codice dopo non viene eseguito.
+- `return a, b` restituisce una **tupla**, cioè una lista immutabile, che si può spacchettare.
+
+### Annotazioni di tipo
+
+```python
+def somma(a: int, b: int) -> int:
+    return a + b
+
+def saluta(nome: str) -> str:
+    return "Ciao " + nome
+
+def saluta_nessuno(nome: str) -> None:
+    print("Ciao", nome)
+```
+
+- `parametro: tipo` indica l'input atteso; `-> tipo` l'output.
+- Sono suggerimenti e documentazione, non obblighi controllati a runtime.
+- `list[int]` richiede Python 3.9+; `int | None` richiede Python 3.10+.

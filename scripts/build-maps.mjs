@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
  * Build conceptual maps for every module section from the compiled content.
- * Existing curated maps for Prime → Python idiomatico are kept separately.
+ * Existing curated maps for Prime and Seconde → Python idiomatico are kept
+ * separately in src/data/python-idiomatico-map.ts.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -11,7 +12,10 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
 const contentPath = path.join(rootDir, 'src/data/content.json');
 const outputPath = path.join(rootDir, 'src/data/module-maps.ts');
-const KEEP_FROM_CONTENT = new Set(['prime/3-python-idiomatico']);
+const KEEP_FROM_CONTENT = new Set([
+  'prime/3-python-idiomatico',
+  'seconde/3-python-idiomatico',
+]);
 
 const content = JSON.parse(fs.readFileSync(contentPath, 'utf8'));
 
@@ -445,6 +449,7 @@ function buildModuleMaps(module) {
 const generated = {};
 for (const module of content.modules) {
   if (KEEP_FROM_CONTENT.has(module.id)) continue;
+  if (/\/cheatsheet-\d+$/.test(module.id)) continue;
   generated[module.id] = buildModuleMaps(module);
 }
 

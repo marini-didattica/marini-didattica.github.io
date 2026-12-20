@@ -1,0 +1,346 @@
+---
+title: Cheatsheet Python 1
+track: seconde
+order: 6
+summary: Variabili, liste, condizioni, cicli while e for, range ed errori comuni in formato schematico.
+---
+
+## Variabili e tipi
+
+Una **variabile** è un nome che punta a un valore; il tipo viene dedotto dal valore.
+
+### Variabili e tipi
+
+```python
+nome = "Ada"       # str   → testo
+eta = 36           # int   → intero
+prezzo = 3.5       # float → numero con la virgola
+ok = True          # bool  → True / False
+voti = [6, 7, 8]   # list  → lista di valori
+
+print(nome, eta)   # Ada 36
+print(type(voti))  # <class 'list'>
+```
+
+- `=` assegna («metti dentro»), non confronta.
+- Una variabile va inizializzata prima di usarla (`NameError`).
+- `print(...)` mostra; `type(...)` restituisce il tipo.
+
+### Numeri, stringhe e conversioni
+
+```python
+x = 7
+y = 2
+
+x / y      # 3.5    divisione
+x // y     # 3      divisione intera
+x % y      # 1      resto
+x ** y     # 49     potenza
+
+len("casa")       # 4
+"a" in "casa"     # True
+int("42")         # 42
+str(42)           # "42"
+```
+
+- `/` produce sempre un `float`.
+- `//` produce un intero: utile per gli indici (es. `len(v) // 2`).
+- `%` dà il resto: `n % 2 == 0` significa numero pari.
+
+## Liste
+
+Una lista è una sequenza **ordinata** e **modificabile** di valori.
+
+### Creare e accedere
+
+```python
+voti = [6, 7, 8]
+vuota = []
+voti[0]      # 6    primo elemento
+voti[2]      # 8    ultimo
+voti[-1]     # 8    ultimo (indice negativo)
+len(voti)    # 3    quanti elementi
+```
+
+- Gli indici partono da `0`; l'ultimo di `n` elementi è `n - 1`.
+- Gli indici negativi contano dalla fine: `-1` è l'ultimo.
+- Un indice fuori range dà `IndexError`.
+
+### Modificare una lista
+
+```python
+voti = [6, 7, 8]
+voti[1] = 10          # [6, 10, 8]     modifica per posizione
+voti.append(9)        # [6, 10, 8, 9]  aggiunge in fondo
+voti.insert(1, 10)    # [6, 10, 10, 8, 9] inserisce in posizione 1
+voti.remove(7)        # toglie il primo 7 (per valore)
+voti.pop()            # toglie e restituisce l'ultimo
+voti.pop(0)           # toglie e restituisce l'elemento in posizione 0
+del voti[0]           # toglie per posizione, senza restituire
+```
+
+- `append(x)` aggiunge **un** elemento; `extend(lista)` aggiunge gli elementi uno per uno.
+- `remove(x)` cerca per valore → `ValueError` se non c'è.
+- `pop(i)` lavora per posizione e restituisce il valore rimosso.
+- Questi metodi modificano la lista e restituiscono `None`.
+
+### Cercare e copiare
+
+```python
+voti = [6, 7, 8, 7]
+7 in voti          # True
+voti.index(7)      # 1   prima posizione
+voti.count(7)      # 2   quante occorrenze
+
+copia = voti[:]    # copia vera (o voti.copy())
+alias = voti       # NON è una copia: stesso oggetto
+```
+
+- `in` è il modo sicuro per chiedersi «c'è?».
+- `index(x)` dà `ValueError` se `x` non è presente.
+- Modificare `copia` non cambia `voti`; modificare `alias` sì.
+
+### Scorrere una lista
+
+```python
+voti = [6, 7, 8]
+for v in voti:
+    print(v)       # 6 7 8
+
+for i in range(len(voti)):
+    print(i, voti[i])   # 0 6 | 1 7 | 2 8
+```
+
+- `for v in lista` dà i **valori**; riassegnare `v` non cambia la lista.
+- Il `for` con indice serve per **modificare** in place o confrontare vicini.
+
+## Condizioni: `if` / `elif` / `else`
+
+Esegui un blocco solo se una condizione è vera; `elif` ed `else` provano le alternative in ordine.
+
+### Sintassi ed esempi
+
+```python
+voto = 7
+
+if voto >= 9:
+    print("Ottimo")
+elif voto >= 6:
+    print("Sufficiente")
+else:
+    print("Insufficiente")
+```
+
+- Dopo la condizione servono i due punti `:` e un corpo indentato.
+- `elif` viene controllato solo se i precedenti erano falsi.
+- `else` non ha condizione; di tutta la catena si esegue un solo blocco.
+- `if` separati, invece, si controllano tutti.
+
+### Condizioni e operatori
+
+```python
+5 == 5    # True   uguale
+5 != 3    # True   diverso
+5 > 3     # True   maggiore
+5 <= 5    # True   minore o uguale
+```
+
+- `and` = entrambe vere; `or` = almeno una; `not` = nega.
+- `6 <= voto <= 10` controlla un intervallo.
+- `=` assegna, `==` confronta: `if x = 5:` è un errore.
+
+### Condizioni su liste e stringhe
+
+```python
+voti = [6, 7, 8]
+if len(voti) > 0:
+    print("lista non vuota")
+
+if 7 in voti:
+    print("presente")
+
+if "a" in "casa":
+    print("contiene a")
+```
+
+## Ciclo `while`
+
+Ripete un blocco finché la condizione è vera: inizializza, controlla, aggiorna.
+
+### Sintassi ed esempio
+
+```python
+i = 0             # 1. inizializza
+while i < 3:      # 2. condizione controllata ogni giro
+    print(i)      #    corpo
+    i = i + 1     # 3. aggiorna (altrimenti ciclo infinito)
+print("fine")
+```
+
+Output: `0`, `1`, `2`, `fine`.
+
+| controllo | corpo | `i` dopo |
+| --- | --- | --- |
+| `0 < 3` vero | stampa `0` | `1` |
+| `1 < 3` vero | stampa `1` | `2` |
+| `2 < 3` vero | stampa `2` | `3` |
+| `3 < 3` falso | esce | `3` |
+
+- La condizione è controllata **prima** del corpo.
+- Se è subito falsa il corpo non parte.
+- La variabile di controllo va aggiornata **dentro** il ciclo.
+
+### Attenzione
+
+- Dimenticare l'aggiornamento produce un **ciclo infinito**.
+- Un `while` è comodo quando il numero di giri **non è noto** in anticipo.
+- Se il numero di giri è già deciso da una lista o da `range()`, spesso è più chiaro il `for`.
+
+## Ciclo `for` e `range()`
+
+Il `for` scorre gli elementi di una sequenza o i valori generati da `range()`.
+
+### Sintassi del `for`
+
+```python
+for variabile in sequenza:
+    # corpo: una volta per ogni elemento
+```
+
+```python
+for v in [6, 7, 8]:
+    print(v)          # 6 7 8
+
+for c in "ciao":
+    print(c)          # c i a o
+```
+
+- `for` + nome + `in` + sequenza + `:`.
+- La variabile assume un elemento per giro.
+- Il numero di giri è deciso dalla lunghezza della sequenza.
+
+### `range()`: 1, 2, 3 parametri
+
+```python
+range(4)              # 0 1 2 3
+range(2, 6)           # 2 3 4 5
+range(0, 10, 2)       # 0 2 4 6 8
+range(5, 0, -1)       # 5 4 3 2 1
+```
+
+| Scrittura | Valori |
+| --- | --- |
+| `range(fine)` | `0 ... fine - 1` |
+| `range(inizio, fine)` | `inizio ... fine - 1` |
+| `range(inizio, fine, passo)` | avanza di `passo` |
+
+- `inizio` è incluso, `fine` è sempre escluso.
+- Il passo predefinito è `1`; con passo negativo si conta all'indietro.
+- Se il passo va nella direzione sbagliata il ciclo è vuoto.
+- `range()` vuole interi: usa `//`, non `/`.
+
+### `for` sugli indici
+
+```python
+voti = [6, 7, 8]
+for i in range(len(voti)):
+    print(i, voti[i])      # 0 6 | 1 7 | 2 8
+```
+
+```python
+for i in range(len(voti)):
+    voti[i] = voti[i] + 1  # modifica la lista in place
+```
+
+`range(len(voti))` copre tutti gli indici validi: serve quando bisogna modificare gli elementi o confrontarli con i vicini.
+
+### Esempi con `range()`
+
+```python
+# Numeri da 1 a n
+for i in range(1, n + 1):
+    print(i)
+
+# Vettore al contrario
+for i in range(len(v) - 1, -1, -1):
+    print(v[i])
+
+# Contare i pari in una lista
+pari = 0
+for x in v:
+    if x % 2 == 0:
+        pari = pari + 1
+```
+
+## Errori ultra comuni
+
+Leggere il messaggio d'errore è metà del lavoro: Python indica riga e motivo.
+
+### Sintassi, due punti e indentazione
+
+```python
+for i in range(3)     # ✗ SyntaxError: manca ':'
+    print(i)
+
+for i in range(3):    # ✓
+    print(i)
+```
+
+- I due punti servono dopo `if`, `elif`, `else`, `while`, `for`, `def`.
+- Tutte le righe dello stesso blocco hanno lo stesso rientro.
+- Non mischiare tab e spazi.
+- `else` non vuole condizione: si scrive `else:`.
+
+### `IndexError` e range
+
+```python
+voti = [6, 7, 8]
+voti[3]      # ✗ IndexError: list index out of range
+voti[2]      # ✓ ultimo elemento
+voti[-1]     # ✓ ultimo elemento
+```
+
+- Con `n` elementi l'ultimo indice è `n - 1`, non `n`.
+- `range(5)` non comprende `5`.
+- `range(0, 5, -1)` e `range(5, 0, 1)` sono vuoti: il passo va nella direzione sbagliata.
+- `range(len(v) / 2)` dà `TypeError`: serve `len(v) // 2`.
+
+### Modificare una lista mentre la scorri
+
+```python
+voti = [6, 7, 8]
+for v in voti:
+    if v == 7:
+        voti.remove(v)    # ✗ può saltare elementi
+
+ok = []
+for v in voti:
+    if v != 7:
+        ok.append(v)      # ✓ costruisce una nuova lista
+```
+
+Togliere elementi sposta gli indici successivi: usa una nuova lista oppure il `for` con indice.
+
+### Errori con i metodi della lista
+
+```python
+v = [3, 1, 2]
+v = v.sort()        # ✗ v diventa None
+v.sort()            # ✓ ordina sul posto
+ordinata = sorted(v)   # ✓ nuova lista ordinata
+
+v.append([4, 5])    # [3, 1, 2, [4, 5]]  lista annidata
+v.extend([4, 5])    # [3, 1, 2, 4, 5]    elementi uno per uno
+
+voti.remove(1)      # ✗ ValueError se 1 non è un valore
+voti.pop(1)         # ✓ toglie l'elemento in posizione 1
+```
+
+### Altri classici
+
+- `=` assegna, `==` confronta: `if n % 2 = 0:` è `SyntaxError`.
+- Maiuscole e minuscole contano: `Voto` e `voto` sono variabili diverse.
+- `lista.apend(5)` → `AttributeError`: attenzione al nome `append`.
+- Modificare `v` dentro `for v in lista: v = v + 1` non cambia la lista.
+- Dopo un ciclo la variabile del `for` esiste ancora con l'ultimo valore.
+- `b = a` non copia la lista: `b = a[:]` (o `a.copy()`) sì.
