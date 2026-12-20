@@ -34,8 +34,8 @@
 }
 
 /* Matches the specificity of the shared column-mode rule so the compact
-   width wins without constraining the header. */
-html[data-layout="column"] .o-module {
+   width wins for dashboard pages without constraining reader pages. */
+html[data-layout="column"] .o-module.o-dash-page {
   max-width: 72rem;
 }
 

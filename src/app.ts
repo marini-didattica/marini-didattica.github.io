@@ -12,19 +12,29 @@ import {
   type Slide,
 } from './data/dashboard';
 import {
+  findModule,
+  type ModuleEntry,
+} from './lib/content';
+import {
+  moduleHasMap,
+} from './data/maps';
+import {
+  bindMapPage,
+  bindModulePage,
+  renderMapPage,
+  renderModule,
+} from './lib/reader';
+import {
+  getLayout,
   getSettings,
   resetSettings,
   subscribeSettings,
+  updateLayout,
   updateSettings,
+  type LayoutName,
   type Settings,
   type ThemeName,
 } from './lib/settings';
-import {
-  dispenseMapUrl,
-  dispenseModuleForHref,
-  dispenseModuleUrl,
-  type DispenseModule,
-} from './data/dispense';
 
 function escapeHtml(value: string): string {
   return String(value)
@@ -74,6 +84,35 @@ function syncThemeButton(): void {
   }
 }
 
+const LAYOUT_LABELS: Record<LayoutName, string> = {
+  wide: 'Vista larga',
+  column: 'Colonna singola',
+};
+
+function layoutIcon(layout: LayoutName): string {
+  if (layout === 'wide') {
+    return '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="16" rx="1"/><rect x="13" y="4" width="8" height="7" rx="1"/><rect x="13" y="13" width="8" height="7" rx="1"/></svg>';
+  }
+  return '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="6" height="16" rx="1"/><rect x="12" y="4" width="9" height="16" rx="1"/></svg>';
+}
+
+function layoutButtonMarkup(): string {
+  const layout = getLayout();
+  return `${layoutIcon(layout)}<span class="o-layout-label">${LAYOUT_LABELS[layout]}</span>`;
+}
+
+function syncLayoutButton(): void {
+  const button = document.querySelector<HTMLButtonElement>('[data-layout-toggle]');
+  if (button) {
+    const layout = getLayout();
+    const next = layout === 'wide' ? 'column' : 'wide';
+    button.innerHTML = layoutButtonMarkup();
+    button.setAttribute('aria-label', `Cambia disposizione, attuale: ${LAYOUT_LABELS[layout].toLowerCase()}`);
+    button.setAttribute('title', `Passa a: ${LAYOUT_LABELS[next]}`);
+  }
+}
+
+
 function slidersIcon(): string {
   return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>';
 }
@@ -105,6 +144,10 @@ function settingsPanelMarkup(): string {
     { value: 'left', label: 'A bandiera', hint: 'Più facile per dislessia' },
     { value: 'justify', label: 'Giustificato', hint: 'Stile LaTeX, con sillabazione' },
   ];
+  const layouts: { value: LayoutName; label: string; hint: string }[] = [
+    { value: 'wide', label: 'Larga', hint: '2–3 colonne, schermo intero' },
+    { value: 'column', label: 'Colonna singola', hint: 'Una colonna, lettura concentrata' },
+  ];
 
   const alignIcon = (value: Settings['align']) =>
     value === 'left'
@@ -123,6 +166,27 @@ function settingsPanelMarkup(): string {
       </button>
     </div>
     <div class="o-settings-body">
+      <section class="o-option" aria-labelledby="o-opt-layout">
+        <div class="o-option-head">
+          <span class="o-option-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="16" rx="1"/><rect x="13" y="4" width="8" height="16" rx="1"/></svg></span>
+          <div>
+            <h3 id="o-opt-layout">Disposizione</h3>
+            <p>Scegli tra la vista larga a più colonne e la colonna singola, predefinita.</p>
+          </div>
+        </div>
+        <div class="o-segmented o-segmented--2">
+          ${layouts
+            .map(
+              (option) => `<button type="button" class="o-seg-btn" data-setting="layout" data-value="${option.value}" aria-pressed="false">
+                ${layoutIcon(option.value as LayoutName)}
+                <span class="o-seg-label">${option.label}</span>
+                <span class="o-seg-hint">${option.hint}</span>
+              </button>`,
+            )
+            .join('')}
+        </div>
+      </section>
+
       <section class="o-option" aria-labelledby="o-opt-theme">
         <div class="o-option-head">
           <span class="o-option-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.8 0-.5-.2-.9-.5-1.2-.3-.4-.5-.8-.5-1.3 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-7.9-9-7.9z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7.5" r="1"/><circle cx="14.5" cy="7" r="1"/></svg></span>
@@ -149,7 +213,7 @@ function settingsPanelMarkup(): string {
           <span class="o-option-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7V5h16v2M9 19h6M12 5v14"/></svg></span>
           <div>
             <h3 id="o-opt-font">Carattere</h3>
-            <p>Archivo è il carattere predefinito; Atkinson e OpenDyslexic aiutano la lettura.</p>
+            <p>Archivo è il predefinito; Atkinson e OpenDyslexic aiutano la lettura.</p>
           </div>
         </div>
         <div class="o-segmented o-segmented--4">
@@ -238,9 +302,11 @@ function settingsPanelMarkup(): string {
 
 function syncSettingsUI(): void {
   const current = getSettings();
+  const layout = getLayout();
   document.querySelectorAll<HTMLButtonElement>('[data-setting]').forEach((button) => {
-    const key = button.dataset.setting as keyof Settings;
-    const active = String(current[key]) === button.dataset.value;
+    const key = button.dataset.setting as keyof Settings | 'layout';
+    const value = key === 'layout' ? layout : current[key];
+    const active = String(value) === button.dataset.value;
     button.classList.toggle('is-active', active);
     button.setAttribute('aria-pressed', String(active));
   });
@@ -250,15 +316,58 @@ function syncSettingsUI(): void {
     trigger.setAttribute('aria-expanded', String(!panel.hidden));
   }
   syncThemeButton();
+  syncLayoutButton();
 }
+
 
 /* --------------------------------------------------------------------------
    Header, navigation & contest banner
    -------------------------------------------------------------------------- */
 
+type AppRoute =
+  | { type: 'home' }
+  | { type: 'section'; section: SectionDef }
+  | { type: 'reserved' }
+  | { type: 'module'; module: ModuleEntry; map: boolean }
+  | { type: 'notFound' };
+
+const DASHBOARD_BRAND_MARK = `<svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M3 15h18M9 3v18M15 3v18"/><circle cx="12" cy="12" r="2.2"/></svg>`;
+
+const DISPENSE_BRAND_MARK = `<svg viewBox="0 0 24 24">
+          <path d="M12 6.4C9.8 5.1 6.7 4.6 4 5v13.1c2.7-.4 5.8.1 8 1.4 2.2-1.3 5.3-1.8 8-1.4V5c-2.7-.4-5.8.1-8 1.4Z"/>
+          <path d="M12 6.4v13.1"/>
+          <path d="M6.8 9h2.4M6.8 11.8h2.4M6.8 14.6h1.6"/>
+          <path class="o-mark-accent" d="M15.5 6v6.1l1.35-.9 1.35.9V5.7"/>
+        </svg>`;
+
+const MAPPA_BRAND_MARK = `<svg viewBox="0 0 24 24">
+          <path d="M12 10V7M10.4 13.4 6.6 16.7M13.6 13.4l3.8 3.3"/>
+          <circle cx="12" cy="12" r="2"/>
+          <circle cx="12" cy="5.2" r="1.8"/>
+          <circle cx="5.8" cy="17.6" r="1.8"/>
+          <circle cx="18.2" cy="17.6" r="1.8"/>
+        </svg>`;
+
+function brandForRoute(route: AppRoute): { mark: string; subtitle: string; favicon: string } {
+  if (route.type === 'module') {
+    return route.map
+      ? { mark: MAPPA_BRAND_MARK, subtitle: 'dispense', favicon: '/favicon-mappa.svg' }
+      : { mark: DISPENSE_BRAND_MARK, subtitle: 'dispense', favicon: '/favicon-dispense.svg' };
+  }
+  return { mark: DASHBOARD_BRAND_MARK, subtitle: 'dashboard', favicon: '/favicon.svg' };
+}
+
+function syncFavicon(route: AppRoute): void {
+  const favicon = document.getElementById('site-favicon');
+  if (favicon) favicon.setAttribute('href', brandForRoute(route).favicon);
+}
+
 function navLinksMarkup(currentPath: string, variant: 'desktop' | 'mobile'): string {
+  const current = normalize(currentPath);
   return NAV_LINKS.map((link) => {
-    const active = !link.external && normalize(link.href) === normalize(currentPath);
+    const target = normalize(link.href);
+    const active =
+      !link.external && (current === target || current.startsWith(`${target}/`));
     const attrs = link.external
       ? 'target="_blank" rel="noopener noreferrer"'
       : 'data-link';
@@ -266,22 +375,26 @@ function navLinksMarkup(currentPath: string, variant: 'desktop' | 'mobile'): str
   }).join('');
 }
 
-function headerMarkup(currentPath: string): string {
+function headerMarkup(currentPath: string, route: AppRoute): string {
+  const brand = brandForRoute(route);
   return `<header class="o-header">
     <div class="o-header-inner">
       <a href="/" class="o-brand" data-link>
-        <span class="o-brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M3 15h18M9 3v18M15 3v18"/><circle cx="12" cy="12" r="2.2"/></svg>
-        </span>
+        <span class="o-brand-mark${route.type === 'module' && route.map ? ' o-brand-mark--mappa' : ''}" aria-hidden="true">${brand.mark}</span>
         <span class="o-brand-copy">
           <strong>${escapeHtml(SITE_NAME)}</strong>
-          <small>dashboard</small>
+          <small>${escapeHtml(brand.subtitle)}</small>
         </span>
       </a>
       <nav class="o-dash-nav" aria-label="Navigazione principale">
         ${navLinksMarkup(currentPath, 'desktop')}
       </nav>
       <div class="o-actions">
+        ${
+          route.type === 'module'
+            ? `<button type="button" class="o-layout-btn" data-layout-toggle aria-label="Cambia disposizione">${layoutButtonMarkup()}</button>`
+            : ''
+        }
         <button type="button" class="o-settings-btn" data-settings-open aria-label="Preferenze di lettura" aria-haspopup="dialog" aria-expanded="false">
           <span class="o-aa" aria-hidden="true">Aa</span>
           <span class="o-settings-label">Testo e lettura</span>
@@ -470,28 +583,28 @@ function renderHome(): string {
    Class section pages & slide cards
    -------------------------------------------------------------------------- */
 
-function renderDispenseCard(slide: Slide, module: DispenseModule, section: SectionDef): string {
-  const moduleUrl = dispenseModuleUrl(module.id);
-  const mapUrl = dispenseMapUrl(module.id);
+function renderDispenseCard(slide: Slide, module: ModuleEntry, section: SectionDef): string {
+  const moduleUrl = `/${module.id}/`;
+  const mapUrl = `/${module.id}/mappa/`;
   const stats = module.hasSections
     ? `<span>[${module.stats.sections} sezioni]</span><span>[${module.stats.details} schede]</span><span>[${module.stats.readTime} min]</span>`
     : '<span>[in preparazione]</span>';
   return `<article class="o-dash-card o-disp-card" style="--hue:${section.hue}">
-    <a class="o-disp-card-main" href="${escapeHtml(moduleUrl)}" target="_blank" rel="noopener noreferrer">
+    <a class="o-disp-card-main" href="${escapeHtml(moduleUrl)}" data-link>
       <div class="o-dash-card-top">
         <span class="o-dash-code" aria-hidden="true">MOD.${String(module.order).padStart(2, '0')}</span>
         <span class="o-dash-kind">DISPENSA</span>
-        <span class="o-dash-arrow" aria-hidden="true">↗</span>
+        <span class="o-dash-arrow" aria-hidden="true">→</span>
       </div>
       <h3>${escapeHtml(module.title)}</h3>
       <p>${escapeHtml(module.summary)}</p>
     </a>
     <div class="o-disp-card-links">
       <a class="o-disp-link" href="${escapeHtml(slide.href)}" target="_blank" rel="noopener noreferrer">Versione legacy ↗</a>
-      <a class="o-disp-link" href="${escapeHtml(mapUrl)}" target="_blank" rel="noopener noreferrer">Mappa ↗</a>
+      <a class="o-disp-link" href="${escapeHtml(mapUrl)}" data-link>Mappa →</a>
     </div>
     <div class="o-dash-card-foot">
-      <a class="o-dash-cta o-disp-cta" href="${escapeHtml(moduleUrl)}" target="_blank" rel="noopener noreferrer">Apri dispensa →</a>
+      <a class="o-dash-cta o-disp-cta" href="${escapeHtml(moduleUrl)}" data-link>Apri dispensa →</a>
       <span class="o-dash-meta">${stats}</span>
     </div>
   </article>`;
@@ -542,6 +655,20 @@ function renderMiscCard(slide: Slide, section: SectionDef): string {
       }
     </div>
   </article>`;
+}
+
+const LEGACY_SLIDES_HOST = 'slides.didattica.mattia-marini.com';
+
+/** Match a legacy slide deck URL to its merged dispense module id. */
+function dispenseModuleForHref(href: string): ModuleEntry | undefined {
+  try {
+    const url = new URL(href);
+    if (url.hostname !== LEGACY_SLIDES_HOST) return undefined;
+    const id = url.pathname.replace(/^\/+|\/+$/g, '');
+    return id ? findModule(id) : undefined;
+  } catch {
+    return undefined;
+  }
 }
 
 function renderSlideCard(slide: Slide, section: SectionDef): string {
@@ -701,6 +828,7 @@ function renderNotFound(): string {
    -------------------------------------------------------------------------- */
 
 let formCleanup: (() => void) | null = null;
+let pageCleanup: (() => void) | null = null;
 const app = document.getElementById('app')!;
 let settingsOpen = false;
 
@@ -728,21 +856,29 @@ function closeSettingsPanel(): void {
   trigger?.focus();
 }
 
-function resolveRoute(path: string):
-  | { type: 'home' }
-  | { type: 'section'; section: SectionDef }
-  | { type: 'reserved' }
-  | { type: 'notFound' } {
+function resolveRoute(path: string): AppRoute {
   if (path === '/') return { type: 'home' };
   const section = SECTION_DEFS.find((entry) => `/${entry.slug}` === path);
   if (section) return { type: 'section', section };
   if (path === '/area-riservata') return { type: 'reserved' };
+
+  let rest = path.slice(1);
+  let map = false;
+  if (rest.endsWith('/mappa')) {
+    map = true;
+    rest = rest.slice(0, -'/mappa'.length);
+  }
+  const module = findModule(rest);
+  if (module) return { type: 'module', module, map };
+
   return { type: 'notFound' };
 }
 
 function render(): void {
   formCleanup?.();
   formCleanup = null;
+  pageCleanup?.();
+  pageCleanup = null;
   settingsOpen = false;
 
   const path = normalize(window.location.pathname);
@@ -759,6 +895,11 @@ function render(): void {
   } else if (route.type === 'reserved') {
     title = `Area riservata — ${SITE_NAME}`;
     page = renderReserved();
+  } else if (route.type === 'module') {
+    title = route.map
+      ? `Mappa · ${route.module.title} — ${SITE_NAME}`
+      : `${route.module.title} — ${SITE_NAME}`;
+    page = route.map ? renderMapPage(route.module) : renderModule(route.module);
   } else {
     title = `Pagina non trovata — ${SITE_NAME}`;
     page = renderNotFound();
@@ -768,15 +909,20 @@ function render(): void {
 
   app.innerHTML = `
     <a class="skip-link" href="#contenuto">Vai al contenuto</a>
-    ${headerMarkup(path)}
+    ${route.type === 'module' ? '<div class="o-progress" aria-hidden="true"><span data-page-progress></span></div>' : ''}
+    ${headerMarkup(path, route)}
     ${contestSlotMarkup()}
     ${page}
     ${footerMarkup()}
     ${settingsPanelMarkup()}
   `;
 
+  syncFavicon(route);
   syncSettingsUI();
   if (route.type === 'reserved') formCleanup = bindReservedForm();
+  if (route.type === 'module' && route.module.hasSections) {
+    pageCleanup = route.map && moduleHasMap(route.module.id) ? bindMapPage() : bindModulePage();
+  }
 }
 
 function navigate(to: string): void {
@@ -811,6 +957,14 @@ export function startApp(): void {
     const target = event.target instanceof Element ? event.target : null;
     if (!target) return;
 
+    const layoutButton = target.closest<HTMLButtonElement>('[data-layout-toggle]');
+    if (layoutButton) {
+      const next: LayoutName = getLayout() === 'wide' ? 'column' : 'wide';
+      updateLayout(next);
+      syncSettingsUI();
+      return;
+    }
+
     if (target.closest('[data-settings-open]')) {
       openSettingsPanel();
       syncSettingsUI();
@@ -824,10 +978,14 @@ export function startApp(): void {
 
     const settingButton = target.closest<HTMLButtonElement>('[data-setting]');
     if (settingButton) {
-      const key = settingButton.dataset.setting as keyof Settings;
+      const key = settingButton.dataset.setting as keyof Settings | 'layout';
       const rawValue = settingButton.dataset.value ?? '';
-      const value = key === 'size' ? Number(rawValue) : rawValue;
-      updateSettings({ [key]: value } as unknown as Partial<Settings>);
+      if (key === 'layout') {
+        updateLayout(rawValue as LayoutName);
+      } else {
+        const value = key === 'size' ? Number(rawValue) : rawValue;
+        updateSettings({ [key]: value } as unknown as Partial<Settings>);
+      }
       syncSettingsUI();
       return;
     }
@@ -835,6 +993,22 @@ export function startApp(): void {
     if (target.closest('[data-settings-reset]')) {
       resetSettings();
       syncSettingsUI();
+      return;
+    }
+
+    const copyButton = target.closest<HTMLButtonElement>('[data-copy-code]');
+    if (copyButton) {
+      const card = copyButton.closest('.o-code');
+      const code = card?.querySelector('code')?.textContent ?? '';
+      navigator.clipboard?.writeText(code).then(() => {
+        const label = copyButton.querySelector<HTMLElement>('.o-copy-label');
+        copyButton.classList.add('is-copied');
+        if (label) label.textContent = 'Copiato!';
+        window.setTimeout(() => {
+          copyButton.classList.remove('is-copied');
+          if (label) label.textContent = 'Copia';
+        }, 1600);
+      });
       return;
     }
 

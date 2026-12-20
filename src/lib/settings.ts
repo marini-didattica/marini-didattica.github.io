@@ -3,6 +3,7 @@ export type FontName = 'archivo' | 'atkinson' | 'dyslexic' | 'system';
 export type SizeName = 1 | 2 | 3 | 4;
 export type SpacingName = 'normal' | 'wide' | 'extra';
 export type AlignName = 'left' | 'justify';
+export type LayoutName = 'wide' | 'column';
 
 export interface Settings {
   theme: ThemeName;
@@ -16,6 +17,7 @@ export const STORAGE_KEY = 'didattica-settings';
 const SHARED_COOKIE_NAME = 'didattica-settings';
 const SHARED_COOKIE_DOMAIN = '.didattica.mattia-marini.com';
 const SHARED_COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
+const LAYOUT_STORAGE_KEY = 'didattica-dispense-layout';
 
 export const DEFAULTS: Settings = {
   theme: 'dark',
@@ -25,11 +27,14 @@ export const DEFAULTS: Settings = {
   align: 'left',
 };
 
+export const DEFAULT_LAYOUT: LayoutName = 'column';
+
 const THEMES: ThemeName[] = ['light', 'sepia', 'dark'];
 const FONTS: FontName[] = ['archivo', 'atkinson', 'dyslexic', 'system'];
 const SIZES: SizeName[] = [1, 2, 3, 4];
 const SPACINGS: SpacingName[] = ['normal', 'wide', 'extra'];
 const ALIGNS: AlignName[] = ['left', 'justify'];
+const LAYOUTS: LayoutName[] = ['wide', 'column'];
 
 function normalizeSettings(value: unknown): Settings {
   const parsed = (value && typeof value === 'object' ? value : {}) as Partial<Settings>;
@@ -116,10 +121,17 @@ function loadSettings(): Settings {
   return { ...DEFAULTS };
 }
 
-let current: Settings = loadSettings();
-const listeners = new Set<(value: Settings) => void>();
+function loadLayout(): LayoutName {
+  try {
+    const raw = localStorage.getItem(LAYOUT_STORAGE_KEY);
+    if (raw && LAYOUTS.includes(raw as LayoutName)) return raw as LayoutName;
+  } catch {
+    // ignore
+  }
+  return DEFAULT_LAYOUT;
+}
 
-export function applySettings(value: Settings): void {
+function applySettings(value: Settings): void {
   const html = document.documentElement;
   html.dataset.theme = value.theme;
   html.dataset.font = value.font;
@@ -129,6 +141,14 @@ export function applySettings(value: Settings): void {
   html.classList.toggle('dark', value.theme === 'dark');
   html.style.colorScheme = value.theme === 'dark' ? 'dark' : 'light';
 }
+
+function applyLayout(value: LayoutName): void {
+  document.documentElement.dataset.layout = value;
+}
+
+let current: Settings = loadSettings();
+let currentLayout: LayoutName = loadLayout();
+const listeners = new Set<(value: Settings) => void>();
 
 function persist(value: Settings): void {
   writeLocalSettings(value);
@@ -159,6 +179,14 @@ function registerSharedSync(): void {
     if (document.visibilityState === 'visible') syncFromSharedSettings();
   });
   window.addEventListener('storage', (event) => {
+    if (event.key === LAYOUT_STORAGE_KEY && event.newValue) {
+      const next = loadLayout();
+      if (next !== currentLayout) {
+        currentLayout = next;
+        applyLayout(currentLayout);
+      }
+      return;
+    }
     if (event.key !== STORAGE_KEY) return;
     if (readSharedSettings()) syncFromSharedSettings();
     else syncFromLocalSettings();
@@ -169,7 +197,9 @@ let initialized = false;
 
 export function initSettings(): void {
   current = loadSettings();
+  currentLayout = loadLayout();
   applySettings(current);
+  applyLayout(currentLayout);
   if (initialized) return;
   initialized = true;
   registerSharedSync();
@@ -179,12 +209,27 @@ export function getSettings(): Settings {
   return current;
 }
 
+export function getLayout(): LayoutName {
+  return currentLayout;
+}
+
 export function updateSettings(partial: Partial<Settings>): Settings {
   current = { ...current, ...partial };
   applySettings(current);
   persist(current);
   listeners.forEach((listener) => listener(current));
   return current;
+}
+
+export function updateLayout(layout: LayoutName): LayoutName {
+  currentLayout = LAYOUTS.includes(layout) ? layout : DEFAULT_LAYOUT;
+  applyLayout(currentLayout);
+  try {
+    localStorage.setItem(LAYOUT_STORAGE_KEY, currentLayout);
+  } catch {
+    // ignore
+  }
+  return currentLayout;
 }
 
 export function resetSettings(): Settings {

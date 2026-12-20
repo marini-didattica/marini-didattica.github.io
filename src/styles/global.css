@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Didattica — manuale tecnico
+   Dispense — manuale tecnico
    Dark blueprint workshop: hairline grids, mono readouts, clipped spec cards,
    console index and expandable technical sheets.
    ========================================================================== */
@@ -263,6 +263,10 @@ textarea {
   stroke: none;
 }
 
+.o-brand-mark .o-mark-accent {
+  stroke: var(--amber);
+}
+
 .o-brand-copy {
   display: flex;
   flex-direction: column;
@@ -345,6 +349,10 @@ textarea {
 .o-home-link:hover {
   border-color: var(--cyan);
   color: var(--cyan);
+}
+
+.o-map-link-short {
+  display: none;
 }
 
 .o-theme-btn {
@@ -840,6 +848,76 @@ textarea {
 
 .o-back:hover {
   color: var(--sec);
+}
+
+.o-module-legacy {
+  margin: 0.45rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+}
+
+.o-module-legacy a {
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 1px dashed var(--border-strong);
+  transition: color 140ms ease, border-color 140ms ease;
+}
+
+.o-module-legacy a:hover {
+  color: var(--cyan);
+  border-color: var(--cyan);
+}
+
+.o-module-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 0.9rem;
+  margin-top: 0.85rem;
+}
+
+.o-module-actions .o-module-legacy {
+  margin: 0;
+}
+
+.o-module-btn,
+.o-pdf-download {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.72rem;
+  border: 1px solid color-mix(in oklch, var(--sec) 42%, var(--border));
+  border-radius: 2px;
+  background: var(--sec-soft);
+  color: var(--sec-ink);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition:
+    background 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease;
+}
+
+.o-module-btn:hover,
+.o-pdf-download:hover {
+  border-color: var(--sec);
+  background: var(--sec-tint);
+  color: var(--ink);
+}
+
+.o-module-btn svg,
+.o-pdf-download svg {
+  width: 0.9rem;
+  height: 0.9rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .o-kicker {
@@ -3379,7 +3457,7 @@ html[data-theme="dark"] .o-callout {
 }
 
 /* ==========================================================================
-   didattica.mattia-marini — riferimento fullscreen, meno rumore, lettura facilitata
+   Dispense — riferimento fullscreen, meno rumore, lettura facilitata
    ========================================================================== */
 
 :root {
@@ -4207,8 +4285,33 @@ html[data-align="justify"] .o-module-summary {
     display: none;
   }
 
+  .o-home-link.o-map-link {
+    display: inline-flex;
+    min-height: 2rem;
+    padding: 0.3rem 0.5rem;
+    font-size: 0.62rem;
+  }
+
+  .o-map-link-long {
+    display: none;
+  }
+
+  .o-map-link-short {
+    display: inline;
+  }
+
   .o-theme-label {
     display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .o-header-inner {
+    gap: 0.45rem;
+  }
+
+  .o-brand-copy strong {
+    font-size: 0.88rem;
   }
 }
 
@@ -4297,7 +4400,7 @@ html[data-theme="sepia"] .o-code-dots i:last-child {
 }
 
 /* --------------------------------------------------------------------------
-   Layout toggle: wide view (didattica.mattia-marini) vs single column (versione precedente)
+   Layout toggle: wide view vs single column
    -------------------------------------------------------------------------- */
 
 .o-layout-btn {
@@ -4437,6 +4540,536 @@ html[data-layout="column"] .o-module {
 }
 
 /* ==========================================================================
+   Mappa concettuale — mappe a fiore per ogni sezione
+   ========================================================================== */
+
+.o-schema-green {
+  fill: var(--green);
+}
+
+.o-module-card--mapped {
+  border-color: color-mix(in oklch, var(--cyan) 42%, var(--border));
+}
+
+.o-module-card--mapped .o-card-state {
+  color: var(--cyan);
+}
+
+.o-empty--map {
+  max-width: 56rem;
+}
+
+.o-map-empty-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+.o-map-empty-actions .o-back {
+  margin: 0;
+}
+
+.o-sheet--map .o-lead {
+  margin-bottom: 1rem;
+}
+
+.o-map-card {
+  margin-top: 0.35rem;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: color-mix(in oklch, var(--panel) 82%, var(--bg));
+  scroll-margin-top: calc(var(--header-h) + 1rem);
+}
+
+.o-map-card + .o-map-card {
+  margin-top: 1.1rem;
+}
+
+.o-sheet-maps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+
+.o-sheet-maps .o-map-card {
+  margin-top: 0;
+}
+
+.o-sheet-maps .o-map-card + .o-map-card {
+  margin-top: 0;
+}
+
+.o-map-card-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.9rem;
+  padding: 0.82rem 1rem;
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in oklch, var(--sec) 4%, var(--panel));
+}
+
+.o-map-head-side {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.8rem;
+}
+
+.o-map-font-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.16rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--panel);
+}
+
+.o-map-font-btn,
+.o-map-font-value {
+  display: grid;
+  place-items: center;
+  min-width: 1.7rem;
+  height: 1.7rem;
+  padding: 0 0.35rem;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    border-color 130ms ease,
+    background 130ms ease,
+    color 130ms ease;
+}
+
+.o-map-font-btn:hover:not(:disabled),
+.o-map-font-value:hover {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+.o-map-font-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.o-map-font-value {
+  min-width: 2.8rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.o-map-kicker {
+  margin: 0 0 0.18rem;
+  color: var(--sec-ink, var(--cyan));
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.o-map-card-head h3 {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.o-map-hint {
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+}
+
+.o-map-scroll {
+  overflow-x: hidden;
+  overflow-y: hidden;
+  background-image: radial-gradient(
+    ellipse at 50% 50%,
+    color-mix(in oklch, var(--sec) 10%, transparent),
+    transparent 68%
+  );
+  scrollbar-width: thin;
+}
+
+.o-map-canvas {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  aspect-ratio: 1 / 1;
+}
+
+.o-map-edges {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.o-map-ring {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 1.3;
+  stroke-dasharray: 4 6;
+  opacity: 0.8;
+}
+
+.o-map-ring--outer {
+  stroke: color-mix(in oklch, var(--sec) 30%, var(--border));
+  opacity: 0.65;
+}
+
+.o-map-edge {
+  fill: none;
+  stroke: var(--edge-color, var(--cyan));
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.o-map-edge--branch {
+  stroke-width: 3;
+  opacity: 0.82;
+}
+
+.o-map-edge--leaf {
+  stroke-width: 2.2;
+  opacity: 0.62;
+}
+
+.o-map-node {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.16rem;
+  max-width: 12em;
+  min-width: 5.4em;
+  min-height: 2.55em;
+  padding: 0.52em 0.78em;
+  border: 1.5px solid color-mix(in oklch, var(--branch-color, var(--cyan)) 55%, var(--border));
+  border-radius: 4px;
+  background: var(--panel-2);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: calc(var(--map-auto-font, 1rem) * var(--map-font-scale, 1));
+  font-weight: 600;
+  line-height: 1.22;
+  text-align: center;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  box-shadow:
+    0 10px 22px -16px oklch(0% 0 0 / 0.8),
+    0 0 0 1px color-mix(in oklch, var(--branch-color, var(--cyan)) 14%, transparent);
+  transition:
+    border-color 140ms ease,
+    background 140ms ease,
+    box-shadow 140ms ease;
+}
+
+.o-map-node-label code {
+  padding: 0.06em 0.28em;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: var(--bg-2);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  white-space: break-spaces;
+}
+
+.o-map-node:hover {
+  z-index: 4;
+  border-color: var(--branch-color, var(--cyan));
+  background: color-mix(in oklch, var(--branch-color, var(--cyan)) 15%, var(--panel));
+  box-shadow:
+    0 0 0 2px color-mix(in oklch, var(--branch-color, var(--cyan)) 38%, transparent),
+    0 12px 24px -16px oklch(0% 0 0 / 0.85);
+}
+
+.o-map-node.is-selected {
+  z-index: 5;
+  border-color: var(--branch-color, var(--cyan));
+  background: color-mix(in oklch, var(--branch-color, var(--cyan)) 22%, var(--panel));
+  box-shadow: 0 0 0 2px color-mix(in oklch, var(--branch-color, var(--cyan)) 50%, transparent);
+}
+
+.o-map-node.is-in-branch {
+  border-color: color-mix(in oklch, var(--branch-color, var(--cyan)) 72%, var(--border));
+}
+
+.o-map-node:focus-visible {
+  outline: 2px solid var(--branch-color, var(--cyan));
+  outline-offset: 3px;
+}
+
+.o-map-node-kicker {
+  color: var(--branch-color, var(--cyan));
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1;
+}
+
+.o-map-node-label {
+  display: block;
+}
+
+.o-map-node--section {
+  max-width: 13em;
+  min-width: 8em;
+  min-height: 3em;
+  padding: 0.68em 0.95em;
+  border-width: 2px;
+  border-radius: 5px;
+  background: color-mix(in oklch, var(--sec) 19%, var(--panel-2));
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  z-index: 3;
+  box-shadow:
+    0 14px 28px -16px oklch(0% 0 0 / 0.85),
+    0 0 0 1px color-mix(in oklch, var(--sec) 26%, transparent);
+}
+
+.o-map-node--section:hover {
+  background: color-mix(in oklch, var(--sec) 24%, var(--panel-2));
+  box-shadow:
+    0 0 0 2px color-mix(in oklch, var(--sec) 45%, transparent),
+    0 14px 28px -16px oklch(0% 0 0 / 0.85);
+}
+
+.o-map-node--topic {
+  max-width: 10.5em;
+  min-width: 6.4em;
+  min-height: 2.55em;
+  padding: 0.55em 0.8em;
+  border-width: 1.5px;
+  border-radius: 4px;
+  background: color-mix(in oklch, var(--branch-color, var(--cyan)) 7%, var(--panel-2));
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.o-map-node--concept {
+  max-width: 9.6em;
+  min-width: 5.2em;
+  min-height: 2.35em;
+  padding: 0.48em 0.7em;
+  border-width: 1.5px;
+  border-radius: 4px;
+  background: color-mix(in oklch, var(--branch-color, var(--cyan)) 9%, var(--panel));
+  font-weight: 600;
+}
+
+.o-map-detail {
+  margin: 0 1rem 1rem;
+  padding: 1rem 1.05rem;
+  border: 1px solid color-mix(in oklch, var(--sec) 34%, var(--border));
+  border-radius: 5px;
+  background: var(--panel-2);
+  animation: o-map-detail-in 180ms ease;
+}
+
+.o-map-detail[hidden] {
+  display: none !important;
+}
+
+.o-map-detail-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.8rem;
+  margin-bottom: 0.5rem;
+}
+
+.o-map-detail-kicker {
+  margin: 0 0 0.2rem;
+  color: var(--sec-ink, var(--cyan));
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.o-map-detail h3 {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: calc(1.08rem * min(var(--reader-scale), 1.12));
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+.o-map-detail-close {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 1.85rem;
+  height: 1.85rem;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: var(--panel);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.o-map-detail-close:hover {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+.o-map-detail-summary {
+  margin: 0.2rem 0 0;
+  color: var(--body);
+  font-family: var(--font-reading);
+  font-size: calc(0.98rem * var(--reader-scale));
+  line-height: var(--reading-leading);
+}
+
+.o-map-detail-summary code,
+.o-map-detail-points code {
+  padding: 0.08em 0.32em;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: var(--bg-2);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  white-space: break-spaces;
+}
+
+.o-map-code {
+  margin: 0.8rem 0 0;
+}
+
+.o-map-code + .o-map-code {
+  margin-top: 0.65rem;
+}
+
+.o-map-code-caption {
+  margin-left: auto;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+}
+
+html[data-align="justify"] .o-map-detail-summary {
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+.o-map-detail-points {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  margin: 0.7rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.o-map-detail-points li {
+  position: relative;
+  padding-left: 1.1rem;
+  color: var(--body);
+  font-family: var(--font-reading);
+  font-size: calc(0.93rem * var(--reader-scale));
+  line-height: var(--reading-leading);
+}
+
+.o-map-detail-points li::before {
+  position: absolute;
+  top: calc(0.5 * var(--reading-leading) * 1em - 0.16rem);
+  left: 0.1rem;
+  width: 0.34rem;
+  height: 0.34rem;
+  border-radius: 1px;
+  background: var(--sec, var(--cyan));
+  content: "";
+}
+
+.o-map-detail-code {
+  margin: 0.75rem 0 0;
+  padding: 0.8rem 0.9rem;
+  overflow-x: auto;
+  border: 1px solid var(--code-border);
+  border-radius: 4px;
+  background: var(--code-bg);
+  color: var(--code-ink);
+  font-family: var(--font-mono);
+  font-size: calc(0.78rem * min(var(--reader-scale), 1.12));
+  line-height: 1.62;
+  scrollbar-width: thin;
+}
+
+@keyframes o-map-detail-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .o-map-card-head {
+    padding: 0.75rem 0.8rem;
+  }
+
+  .o-map-detail {
+    margin: 0 0.7rem 0.8rem;
+    padding: 0.85rem 0.8rem;
+  }
+
+  .o-map-scroll {
+    overflow-x: auto;
+  }
+
+  .o-map-canvas {
+    min-width: 820px;
+  }
+}
+
+@media (max-width: 430px) {
+  .o-map-hint {
+    font-size: 0.58rem;
+  }
+
+  .o-map-empty-actions {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+/* ==========================================================================
    Narrow subtle grid: 40px minor grid and 160px major anchors
    ========================================================================== */
 
@@ -4524,4 +5157,23 @@ html.dark body {
 .o-dash-separator {
   background: var(--bg);
   box-shadow: 0 0 0 6px var(--bg);
+}
+
+/* Mappa page: wider content shell so multiple maps can sit side by side. */
+html[data-layout="column"] .o-module--map .o-layout {
+  grid-template-columns: 20rem minmax(0, 1fr);
+}
+
+@media (max-width: 1060px) {
+  html[data-layout="column"] .o-module--map .o-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 1061px) {
+  html[data-layout="column"] .o-module--map .o-sheet {
+    max-width: none;
+    margin-right: 0;
+    margin-left: 0;
+  }
 }
