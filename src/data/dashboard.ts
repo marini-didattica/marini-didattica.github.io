@@ -6,6 +6,8 @@ export interface SlideMeta {
 export interface Slide {
   title: string;
   href: string;
+  /** External legacy resource to keep alongside an internal reader link. */
+  legacyHref?: string;
   description?: string;
   date?: string;
   tags?: string[];
@@ -185,6 +187,7 @@ const primeExtra: Slide[] = [
     title: 'Cheatsheet Python 1',
     description: 'Variabili, liste, if/elif/else, ciclo while, esempi ed errori comuni in formato schematico.',
     href: '/prime/cheatsheet-1/',
+    legacyHref: publicMaterialUrl('prime/cheatsheet-1.pdf'),
     date: 'Ottobre 2026',
     tags: ['cheatsheet', 'intro', 'python'],
     toc: ['Variabili e tipi', 'Condizioni if/elif/else', 'Ciclo while', 'Esempi ultra comuni', 'Errori ultra comuni'],
@@ -194,6 +197,7 @@ const primeExtra: Slide[] = [
     description:
       'Ciclo for e range, for each, enumerate, funzioni utili, f-string, slicing e funzioni in formato schematico.',
     href: '/prime/cheatsheet-2/',
+    legacyHref: publicMaterialUrl('prime/cheatsheet-2.pdf'),
     date: 'Dicembre 2026',
     tags: ['cheatsheet', 'python', 'funzioni'],
     toc: [
@@ -329,6 +333,7 @@ const secondeExtra: Slide[] = [
     description:
       'Variabili, liste, condizioni, cicli while e for, range ed errori comuni in formato schematico.',
     href: '/seconde/cheatsheet-1/',
+    legacyHref: publicMaterialUrl('seconde/cheatsheet.pdf'),
     date: 'Ottobre 2026',
     tags: ['cheatsheet', 'python', 'liste'],
     toc: ['Variabili e tipi', 'Liste', 'if/elif/else', 'Ciclo while', 'Ciclo for e range()', 'Errori comuni'],
@@ -338,6 +343,7 @@ const secondeExtra: Slide[] = [
     description:
       'for each, enumerate, operatore in, funzioni utili, f-string, slicing e funzioni in formato schematico.',
     href: '/seconde/cheatsheet-2/',
+    legacyHref: publicMaterialUrl('seconde/cheatsheet.pdf'),
     date: 'Dicembre 2026',
     tags: ['cheatsheet', 'python', 'funzioni'],
     toc: ['for each e enumerate', 'Funzioni utili', 'f-string', 'Indici negativi e slicing', 'Funzioni'],

@@ -597,7 +597,8 @@ function renderDispenseCard(slide: Slide, module: ModuleEntry, section: SectionD
     : `MOD.${String(module.order).padStart(2, '0')}`;
   const kind = cheatsheet ? 'CHEATSHEET' : 'DISPENSA';
   const links = cheatsheet
-    ? `<a class="o-disp-link" href="/pdf/${escapeHtml(module.id)}.pdf" target="_blank" rel="noopener noreferrer">PDF ↗</a>`
+    ? `${slide.legacyHref ? `<a class="o-disp-link" href="${escapeHtml(slide.legacyHref)}" target="_blank" rel="noopener noreferrer">Versione legacy ↗</a>` : ''}
+      <a class="o-disp-link" href="/pdf/${escapeHtml(module.id)}.pdf" target="_blank" rel="noopener noreferrer">PDF ↗</a>`
     : `<a class="o-disp-link" href="${escapeHtml(slide.href)}" target="_blank" rel="noopener noreferrer">Versione legacy ↗</a>
       <a class="o-disp-link" href="${escapeHtml(mapUrl)}" data-link>Mappa →</a>`;
   const cta = cheatsheet ? 'Apri cheatsheet' : 'Apri dispensa';
