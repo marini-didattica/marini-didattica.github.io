@@ -236,6 +236,13 @@ export function resetSettings(): Settings {
   current = { ...DEFAULTS };
   applySettings(current);
   persist(current);
+  currentLayout = DEFAULT_LAYOUT;
+  applyLayout(currentLayout);
+  try {
+    localStorage.setItem(LAYOUT_STORAGE_KEY, currentLayout);
+  } catch {
+    // ignore
+  }
   listeners.forEach((listener) => listener(current));
   return current;
 }
