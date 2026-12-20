@@ -95,6 +95,11 @@ export function isCheatsheetModule(moduleId: string): boolean {
   return /\/cheatsheet-\d+$/.test(moduleId);
 }
 
+/** Public download path of the self-contained offline cheatsheet HTML. */
+export function offlineCheatsheetPath(module: Pick<ModuleEntry, 'track' | 'slug'>): string {
+  return `/offline/${module.track}-${module.slug}.html`;
+}
+
 export function modulesByTrack(): Array<{ track: Track; modules: ModuleEntry[] }> {
   return content.tracks
     .map((track) => ({

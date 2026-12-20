@@ -4,6 +4,9 @@ dist/
 # generated PDF handouts
 public/pdf/
 
+# generated offline single-file cheatsheets
+public/offline/
+
 # generated types
 .astro/
 

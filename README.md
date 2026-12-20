@@ -15,6 +15,8 @@ It merges the dashboard and the dispense site into one app.
   `/extra/vscode-web/` — dispense module reader
 - `/<track>/cheatsheet-1/` and `/<track>/cheatsheet-2/` — schematic
   cheatsheet readers for Prime and Seconde
+- `/offline/<track>-cheatsheet-N.html` — self-contained offline cheatsheet
+  (inline CSS/JS, system fonts, no links or external resources)
 - `/<track>/<deck>/mappa/` — Mappa concettuale view
 - `/pdf/<track>/<deck>.pdf` — generated PDF handout for every deck
 - `/area-riservata/` — access code form forwarded to the materiale site
@@ -74,6 +76,9 @@ Generated PDFs are written to `public/pdf/` (gitignored, copied into `dist/`).
   nodes on map pages, and jump directly to the matching content.
 - Cheatsheets are compact MDX decks under `<track>/cheatsheet-N.mdx`; they reuse
   the reader shell, start with cards open and are excluded from concept maps.
+  Each cheatsheet also gets a self-contained offline HTML export at
+  `/offline/<track>-cheatsheet-N.html` with inline CSS/JS, system fonts and no
+  links to external sites.
 - JSX components other than `Collapse` are omitted from PDFs by default; add a
   component to `PDF_STATIC_COMPONENTS` in `scripts/build-pdfs.mjs` only if it is
   static and safe to print.

@@ -14,6 +14,7 @@ import {
 import {
   findModule,
   isCheatsheetModule,
+  offlineCheatsheetPath,
   type ModuleEntry,
 } from './lib/content';
 import {
@@ -598,6 +599,7 @@ function renderDispenseCard(slide: Slide, module: ModuleEntry, section: SectionD
   const kind = cheatsheet ? 'CHEATSHEET' : 'DISPENSA';
   const links = cheatsheet
     ? `${slide.legacyHref ? `<a class="o-disp-link" href="${escapeHtml(slide.legacyHref)}" target="_blank" rel="noopener noreferrer">Versione legacy ↗</a>` : ''}
+      <a class="o-disp-link" href="${escapeHtml(offlineCheatsheetPath(module))}" download="${escapeHtml(`${module.track}-${module.slug}.html`)}">HTML ↗</a>
       <a class="o-disp-link" href="/pdf/${escapeHtml(module.id)}.pdf" target="_blank" rel="noopener noreferrer">PDF ↗</a>`
     : `<a class="o-disp-link" href="${escapeHtml(slide.href)}" target="_blank" rel="noopener noreferrer">Versione legacy ↗</a>
       <a class="o-disp-link" href="${escapeHtml(mapUrl)}" data-link>Mappa →</a>`;

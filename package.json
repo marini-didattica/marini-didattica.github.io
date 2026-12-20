@@ -6,8 +6,9 @@
   "scripts": {
     "content:build": "node scripts/build-content.mjs && node scripts/build-maps.mjs",
     "pdf:build": "node scripts/build-pdfs.mjs",
-    "dev": "node scripts/build-content.mjs && node scripts/build-maps.mjs && node scripts/build-pdfs.mjs && vite --host",
-    "build": "node scripts/build-content.mjs && node scripts/build-maps.mjs && node scripts/build-pdfs.mjs && tsc --noEmit && vite build",
+    "offline:build": "node scripts/build-offline-cheatsheets.mjs",
+    "dev": "node scripts/build-content.mjs && node scripts/build-maps.mjs && node scripts/build-pdfs.mjs && node scripts/build-offline-cheatsheets.mjs && vite --host",
+    "build": "node scripts/build-content.mjs && node scripts/build-maps.mjs && node scripts/build-pdfs.mjs && node scripts/build-offline-cheatsheets.mjs && tsc --noEmit && vite build",
     "preview": "vite preview --host"
   },
   "dependencies": {
