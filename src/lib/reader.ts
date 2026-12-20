@@ -62,7 +62,11 @@ function moduleBackTarget(module: ModuleEntry): { href: string; label: string } 
 
 function moduleActionsMarkup(module: ModuleEntry, mapView = false): string {
   const actions = [pdfDownloadMarkup(module)];
-  if (!mapView && moduleHasMap(module.id)) {
+  if (mapView) {
+    actions.push(
+      `<a class="o-module-btn" href="${escapeHtml(modulePath(module))}" data-link><span>Testo completo</span><span aria-hidden="true">→</span></a>`,
+    );
+  } else if (moduleHasMap(module.id)) {
     actions.push(
       `<a class="o-module-btn" href="${escapeHtml(moduleMapPath(module))}" data-link><span>Mappa concettuale</span><span aria-hidden="true">→</span></a>`,
     );
