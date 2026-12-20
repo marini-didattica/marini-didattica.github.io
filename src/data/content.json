@@ -2014,7 +2014,15 @@
                       "html": "<p>Con il <code>for each</code> si può fare tenendo da parte il valore precedente in una variabile, ma il codice diventa meno diretto: qui l'indice descrive meglio il problema.</p>"
                     }
                   ]
-                },
+                }
+              ]
+            },
+            {
+              "id": "riepilogo",
+              "number": "1.4",
+              "title": "Riepilogo",
+              "titleHtml": "Riepilogo",
+              "blocks": [
                 {
                   "type": "collapse",
                   "title": "Riepilogo: for each e indice",
@@ -2182,7 +2190,7 @@
               ]
             },
             {
-              "id": "riepilogo",
+              "id": "riepilogo-1",
               "number": "2.4",
               "title": "Riepilogo",
               "titleHtml": "Riepilogo",
@@ -2668,7 +2676,7 @@
               ]
             },
             {
-              "id": "riepilogo-1",
+              "id": "riepilogo-2",
               "number": "4.5",
               "title": "Riepilogo",
               "titleHtml": "Riepilogo",
@@ -2835,10 +2843,10 @@
               ]
             },
             {
-              "id": "applicazioni-pratiche",
+              "id": "esempi-1",
               "number": "5.3",
-              "title": "Applicazioni pratiche",
-              "titleHtml": "Applicazioni pratiche",
+              "title": "Esempi",
+              "titleHtml": "Esempi",
               "blocks": [
                 {
                   "type": "collapse",
@@ -3010,7 +3018,15 @@
                       ]
                     }
                   ]
-                },
+                }
+              ]
+            },
+            {
+              "id": "riepilogo-3",
+              "number": "5.4",
+              "title": "Riepilogo",
+              "titleHtml": "Riepilogo",
+              "blocks": [
                 {
                   "type": "collapse",
                   "title": "Riepilogo",
@@ -3179,9 +3195,9 @@
       "preamble": [],
       "stats": {
         "sections": 6,
-        "subsections": 24,
+        "subsections": 26,
         "details": 34,
-        "words": 2803,
+        "words": 2804,
         "readTime": 16
       }
     },
@@ -8164,7 +8180,15 @@
                       "html": "<p>Con il <code>for each</code> si può fare tenendo da parte il valore precedente in una variabile, ma il codice diventa meno diretto: qui l'indice descrive meglio il problema.</p>"
                     }
                   ]
-                },
+                }
+              ]
+            },
+            {
+              "id": "riepilogo",
+              "number": "1.4",
+              "title": "Riepilogo",
+              "titleHtml": "Riepilogo",
+              "blocks": [
                 {
                   "type": "collapse",
                   "title": "Riepilogo: for each e indice",
@@ -8436,7 +8460,7 @@
               ]
             },
             {
-              "id": "riepilogo",
+              "id": "riepilogo-1",
               "number": "2.4",
               "title": "Riepilogo",
               "titleHtml": "Riepilogo",
@@ -8936,7 +8960,7 @@
               ]
             },
             {
-              "id": "riepilogo-1",
+              "id": "riepilogo-2",
               "number": "4.5",
               "title": "Riepilogo",
               "titleHtml": "Riepilogo",
@@ -9116,10 +9140,10 @@
               ]
             },
             {
-              "id": "applicazioni-pratiche",
+              "id": "esempi-1",
               "number": "5.3",
-              "title": "Applicazioni pratiche",
-              "titleHtml": "Applicazioni pratiche",
+              "title": "Esempi",
+              "titleHtml": "Esempi",
               "blocks": [
                 {
                   "type": "collapse",
@@ -9359,7 +9383,15 @@
                       ]
                     }
                   ]
-                },
+                }
+              ]
+            },
+            {
+              "id": "riepilogo-3",
+              "number": "5.4",
+              "title": "Riepilogo",
+              "titleHtml": "Riepilogo",
+              "blocks": [
                 {
                   "type": "collapse",
                   "title": "Riepilogo",
@@ -9499,9 +9531,9 @@
       "preamble": [],
       "stats": {
         "sections": 6,
-        "subsections": 23,
+        "subsections": 25,
         "details": 40,
-        "words": 3017,
+        "words": 3018,
         "readTime": 17
       }
     },

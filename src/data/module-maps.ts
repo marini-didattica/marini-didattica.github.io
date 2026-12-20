@@ -3218,6 +3218,20 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                   "code": "s = \"anna\"\n\npalindroma = True\nfor i in range(len(s) // 2):\n    if s[i] != s[len(s) - 1 - i]:\n        palindroma = False\n\nprint(palindroma)   # True"
                 }
               ]
+            },
+            {
+              "id": "riepilogo",
+              "label": "Riepilogo",
+              "title": "Riepilogo",
+              "kind": "topic",
+              "summary": "`for valore in sequenza:` scorre direttamente i valori. È la scelta migliore quando l'indice non serve. Evita `range(len(...))` e `lista[i]`, quindi riduce gli errori. Il `for i in range(...)` resta la scelta giusta per: modificare gli elementi in place; confrontare elementi vicini; accedere a posizioni speculari (palindroma, inversione).",
+              "points": [
+                "`for valore in sequenza:` scorre direttamente i valori.",
+                "È la scelta migliore quando l'indice non serve.",
+                "Evita `range(len(...))` e `lista[i]`, quindi riduce gli errori.",
+                "Il `for i in range(...)` resta la scelta giusta per: modificare gli elementi in place;",
+                "confrontare elementi vicini;"
+              ]
             }
           ]
         }
@@ -3323,7 +3337,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
               ]
             },
             {
-              "id": "riepilogo",
+              "id": "riepilogo-1",
               "label": "Riepilogo",
               "title": "Riepilogo",
               "kind": "topic",
@@ -3636,7 +3650,7 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
               ]
             },
             {
-              "id": "riepilogo-1",
+              "id": "riepilogo-2",
               "label": "Riepilogo",
               "title": "Riepilogo",
               "kind": "topic",
@@ -3738,9 +3752,9 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
               ]
             },
             {
-              "id": "applicazioni-pratiche",
-              "label": "Applicazioni pratiche",
-              "title": "Applicazioni pratiche",
+              "id": "esempi-1",
+              "label": "Esempi",
+              "title": "Esempi",
               "kind": "topic",
               "summary": "Lo slice descrive quale parte della lista vogliamo, non come copiarla passo passo.",
               "points": [
@@ -3759,6 +3773,20 @@ export const GENERATED_MODULE_MAPS: Record<string, Record<string, SectionMap[]>>
                   "lang": "python",
                   "code": "v = [1, 2, 3, 4, 5]\n\ninvertita = v[::-1]\n\nprint(invertita)   # [5, 4, 3, 2, 1]\nprint(v)           # [1, 2, 3, 4, 5]"
                 }
+              ]
+            },
+            {
+              "id": "riepilogo-3",
+              "label": "Riepilogo",
+              "title": "Riepilogo",
+              "kind": "topic",
+              "summary": "`v[-1]` è l'ultimo elemento, `v[-2]` il penultimo. `v[a:b]` prende da `a` incluso a `b` escluso. `v[:b]`, `v[a:]`, `v[:]` sono le forme abbreviate. `v[::2]` prende un elemento ogni due; `v[::-1]` inverte. Lo slice restituisce una nuova sequenza. `v[::-1]` crea una copia invertita; `v.reverse()` modifica sul posto. Palindroma: `s == s[::-1]`. Rotazione: `v[1:] + v[:1]` a sinistra, `v[-1:] + v[:-1]` a destra.",
+              "points": [
+                "`v[-1]` è l'ultimo elemento, `v[-2]` il penultimo.",
+                "`v[a:b]` prende da `a` incluso a `b` escluso.",
+                "`v[:b]`, `v[a:]`, `v[:]` sono le forme abbreviate.",
+                "`v[::2]` prende un elemento ogni due; `v[::-1]` inverte.",
+                "Lo slice restituisce una nuova sequenza."
               ]
             }
           ]
