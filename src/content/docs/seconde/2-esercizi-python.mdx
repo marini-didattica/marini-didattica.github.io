@@ -1,0 +1,937 @@
+---
+title: Esercizi Python
+track: seconde
+order: 2
+summary: "Esercizi introduttivi e completi su liste e stringhe: scansione, ricerca e costruzione, con testo e soluzione."
+---
+
+## Esercizi introduttivi
+
+Esercizi su liste e stringhe per allenare scansione, ricerca, conteggio, filtri e confronti. Le soluzioni usano solo cicli, indici, condizioni e liste: niente `in`, `.index()`, `.count()` o `set`.
+
+### Esercizio 1 — Massimo e minimo
+
+<Collapse title="Testo e soluzione" variant="plain">
+
+Data una lista di interi, trova e stampa il valore **massimo** e il valore **minimo**.
+
+| Input | Output |
+| --- | --- |
+| `[4, 2, 9, 1, 7]` | `massimo = 9`, `minimo = 1` |
+
+> **Pattern** Scansione con un miglior candidato: parti dal primo elemento e aggiorna massimo e minimo a ogni passo.
+
+**Soluzione**
+
+Si parte dal primo elemento come candidato e si scorre la lista una sola volta.
+
+```python
+lista = [4, 2, 9, 1, 7]
+
+massimo = lista[0]
+minimo = lista[0]
+for i in range(len(lista)):
+    if lista[i] > massimo:
+        massimo = lista[i]
+    if lista[i] < minimo:
+        minimo = lista[i]
+
+print("massimo =", massimo)
+print("minimo =", minimo)
+```
+
+> **Nota** Inizializzare con `lista[0]` (e non con `0`) è essenziale: così funziona anche con liste di soli numeri negativi.
+
+</Collapse>
+
+### Esercizio 2 — Ricerca lineare
+
+<Collapse title="Testo e soluzione" variant="plain">
+
+Data una lista di interi e un valore `cercato`, trova l'indice della **prima occorrenza**. Se non c'è, l'indice vale `-1`.
+
+| Input | Output |
+| --- | --- |
+| `[4, 2, 9, 1]`, `9` | `indice = 2` |
+| `[4, 2, 9, 1]`, `7` | `indice = -1` |
+
+> **Pattern** Scansione + condizione + terminazione anticipata: appena trovato, il ciclo si ferma.
+
+**Soluzione**
+
+Appena trovato l'elemento, `break` ferma il ciclo.
+
+```python
+lista = [4, 2, 9, 1]
+cercato = 9
+
+indice = -1
+for i in range(len(lista)):
+    if lista[i] == cercato:
+        indice = i
+        break
+
+print("indice =", indice)
+```
+
+> **Nota** Senza usare `.index()` né l'operatore `in`. Il `break` esce dal ciclo alla prima occorrenza trovata.
+
+</Collapse>
+
+### Esercizio 3 — Somma e media
+
+<Collapse title="Testo e soluzione" variant="plain">
+
+Data una lista di numeri, calcola e stampa la **somma** e la **media** degli elementi.
+
+| Input | Output |
+| --- | --- |
+| `[2, 4, 6]` | `somma = 12`, `media = 4.0` |
+
+> **Pattern** Accumulatore + conteggio: crea le variabili **prima** del ciclo e aggiornale dentro.
+
+**Soluzione**
+
+`somma` accumula i valori, la media si calcola alla fine dividendo per `len(lista)`.
+
+```python
+lista = [2, 4, 6]
+
+somma = 0
+for i in range(len(lista)):
+    somma = somma + lista[i]
+
+media = somma / len(lista)
+print("somma =", somma)
+print("media =", media)
+```
+
+> **Nota** L'operatore `/` restituisce sempre un numero con la virgola: `12 / 3` vale `4.0`. Per la media intera si usa `//`.
+
+</Collapse>
+
+### Esercizio 4 — Contare con una condizione
+
+<Collapse title="Testo e soluzione" variant="plain">
+
+Data una lista di interi, conta quanti valori **pari** contiene e stampa il risultato.
+
+| Input | Output |
+| --- | --- |
+| `[1, 4, 7, 8, 10]` | `pari = 3` |
+
+> **Pattern** Conteggio condizionale: incrementa il contatore **solo** quando la condizione è vera.
+
+**Soluzione**
+
+Si scorre la lista e si incrementa `conta` per ogni elemento pari.
+
+```python
+lista = [1, 4, 7, 8, 10]
+
+conta = 0
+for i in range(len(lista)):
+    if lista[i] % 2 == 0:
+        conta = conta + 1
+
+print("pari =", conta)
+```
+
+> **Nota** Un numero è pari quando `lista[i] % 2 == 0`. La condizione può diventare `> 0`, `> soglia`, ecc.: cambia solo l'`if`.
+
+</Collapse>
+
+### Esercizio 5 — Invertire una lista
+
+<Collapse title="Testo e soluzione" variant="plain">
+
+Data una lista, costruisci una **nuova lista** con gli elementi in ordine inverso. Poi, in una variante, inverti la lista **sul posto** con due puntatori.
+
+| Input | Output |
+| --- | --- |
+| `[1, 2, 3, 4]` | `[4, 3, 2, 1]` |
+
+> **Pattern** Aritmetica sugli indici: parti dall'ultimo e scendi fino a `0`. La variante usa due puntatori e lo scambio.
+
+**Soluzione 1/2 — nuova lista**
+
+Si scorre la lista a ritroso e si aggiunge ogni elemento alla nuova lista.
+
+```python
+lista = [1, 2, 3, 4]
+
+invertita = []
+for i in range(len(lista) - 1, -1, -1):
+    invertita.append(lista[i])
+
+print(invertita)
+```
+
+> **Nota** L'ultimo indice è `len(lista) - 1`. La condizione `i >= 0` (non `i > 0`) serve a includere anche il primo elemento.
+
+**Soluzione 2/2 — sul posto**
+
+Due puntatori partono dagli estremi, si scambiano gli elementi e si avvicinano.
+
+```python
+lista = [1, 2, 3, 4]
+
+for sinistra in range(len(lista) // 2):
+    destra = len(lista) - 1 - sinistra
+    temp = lista[sinistra]
+    lista[sinistra] = lista[destra]
+    lista[destra] = temp
+
+print(lista)
+```
+
+> **Nota** Lo scambio usa una variabile temporanea `temp`. Il ciclo si ferma quando i due puntatori si incontrano (`sinistra < destra`).
+
+</Collapse>
+
+### Esercizio 6 — Una stringa è palindroma?
+
+<Collapse title="Testo e soluzione" variant="plain">
+
+Data una stringa, stabilisci se si legge uguale nei due versi (palindroma).
+
+| Input | Output |
+| --- | --- |
+| `"radar"` | `palindromo` |
+| `"hello"` | `non palindromo` |
+
+> **Pattern** Confronti simmetrici con due puntatori: `parola[sinistra]` e `parola[destra]` si avvicinano.
+
+**Soluzione**
+
+Si confrontano i caratteri simmetrici finché i due puntatori non si incontrano.
+
+```python
+parola = "radar"
+
+palindromo = True
+for sinistra in range(len(parola) // 2):
+    destra = len(parola) - 1 - sinistra
+    if parola[sinistra] != parola[destra]:
+        palindromo = False
+
+if palindromo == True:
+    print("palindromo")
+else:
+    print("non palindromo")
+```
+
+> **Nota** Su una stringa l'accesso è `parola[i]`, esattamente come per una lista. Basta un confronto diverso per dire che **non** è palindroma.
+
+</Collapse>
+
+### Esercizio 7 — Filtrare una lista (e una stringa)
+
+<Collapse title="Testo e soluzione" variant="plain">
+
+Data una lista, costruisci una **nuova lista** con i soli elementi che soddisfano una condizione (qui: i pari). In una variante, la stessa idea su una stringa: togli gli spazi.
+
+| Input | Output |
+| --- | --- |
+| `[1, 4, 7, 8, 10]` | `[4, 8, 10]` |
+| `"ab c"` | `"abc"` |
+
+> **Pattern** Copia condizionale: si scorre l'ingresso e si fa `append` **solo** quando la condizione vale.
+
+**Soluzione 1/2 — lista**
+
+Si aggiungono i pari a una nuova lista, scartando tutti gli altri.
+
+```python
+lista = [1, 4, 7, 8, 10]
+
+filtrata = []
+for i in range(len(lista)):
+    if lista[i] % 2 == 0:
+        filtrata.append(lista[i])
+
+print(filtrata)
+```
+
+> **Nota** `append` aggiunge in fondo alla nuova lista: l'ordine degli elementi non cambia, si saltano solo quelli che non ci interessano.
+
+**Soluzione 2/2 — stringa**
+
+Si tiene un carattere solo se **non** è uno spazio.
+
+```python
+frase = "ab c"
+
+senza_spazi = ""
+for i in range(len(frase)):
+    if frase[i] != " ":
+        senza_spazi = senza_spazi + frase[i]
+
+print(senza_spazi)
+```
+
+> **Nota** La stringa di output parte vuota (`""`) e cresce con `+`. L'`if` tiene i caratteri utili e scarta gli spazi.
+
+</Collapse>
+
+### Esercizio 8 — Due stringhe sono anagrammi?
+
+<Collapse title="Testo e soluzione" variant="plain">
+
+Date due stringhe, stabilisci se contengono gli **stessi caratteri** con le **stesse quantità**.
+
+| Input | Output |
+| --- | --- |
+| `"roma"`, `"amor"` | `anagrammi` |
+| `"ciao"`, `"cane"` | `non anagrammi` |
+
+> **Pattern** Conteggio delle frequenze con cicli annidati: per ogni lettera si contano le occorrenze in **entrambe** le stringhe.
+
+**Soluzione**
+
+Per ogni lettera della prima stringa si conta quante volte compare in ciascuna delle due.
+
+```python
+parola_A = "roma"
+parola_B = "amor"
+
+anagrammi = True
+if len(parola_A) != len(parola_B):
+    anagrammi = False
+
+for i in range(len(parola_A)):
+    conta_A = 0
+    conta_B = 0
+    for j in range(len(parola_A)):
+        if parola_A[j] == parola_A[i]:
+            conta_A = conta_A + 1
+    for j in range(len(parola_B)):
+        if parola_B[j] == parola_A[i]:
+            conta_B = conta_B + 1
+    if conta_A != conta_B:
+        anagrammi = False
+
+if anagrammi == True:
+    print("anagrammi")
+else:
+    print("non anagrammi")
+```
+
+> **Suggerimento** Se sono anagrammi, ogni lettera deve comparire lo stesso numero di volte nelle due stringhe; il controllo di lunghezza esclude subito i casi impossibili.
+
+</Collapse>
+
+### Esercizio 9 — La lista è ordinata?
+
+<Collapse title="Testo e soluzione" variant="plain">
+
+Data una lista, stabilisci se è **ordinata** in modo crescente (ogni elemento maggiore o uguale al precedente).
+
+| Input | Output |
+| --- | --- |
+| `[1, 3, 5, 7]` | `ordinata` |
+| `[1, 3, 2, 7]` | `non ordinata` |
+
+> **Pattern** Confronti adiacenti: si guarda la coppia `lista[i]` / `lista[i - 1]` e si segnala la prima violazione.
+
+**Soluzione**
+
+Si parte da `i = 1` e si confronta ogni elemento con quello precedente.
+
+```python
+lista = [1, 3, 5, 7]
+
+ordinata = True
+for i in range(1, len(lista)):
+    if lista[i] < lista[i - 1]:
+        ordinata = False
+
+if ordinata == True:
+    print("ordinata")
+else:
+    print("non ordinata")
+```
+
+> **Nota** Si parte da `i = 1` perché il primo elemento non ha un precedente. `lista[i - 1]` è l'elemento appena prima di `lista[i]`.
+
+</Collapse>
+
+### Esercizio 10 — Rimuovere i duplicati
+
+<Collapse title="Testo e soluzione" variant="plain">
+
+Data una lista, costruisci una **nuova lista senza duplicati**, mantenendo l'ordine di prima comparsa. Più avanti lo stesso problema si potrà risolvere con gli **insiemi** (`set`).
+
+| Input | Output |
+| --- | --- |
+| `[3, 1, 3, 2]` | `[3, 1, 2]` |
+
+> **Pattern** Controllo di appartenenza + costruzione del risultato: prima di aggiungere, verifica che l'elemento **non** ci sia già.
+
+**Soluzione**
+
+Per ogni elemento si cerca se è già nella lista risultato; se non c'è, lo si aggiunge.
+
+```python
+lista = [3, 1, 3, 2]
+
+senza_duplicati = []
+for i in range(len(lista)):
+    trovato = False
+    for j in range(len(senza_duplicati)):
+        if senza_duplicati[j] == lista[i]:
+            trovato = True
+    if trovato == False:
+        senza_duplicati.append(lista[i])
+
+print(senza_duplicati)
+```
+
+> **Nota** Senza usare `in` né `set`. Il ciclo interno è una ricerca lineare nella lista che stiamo costruendo; `trovato` ci dice se l'elemento è già presente.
+
+</Collapse>
+
+## Raggruppamento anagrammi
+
+Un programma completo per raggruppare parole che sono anagrammi tra loro, senza usare dizionari né insiemi.
+
+### Testo e vincoli
+
+Data una lista di parole, scrivi una funzione `raggruppa_anagrammi(parole)` che raggruppa in sotto-liste le parole che sono anagrammi tra loro.
+
+> **Vincolo** Non puoi usare `dict` né `set`: risolvi con liste parallele o sotto-liste.
+
+| Input | Output |
+| --- | --- |
+| `["roma", "amor", "casa", "saca", "ramo", "pino"]` | `[["roma", "amor", "ramo"], ["casa", "saca"], ["pino"]]` |
+
+> **Nota** Due parole sono anagrammi se contengono le stesse lettere con le stesse quantità. Confronta ogni parola con il primo elemento di ogni gruppo già creato.
+
+### La funzione `sono_anagrammi`
+
+<Collapse title="Confrontare le frequenze delle lettere" variant="plain">
+
+Confrontiamo il numero di occorrenze di ogni lettera: se per ogni lettera i conteggi sono uguali, le due parole sono anagrammi.
+
+Il primo controllo sulle lunghezze scarta subito le coppie che non possono esserlo. Poi, per ogni lettera di `parola_A`, contiamo quante volte compare in `parola_A` e in `parola_B`.
+
+```python
+def sono_anagrammi(parola_A, parola_B):
+    if len(parola_A) != len(parola_B):
+        return False
+    for i in range(len(parola_A)):
+        conta_A = 0
+        conta_B = 0
+        for j in range(len(parola_A)):
+            if parola_A[j] == parola_A[i]:
+                conta_A = conta_A + 1
+        for j in range(len(parola_B)):
+            if parola_B[j] == parola_A[i]:
+                conta_B = conta_B + 1
+        if conta_A != conta_B:
+            return False
+    return True
+```
+
+</Collapse>
+
+### La funzione `raggruppa_anagrammi`
+
+<Collapse title="Costruire i gruppi con una ricerca" variant="plain">
+
+Ogni parola viene confrontata con il **primo** elemento di ogni gruppo: se è un anagramma entra nel gruppo, altrimenti (se nessun gruppo va bene) ne crea uno nuovo.
+
+`gruppi` è una lista di sotto-liste. Il flag `trovato` evita di creare un nuovo gruppo quando la parola è già stata sistemata.
+
+```python
+def raggruppa_anagrammi(parole):
+    gruppi = []                       # lista di sotto-liste
+    for i in range(len(parole)):
+        trovato = False
+        j = 0
+        while j < len(gruppi) and trovato == False:
+            if sono_anagrammi(parole[i], gruppi[j][0]):
+                gruppi[j].append(parole[i])
+                trovato = True
+            j = j + 1
+        if trovato == False:
+            gruppi.append([parole[i]])
+    return gruppi
+```
+
+</Collapse>
+
+### Codice completo
+
+<Collapse title="Programma completo">
+
+```python
+def sono_anagrammi(parola_A, parola_B):
+    if len(parola_A) != len(parola_B):
+        return False
+    for i in range(len(parola_A)):
+        conta_A = 0
+        conta_B = 0
+        for j in range(len(parola_A)):
+            if parola_A[j] == parola_A[i]:
+                conta_A = conta_A + 1
+        for j in range(len(parola_B)):
+            if parola_B[j] == parola_A[i]:
+                conta_B = conta_B + 1
+        if conta_A != conta_B:
+            return False
+    return True
+
+
+def raggruppa_anagrammi(parole):
+    gruppi = []                       # lista di sotto-liste
+    for i in range(len(parole)):
+        trovato = False
+        j = 0
+        while j < len(gruppi) and trovato == False:
+            if sono_anagrammi(parole[i], gruppi[j][0]):
+                gruppi[j].append(parole[i])
+                trovato = True
+            j = j + 1
+        if trovato == False:
+            gruppi.append([parole[i]])
+    return gruppi
+
+
+lista_parole = ["roma", "amor", "casa", "saca", "ramo", "pino"]
+print(raggruppa_anagrammi(lista_parole))
+# [['roma', 'amor', 'ramo'], ['casa', 'saca'], ['pino']]
+```
+
+</Collapse>
+
+## Battaglia navale
+
+Crea un programma che simuli una semplice battaglia navale su una griglia 5×5.
+
+### Regole e comportamento
+
+- All'inizio chiede un numero `n`: quante navi piazzare.
+- Le `n` navi vengono messe in celle **casuali** della griglia.
+- In un ciclo (finché l'utente non digita `q`) stampa la griglia: `?` celle non provate, `x` colpi a vuoto, `o` navi colpite.
+- Chiede poi una coordinata `(x, y)`.
+- Se colpisce una nave la rivela con `o`; se non becca nulla mette una `x`; se la cella era già stata colpita lo avvisa senza contare il colpo.
+- Quando tutte le navi sono abbattute stampa la griglia finale (spazi vuoti dove non ci sono navi, `o` dove ci sono), un messaggio di vittoria e il numero di spari effettuati.
+
+### Numeri casuali
+
+<Collapse title="Estrarre riga e colonna" variant="plain">
+
+Per piazzare le navi in celle sempre diverse ci servono numeri casuali.
+
+```python
+import random
+
+r = random.randint(0, 4)   # riga casuale: 0, 1, 2, 3 o 4
+c = random.randint(0, 4)   # colonna casuale
+```
+
+> **Consiglio** `random.randint(a, b)` restituisce un intero casuale tra `a` e `b`, **estremi inclusi**. Per una griglia 5×5 gli indici validi vanno da `0` a `4`.
+
+</Collapse>
+
+### Come funziona la soluzione
+
+<Collapse title="Griglia, piazzamento, stampa e ciclo di gioco" variant="plain">
+
+**Due matrici.** Servono `navi` (dove sono le navi) e `stato` (cosa è già successo in ogni cella: `0` non provata, `1` colpita a vuoto, `2` nave colpita). Ogni cella è una lista di liste: `navi[r][c]` è la cella alla riga `r`, colonna `c`.
+
+```python
+navi = []
+stato = []
+for i in range(DIMENSIONE):
+    riga_navi = []
+    riga_stato = []
+    for j in range(DIMENSIONE):
+        riga_navi.append(0)
+        riga_stato.append(0)
+    navi.append(riga_navi)
+    stato.append(riga_stato)
+```
+
+**Piazzamento.** Teniamo in `posizioni` le celle già occupate: se la cella estratta è già lì, la scartiamo e ne estraiamo un'altra. Il ciclo continua finché non abbiamo piazzato esattamente `n` navi.
+
+```python
+posizioni = []
+piazzate = 0
+while piazzate < n:
+    r = random.randint(0, DIMENSIONE - 1)
+    c = random.randint(0, DIMENSIONE - 1)
+    occupata = False
+    k = 0
+    while k < len(posizioni) and occupata == False:
+        if posizioni[k][0] == r and posizioni[k][1] == c:
+            occupata = True
+        k = k + 1
+    if occupata == False:
+        navi[r][c] = 1
+        posizioni.append([r, c])
+        piazzate = piazzate + 1
+```
+
+**Stampa.** `stampa_griglia` mostra `?`, `x` o `o` in base a `stato`; `stampa_finale` mostra solo le navi rimaste.
+
+```python
+def stampa_griglia():
+    for i in range(DIMENSIONE):
+        riga = ""
+        for j in range(DIMENSIONE):
+            if stato[i][j] == 0:
+                riga = riga + "? "
+            elif stato[i][j] == 1:
+                riga = riga + "x "
+            else:
+                riga = riga + "o "
+        print(riga)
+    print()
+
+
+def stampa_finale():
+    for i in range(DIMENSIONE):
+        riga = ""
+        for j in range(DIMENSIONE):
+            if navi[i][j] == 1:
+                riga = riga + "o "
+            else:
+                riga = riga + "  "
+        print(riga)
+```
+
+**Ciclo di gioco e vittoria.** Il ciclo `while in_corso == True` va avanti finché non si vince oppure l'utente digita `q`. Coordinate fuori dalla griglia e celle già provate vengono rifiutate senza contare lo sparo. Il numero di spari aumenta solo quando la cella non era ancora stata provata. Quando `navi_rimaste` arriva a `0` si stampa la griglia finale e si mette `in_corso = False`.
+
+```python
+navi_rimaste = n
+spari = 0
+in_corso = True
+
+print("Battaglia navale! Digita 'q' per uscire.")
+while in_corso == True:
+    stampa_griglia()
+    riga_input = input("Riga (0-4) o 'q': ")
+    if riga_input == "q":
+        in_corso = False
+    else:
+        colonna_input = input("Colonna (0-4): ")
+        r = int(riga_input)
+        c = int(colonna_input)
+        if r < 0 or r > 4 or c < 0 or c > 4:
+            print("Coordinate fuori dalla griglia!")
+        elif stato[r][c] != 0:
+            print("Hai già colpito questa cella!")
+        else:
+            spari = spari + 1
+            if navi[r][c] == 1:
+                stato[r][c] = 2
+                navi_rimaste = navi_rimaste - 1
+                print("Colpito! Nave abbattuta.")
+            else:
+                stato[r][c] = 1
+                print("Mancato!")
+            if navi_rimaste == 0:
+                print("VITTORIA! Spari effettuati:", spari)
+                stampa_finale()
+                in_corso = False
+```
+
+</Collapse>
+
+### Codice completo
+
+<Collapse title="Programma completo">
+
+```python
+import random
+
+DIMENSIONE = 5
+
+n = int(input("Quante navi vuoi piazzare (1-25)? "))
+while n < 1 or n > 25:
+    n = int(input("Numero non valido, riprova (1-25): "))
+
+# navi[i][j] = 1 se c'è una nave
+# stato[i][j]: 0 = non provata, 1 = colpita a vuoto, 2 = nave colpita
+navi = []
+stato = []
+for i in range(DIMENSIONE):
+    riga_navi = []
+    riga_stato = []
+    for j in range(DIMENSIONE):
+        riga_navi.append(0)
+        riga_stato.append(0)
+    navi.append(riga_navi)
+    stato.append(riga_stato)
+
+# piazzamento casuale delle navi, senza sovrapposizioni
+posizioni = []
+piazzate = 0
+while piazzate < n:
+    r = random.randint(0, DIMENSIONE - 1)
+    c = random.randint(0, DIMENSIONE - 1)
+    occupata = False
+    k = 0
+    while k < len(posizioni) and occupata == False:
+        if posizioni[k][0] == r and posizioni[k][1] == c:
+            occupata = True
+        k = k + 1
+    if occupata == False:
+        navi[r][c] = 1
+        posizioni.append([r, c])
+        piazzate = piazzate + 1
+
+
+def stampa_griglia():
+    for i in range(DIMENSIONE):
+        riga = ""
+        for j in range(DIMENSIONE):
+            if stato[i][j] == 0:
+                riga = riga + "? "
+            elif stato[i][j] == 1:
+                riga = riga + "x "
+            else:
+                riga = riga + "o "
+        print(riga)
+    print()
+
+
+def stampa_finale():
+    for i in range(DIMENSIONE):
+        riga = ""
+        for j in range(DIMENSIONE):
+            if navi[i][j] == 1:
+                riga = riga + "o "
+            else:
+                riga = riga + "  "
+        print(riga)
+
+
+navi_rimaste = n
+spari = 0
+in_corso = True
+
+print("Battaglia navale! Digita 'q' per uscire.")
+while in_corso == True:
+    stampa_griglia()
+    riga_input = input("Riga (0-4) o 'q': ")
+    if riga_input == "q":
+        in_corso = False
+    else:
+        colonna_input = input("Colonna (0-4): ")
+        r = int(riga_input)
+        c = int(colonna_input)
+        if r < 0 or r > 4 or c < 0 or c > 4:
+            print("Coordinate fuori dalla griglia!")
+        elif stato[r][c] != 0:
+            print("Hai già colpito questa cella!")
+        else:
+            spari = spari + 1
+            if navi[r][c] == 1:
+                stato[r][c] = 2
+                navi_rimaste = navi_rimaste - 1
+                print("Colpito! Nave abbattuta.")
+            else:
+                stato[r][c] = 1
+                print("Mancato!")
+            if navi_rimaste == 0:
+                print("VITTORIA! Spari effettuati:", spari)
+                stampa_finale()
+                in_corso = False
+```
+
+</Collapse>
+
+## ASCII art
+
+Crea un'applicazione Python che, partendo da un file `image.ppm`, generi un'**ASCII art** e la salvi in un file `image.txt`.
+
+- Il file `image.ppm` si trova nella **stessa cartella** del file `.py`: basta indicarne il nome, senza percorso.
+- Ogni pixel dell'immagine diventa un carattere, scelto in base a quanto è chiaro.
+- Il risultato si scrive su un file di testo, una riga per ogni riga dell'immagine.
+
+### Il formato PPM (P3)
+
+<Collapse title="Intestazione e pixel in testo" variant="plain">
+
+Il formato **P3** è un'immagine scritta in **testo semplice**. Il file inizia con un'intestazione:
+
+- `P3` — numero magico che identifica il formato
+- `larghezza altezza` — dimensioni in pixel
+- `max` — valore massimo di un canale (di solito `255`)
+- poi **tutti i pixel** in fila, `R G B` per ciascuno, con valori da `0` a `max`
+
+```text
+P3
+2 2
+255
+255 0 0   0 255 0
+0 0 255   255 255 255
+```
+
+> **Nota** I numeri possono essere separati da spazi o da a capo: leggendo tutto il file e facendo `.split()` si ottiene direttamente la lista di tutti i valori.
+
+</Collapse>
+
+### Leggere e scrivere file
+
+<Collapse title="Aprire un file in lettura e scrittura" variant="plain">
+
+Si apre un file con `open(nome, modo)`:
+
+- `"r"` = lettura (*read*)
+- `"w"` = scrittura (*write*), che **cancella** il contenuto precedente
+
+```python
+# leggere tutto il file come un'unica stringa
+contenuto = ""
+with open("image.ppm", "r") as f:
+    contenuto = f.read()
+
+# scrivere una stringa su un file
+stringa_da_scrivere = "hello!"
+with open("image.txt", "w") as f:
+    f.write(stringa_da_scrivere)
+```
+
+</Collapse>
+
+### La luminanza
+
+<Collapse title="Dai tre canali a un solo valore" variant="plain">
+
+La luminosità percepita di un colore non è la media di `R`, `G` e `B`: l'occhio è molto più sensibile al **verde** e poco al **blu**. La formula, da applicare ai canali **normalizzati** tra `0` e `1` (cioè `R / max`, ecc.), è:
+
+```text
+Y = 0.2126 * R + 0.7152 * G + 0.0722 * B
+```
+
+- `Y` è un numero tra `0` (nero) e `1` (bianco).
+
+```python
+# luminanza: 0 = nero, 1 = bianco
+luminanza = 0.2126 * r + 0.7152 * g + 0.0722 * b
+```
+
+> **Hint** Non servono librerie: calcola i tre prodotti e sommali, poi usa `int(...)` per ottenere l'indice del carattere.
+
+</Collapse>
+
+### Come funziona la soluzione
+
+<Collapse title="Analizzare il file, la scala e costruire l'output" variant="plain">
+
+**Leggere e analizzare il PPM.** `parts[0]` è il numero magico `P3`, poi `width`, `height` e `max`. Da `parts[4:]` in poi ci sono tutti i valori dei canali, in ordine. `split()` senza argomenti divide su spazi e a capo: otteniamo una lista con tutti i numeri del file.
+
+```python
+file_str = ""
+with open("image.ppm", "r") as f:
+    file_str = f.read()
+
+parts = file_str.split()
+
+width = int(parts[1])
+height = int(parts[2])
+max_pval = int(parts[3])
+pixels = parts[4:]
+```
+
+**La scala di caratteri e la luminanza.** La scala ha 10 caratteri: più il pixel è chiaro, più l'indice scelto sarà alto.
+
+```python
+ascii_shade = [
+    "#",
+    "@",
+    "%",
+    "*",
+    "+",
+    "=",
+    "-",
+    ":",
+    ".",
+    " ",
+]
+
+
+def lum(r, g, b):
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+```
+
+**Costruire l'output.** Per ogni pixel leggiamo `R`, `G` e `B` da `pixels`, calcoliamo la luminanza e scegliamo il carattere. L'indice di partenza del pixel `(x, y)` nella lista `pixels` si calcola con `(y * width + x) * 3`, perché ogni pixel occupa **tre** valori consecutivi.
+
+```python
+output_str = ""
+for y in range(height):
+    line = ""
+    for x in range(width):
+        r = int(pixels[(y * width + x) * 3])
+        g = int(pixels[(y * width + x) * 3 + 1])
+        b = int(pixels[(y * width + x) * 3 + 2])
+
+        luminanza = lum(r / max_pval, g / max_pval, b / max_pval)
+        line += ascii_shade[int(luminanza * (len(ascii_shade) - 1))]
+
+    output_str += f"{line}\n"
+
+
+with open("image.txt", "w") as f:
+    f.write(output_str)
+```
+
+</Collapse>
+
+### Codice completo
+
+<Collapse title="Programma completo">
+
+```python
+file_str = ""
+with open("image.ppm", "r") as f:
+    file_str = f.read()
+
+parts = file_str.split()
+
+width = int(parts[1])
+height = int(parts[2])
+max_pval = int(parts[3])
+pixels = parts[4:]
+
+ascii_shade = [
+    "#",
+    "@",
+    "%",
+    "*",
+    "+",
+    "=",
+    "-",
+    ":",
+    ".",
+    " ",
+]
+
+
+def lum(r, g, b):
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+output_str = ""
+for y in range(height):
+    line = ""
+    for x in range(width):
+        r = int(pixels[(y * width + x) * 3])
+        g = int(pixels[(y * width + x) * 3 + 1])
+        b = int(pixels[(y * width + x) * 3 + 2])
+
+        luminanza = lum(r / max_pval, g / max_pval, b / max_pval)
+        line += ascii_shade[int(luminanza * (len(ascii_shade) - 1))]
+
+    output_str += f"{line}\n"
+
+
+with open("image.txt", "w") as f:
+    f.write(output_str)
+```
+
+</Collapse>

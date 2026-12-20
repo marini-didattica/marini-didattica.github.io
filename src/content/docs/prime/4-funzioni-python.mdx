@@ -1,0 +1,983 @@
+---
+title: Funzioni in Python
+track: prime
+order: 4
+summary: Definire, chiamare e documentare funzioni, con parametri, valori di ritorno e annotazioni di tipo.
+---
+
+## Perché servono le funzioni
+
+Una **funzione** è un blocco di codice con un **nome**, che possiamo eseguire (chiamare) ogni volta che serve. Serve a scrivere un calcolo **una volta sola** e riusarlo tutte le volte che vogliamo.
+
+- Funzione come **ricetta**: la scriviamo una volta, poi la usiamo quando serve.
+- Modello mentale: **input → funzione → output**.
+- Chi usa la funzione deve sapere solo **cosa entra** e **cosa esce**, non come funziona dentro.
+- Ogni volta che un pezzo di codice compare più di una volta, dovrebbe diventare una funzione.
+
+### Il problema della ripetizione
+
+<Collapse title="Tre calcoli identici e una sola funzione">
+
+#### Il codice ripetuto
+
+Calcoliamo la media di tre liste di voti:
+
+```python
+voti1 = [7, 4, 9, 6]
+somma = 0
+for voto in voti1:
+    somma = somma + voto
+media1 = somma / len(voti1)
+
+voti2 = [3, 8, 10]
+somma = 0
+for voto in voti2:
+    somma = somma + voto
+media2 = somma / len(voti2)
+
+voti3 = [6, 6, 5, 8]
+somma = 0
+for voto in voti3:
+    somma = somma + voto
+media3 = somma / len(voti3)
+```
+
+#### Perché non va bene
+
+Lo stesso calcolo è scritto **tre volte**. Non va bene perché:
+
+- se la formula è sbagliata, va corretta in **tre punti**;
+- ogni copia può divergere dalle altre: bug silenziosi;
+- i nomi `somma` e `media` si sovrascrivono a vicenda;
+- il codice diventa più lungo, ma non più chiaro;
+- per riusare il calcolo in un altro programma va copiato ancora.
+
+#### La versione con una funzione
+
+Con una funzione, un solo calcolo e tre utilizzi:
+
+```python
+def calcola_media(voti):
+    somma = 0
+    for voto in voti:
+        somma = somma + voto
+    return somma / len(voti)
+
+print(calcola_media([7, 4, 9, 6]))
+print(calcola_media([3, 8, 10]))
+print(calcola_media([6, 6, 5, 8]))
+```
+
+</Collapse>
+
+### Il modello input → funzione → output
+
+<Collapse title="La funzione come scatola: input, elaborazione, output" variant="plain">
+
+Una funzione si comporta come una **scatola**:
+
+```text
+   input  ─────▶  FUNZIONE  ─────▶  output
+ (argomenti)                       (valore di ritorno)
+```
+
+- **input**: i dati che diamo alla funzione quando la chiamiamo;
+- **funzione**: le istruzioni che elaborano quei dati;
+- **output**: il risultato che la funzione ci restituisce.
+
+Chi usa la funzione non deve sapere **come** funziona dentro: gli basta sapere **cosa entra** e **cosa esce**.
+
+</Collapse>
+
+<Collapse title="Funzioni che usiamo già">
+
+Anche senza saperlo, usiamo funzioni continuamente:
+
+| Funzione        | Input        | Output              |
+| --------------- | ------------ | ------------------- |
+| `len("casa")`   | una stringa  | `4`                 |
+| `int("42")`     | una stringa  | `42`                |
+| `abs(-7)`       | un numero    | `7`                 |
+| `print("ciao")` | un valore    | stampa a schermo    |
+
+- `len` riceve una sequenza e **restituisce** la sua lunghezza;
+- `int` riceve del testo e **restituisce** un numero;
+- `print` riceve un valore e **non restituisce** nulla di utile: mostra soltanto.
+
+> **N.B.** Una funzione non è magia: è codice che qualcuno ha già scritto per noi.
+
+</Collapse>
+
+### Perché conviene usarle
+
+<Collapse title="I vantaggi concreti e un esempio" variant="plain">
+
+#### I vantaggi
+
+- **Evitano le ripetizioni**: un solo posto da correggere.
+- **Danno un nome alle idee**: `calcola_media(voti)` si legge come l'enunciato.
+- **Isolano la complessità**: per usarla basta conoscere input e output.
+- **Semplificano i test**: si prova la funzione una volta, non ogni copia.
+- **Permettono di riusarla**: anche in un altro programma.
+- **Rendono il `main` leggibile**: poche righe che raccontano la storia.
+
+#### Un esempio concreto
+
+Un programma fatto di funzioni:
+
+```python
+def leggi_voti():
+    return [7, 4, 9, 6]
+
+def calcola_media(voti):
+    return sum(voti) / len(voti)
+
+def stampa_risultato(media):
+    print("La media è", media)
+
+def main():
+    voti = leggi_voti()
+    media = calcola_media(voti)
+    stampa_risultato(media)
+
+main()
+```
+
+Ogni funzione fa **una cosa sola**, con un nome che lo dice.
+
+> **N.B.** Scomporre un problema in funzioni è il primo passo per scrivere programmi grandi senza perdersi.
+
+</Collapse>
+
+## Definire e chiamare una funzione
+
+Definire una funzione con `def` la **prepara**, ma il corpo viene eseguito solo quando la chiamiamo scrivendo il suo nome con le parentesi.
+
+- `def` introduce la definizione, il nome la identifica, `:` apre il blocco.
+- Il **corpo** è tutto ciò che è rientrato rispetto a `def`: l'indentazione in Python è **sintassi**, non stile.
+- `def` registra la funzione; `nome(...)` la **chiama** ed esegue il corpo da capo.
+- Prima si definiscono le funzioni, poi si scrive il codice che le usa (spesso in `main`), infine si chiama `main()`.
+
+### La sintassi di base
+
+<Collapse title="Le parti di una definizione">
+
+```python
+def saluta():
+    print("Ciao!")
+```
+
+| Parte        | Significato                                  |
+| ------------ | -------------------------------------------- |
+| `def`        | parola chiave che introduce una definizione  |
+| `saluta`     | nome della funzione                          |
+| `()`         | elenco degli input (per ora vuoto)           |
+| `:`          | apre il blocco di istruzioni                 |
+| indentazione | il corpo appartiene alla funzione            |
+
+> **N.B.** `def` è l'abbreviazione di *define*: "definisci una funzione".
+
+</Collapse>
+
+<Collapse title="Il corpo e l'indentazione" variant="plain">
+
+Il corpo della funzione è tutto ciò che è **rientrato** rispetto a `def`:
+
+```python
+def saluta():
+    print("Ciao!")
+    print("Benvenuto")
+```
+
+```python
+def saluta():
+    print("Ciao!")
+print("Questa riga è fuori dalla funzione")
+```
+
+- Le righe rientrate appartengono alla funzione;
+- la prima riga **non** rientrata chiude la funzione;
+- l'indentazione standard è di **4 spazi**;
+- righe vuote e commenti non interrompono il blocco.
+
+> **N.B.** In Python l'indentazione non è stile, è **sintassi**: uno spazio cambia il significato.
+
+</Collapse>
+
+### Definire ed eseguire
+
+<Collapse title="La definizione prepara, la chiamata esegue" variant="plain">
+
+#### Cosa succede alla chiamata
+
+La definizione **prepara** la funzione, ma il suo corpo non viene eseguito finché non la chiamiamo.
+
+```python
+def saluta():
+    print("Ciao!")
+
+print("Prima")
+saluta()
+print("Dopo")
+```
+
+Output:
+
+```text
+Prima
+Ciao!
+Dopo
+```
+
+- `def` → registra la funzione;
+- `saluta()` → la **chiama**, ed è qui che il corpo viene eseguito.
+
+#### Chiamare più volte
+
+Chiamare più volte esegue la funzione **da capo** ogni volta: è questo che la rende riutilizzabile.
+
+```python
+def saluta():
+    print("Ciao!")
+
+saluta()
+saluta()
+saluta()
+```
+
+```text
+Ciao!
+Ciao!
+Ciao!
+```
+
+</Collapse>
+
+<Collapse title="Dove si mettono le funzioni" variant="plain">
+
+Python deve **conoscere** una funzione prima di eseguirla.
+
+```python
+def calcola_media(voti):
+    return sum(voti) / len(voti)
+
+def main():
+    print(calcola_media([7, 4, 9]))
+
+main()
+```
+
+- prima si **definiscono** le funzioni;
+- poi si scrive il codice che le usa (spesso dentro `main`);
+- infine si chiama `main()`.
+
+> **N.B.** In Python l'ordine conta: una chiamata prima della `def` produce `NameError`.
+
+</Collapse>
+
+### Scegliere il nome
+
+<Collapse title="Nomi efficaci e regole di stile">
+
+#### Nomi deboli e nomi migliori
+
+Il nome deve descrivere **cosa fa** la funzione, non come lo fa.
+
+| Nome debole | Nome migliore       |
+| ----------- | ------------------- |
+| `f`         | `calcola_media`     |
+| `cosa`      | `e_pari`            |
+| `roba`      | `stampa_tabella`    |
+| `funzione1` | `conta_vocali`      |
+
+#### Regole e convenzioni
+
+- minuscole, con `_` tra le parole (*snake_case*);
+- di solito inizia con un **verbo**: `calcola_`, `stampa_`, `trova_`, `conta_`;
+- niente spazi, accenti o caratteri speciali;
+- il nome non può essere una parola chiave (`if`, `for`, `return`, ...).
+
+</Collapse>
+
+### Mettere tutto insieme
+
+<Collapse title="Un primo esempio completo">
+
+```python
+def area_rettangolo(base, altezza):
+    area = base * altezza
+    return area
+
+def main():
+    a = area_rettangolo(3, 5)
+    print("Area:", a)
+
+main()
+```
+
+Output:
+
+```text
+Area: 15
+```
+
+Ci sono già tutte le parti: `def`, nome, parametri, corpo e `return`.
+
+</Collapse>
+
+## Parametri: gli input della funzione
+
+I **parametri** sono le variabili elencate nella definizione e sono gli **input** della funzione. Gli **argomenti** sono i valori concreti passati a ogni chiamata.
+
+- Alla chiamata Python associa ogni argomento al parametro corrispondente.
+- Gli argomenti posizionali vanno associati **in ordine**; con il numero sbagliato di argomenti si ottiene un errore.
+- I parametri con **valore di default** sono opzionali e vanno **dopo** quelli obbligatori.
+- Gli **argomenti per nome** (*keyword*) rendono la chiamata più chiara e l'ordine non conta più.
+- Le variabili create dentro la funzione sono **locali**: esistono solo durante la chiamata.
+
+### Parametri, argomenti e ordine
+
+<Collapse title="Definizione e chiamata: parametro o argomento?" variant="plain">
+
+#### Un parametro in più
+
+Una funzione senza input fa sempre lo stesso lavoro: aggiungiamo i **parametri**:
+
+```python
+def saluta(nome):
+    print("Ciao", nome)
+
+saluta("Ada")
+saluta("Alan")
+```
+
+Output:
+
+```text
+Ciao Ada
+Ciao Alan
+```
+
+#### La differenza tra parametro e argomento
+
+| Termine      | Dove si trova            | Esempio              |
+| ------------ | ------------------------ | -------------------- |
+| **parametro** | nella **definizione**    | `nome` in `def saluta(nome):` |
+| **argomento** | nella **chiamata**       | `"Ada"` in `saluta("Ada")` |
+
+Alla chiamata, Python **associa** ogni argomento al parametro corrispondente:
+
+```python
+def saluta(nome):
+    print("Ciao", nome)
+
+saluta("Ada")      # nome = "Ada"
+```
+
+> **N.B.** Nel linguaggio comune i due termini si usano spesso come sinonimi; la distinzione aiuta a capire cosa succede. I parametri sono gli **input** del nostro modello input → funzione → output.
+
+</Collapse>
+
+<Collapse title="Più parametri e associazione per posizione">
+
+Basta separarli con una virgola:
+
+```python
+def presentati(nome, eta):
+    print("Mi chiamo", nome, "e ho", eta, "anni")
+
+presentati("Ada", 17)
+```
+
+Output:
+
+```text
+Mi chiamo Ada e ho 17 anni
+```
+
+- i parametri sono **due**, quindi servono **due** argomenti;
+- con un numero diverso di argomenti Python segnala un errore.
+
+Gli argomenti vengono associati ai parametri **per posizione**: primo con primo, secondo con secondo.
+
+```python
+# Chiamata corretta
+presentati("Ada", 17)
+# Mi chiamo Ada e ho 17 anni
+
+# Chiamata sbagliata
+presentati(17, "Ada")
+# Mi chiamo 17 e ho Ada anni
+```
+
+Invertirli non dà errore, ma produce un risultato senza senso.
+
+</Collapse>
+
+### Valori di default e chiamate per nome
+
+<Collapse title="Rendere un parametro opzionale" variant="plain">
+
+#### Come funziona il default
+
+Possiamo rendere un parametro **opzionale** dandogli un valore di default:
+
+```python
+def saluta(nome, saluto="Ciao"):
+    print(saluto, nome)
+
+saluta("Ada")                  # Ciao Ada
+saluta("Ada", "Buongiorno")    # Buongiorno Ada
+```
+
+- se l'argomento manca, si usa il valore di default;
+- se l'argomento c'è, sostituisce il default.
+
+#### Dove vanno i default
+
+Regola: i parametri **con default** vanno **dopo** quelli obbligatori.
+
+```python
+def saluta(nome, saluto="Ciao"):   # corretto
+    ...
+
+def saluta(saluto="Ciao", nome):   # SyntaxError
+    ...
+```
+
+</Collapse>
+
+<Collapse title="Indicare i parametri per nome" variant="plain">
+
+Possiamo indicare esplicitamente a quale parametro assegnare un valore:
+
+```python
+def saluta(nome, saluto="Ciao"):
+    print(saluto, nome)
+
+saluta(saluto="Buongiorno", nome="Ada")
+```
+
+Output:
+
+```text
+Buongiorno Ada
+```
+
+Vantaggi:
+
+- il codice si legge meglio e l'ordine non conta più;
+- possiamo saltare un parametro con default.
+
+> **N.B.** `saluta(nome="Ada", "Ciao")` è un errore: i posizionali vanno prima.
+
+</Collapse>
+
+### Scope e riepilogo degli input
+
+<Collapse title="Dove vivono le variabili locali" variant="plain">
+
+Le variabili create dentro una funzione esistono **solo** dentro la funzione:
+
+```python
+def calcola_media(voti):
+    somma = sum(voti)
+    media = somma / len(voti)
+    return media
+
+print(calcola_media([7, 4, 9]))   # 6.666...
+print(media)                        # NameError
+```
+
+- `somma` e `media` sono **variabili locali**;
+- alla fine della chiamata spariscono;
+- per far uscire un valore serve `return`.
+
+> **N.B.** Questo è un vantaggio: due funzioni possono usare lo stesso nome senza interferire.
+
+</Collapse>
+
+<Collapse title="Un esempio con tutti i tipi di input">
+
+```python
+def area_rettangolo(base, altezza=1):
+    return base * altezza
+
+area_rettangolo(3, 5)          # 15
+area_rettangolo(3)             # 3
+area_rettangolo(base=3, altezza=5)   # 15
+```
+
+- parametri **obbligatori**: `base`;
+- parametro **opzionale**: `altezza`, con default `1`;
+- argomenti **posizionali** o **per nome**.
+
+</Collapse>
+
+## Return: l'output della funzione
+
+`return` è il modo in cui una funzione **restituisce** un risultato a chi l'ha chiamata ed è l'**output** del modello input → funzione → output.
+
+- Il valore restituito **sostituisce** la chiamata a funzione.
+- `print` **mostra** un valore, `return` lo **consegna**: solo così possiamo riusarlo, salvarlo o passarlo.
+- Se manca `return`, il risultato è `None`.
+- `return` **termina subito** la funzione: il codice dopo non viene eseguito.
+- Il risultato di una funzione può diventare l'input di un'altra.
+
+### Return e print
+
+<Collapse title="Mostrare non è consegnare" variant="plain">
+
+#### Il valore sostituisce la chiamata
+
+```python
+def somma(a, b):
+    return a + b
+
+risultato = somma(2, 3)
+print(risultato)      # 5
+```
+
+Il valore prodotto da `somma(2, 3)` **sostituisce** la chiamata:
+
+```python
+print(somma(2, 3))    # equivale a print(5)
+```
+
+#### Solo `print`
+
+```python
+def somma_stampa(a, b):
+    print(a + b)
+
+x = somma_stampa(2, 3)
+print("x =", x)
+```
+
+```text
+5
+x = None
+```
+
+#### Con `return`
+
+```python
+def somma_ritorna(a, b):
+    return a + b
+
+y = somma_ritorna(2, 3)
+print("y =", y)
+```
+
+```text
+y = 5
+```
+
+`print` **mostra** un valore sullo schermo, ma non lo consegna al programma. `return` **consegna** il valore a chi ha chiamato la funzione: solo così possiamo riusarlo, salvarlo o passarlo a un'altra funzione.
+
+</Collapse>
+
+### None e casi senza risultato
+
+<Collapse title="Quando manca un ritorno esplicito" variant="plain">
+
+In Python **ogni funzione restituisce qualcosa**. Se manca `return`, il risultato è `None`:
+
+```python
+def saluta(nome):
+    print("Ciao", nome)
+
+risultato = saluta("Ada")
+print(risultato)
+```
+
+Output:
+
+```text
+Ciao Ada
+None
+```
+
+- `None` è un valore speciale che significa "niente";
+- le funzioni che **stampano soltanto** sono spesso chiamate **procedure**;
+- le funzioni che **calcolano** usano `return`.
+
+</Collapse>
+
+<Collapse title="Segnalare «non trovato» con `None`">
+
+#### La ricerca dell'indice
+
+Un uso frequente di `None` è indicare che il risultato non esiste:
+
+```python
+def trova_indice(lista, cercato):
+    for i in range(len(lista)):
+        if lista[i] == cercato:
+            return i
+    return None
+
+print(trova_indice([4, 8, 15], 8))     # 1
+print(trova_indice([4, 8, 15], 99))    # None
+```
+
+#### Controllare il risultato
+
+Chi chiama la funzione deve controllare il risultato:
+
+```python
+posizione = trova_indice([4, 8, 15], 99)
+if posizione is None:
+    print("Non trovato")
+```
+
+> **N.B.** `is None` è il modo corretto di confrontare con `None`, non `== None`.
+
+</Collapse>
+
+### Uscita anticipata e valori multipli
+
+<Collapse title="`return` termina subito la funzione" variant="plain">
+
+Quando Python incontra `return`, esce immediatamente dalla funzione:
+
+```python
+def classifica(voto):
+    if voto < 6:
+        return "insufficiente"
+    if voto < 8:
+        return "sufficiente"
+    return "ottimo"
+
+print(classifica(5))    # insufficiente
+print(classifica(7))    # sufficiente
+print(classifica(9))    # ottimo
+```
+
+- non serve un `else` dopo un `return`;
+- il codice dopo il `return` **non viene eseguito**;
+- i controlli precoci rendono la funzione più leggibile.
+
+</Collapse>
+
+<Collapse title="Restituire più valori">
+
+`return` può restituire più valori separati da virgole: in realtà restituisce una **tupla**.
+
+```python
+def minimo_e_massimo(lista):
+    minimo = lista[0]
+    massimo = lista[0]
+    for valore in lista:
+        if valore < minimo:
+            minimo = valore
+        if valore > massimo:
+            massimo = valore
+    return minimo, massimo
+
+basso, alto = minimo_e_massimo([3, 7, 2, 9])
+print(basso)    # 2
+print(alto)     # 9
+```
+
+```python
+risultato = minimo_e_massimo([3, 7, 2, 9])
+print(risultato)    # (2, 9)
+```
+
+> **N.B.** A sinistra dell'assegnazione possiamo "scompattare" la tupla in due variabili.
+
+</Collapse>
+
+### Comporre funzioni
+
+<Collapse title="Passare il risultato a un'altra funzione" variant="plain">
+
+Il valore restituito da una funzione può diventare l'input di un'altra:
+
+```python
+def area_rettangolo(base, altezza):
+    return base * altezza
+
+def prezzo(area, prezzo_mq):
+    return area * prezzo_mq
+
+def main():
+    a = area_rettangolo(3, 4)
+    costo = prezzo(a, 10)
+    print("Costo:", costo)    # Costo: 120
+
+main()
+```
+
+- ogni funzione risolve **un solo** problema;
+- i risultati si incastrano come mattoncini;
+- `main` coordina i passaggi.
+
+</Collapse>
+
+## Annotazioni di tipo
+
+Le **annotazioni di tipo** (*type annotations*) documentano che tipo di dati una funzione si aspetta e che tipo restituisce. Sono **suggerimenti**, non obblighi: Python resta a tipizzazione dinamica.
+
+- `parametro: tipo` nella definizione descrive l'input; `-> tipo` descrive l'output.
+- Documentano l'interfaccia, aiutano l'editor e permettono controlli con strumenti come `mypy`.
+- Non cambiano il comportamento: Python **non controlla** i tipi a runtime.
+
+### Sintassi e vantaggi
+
+<Collapse title="Esempi e motivi per usarle" variant="plain">
+
+#### La sintassi delle annotazioni
+
+Python permette di **documentare** che tipo di dati una funzione si aspetta e che tipo restituisce:
+
+```python
+def somma(a: int, b: int) -> int:
+    return a + b
+```
+
+- `a: int` → il parametro `a` dovrebbe essere un intero;
+- `b: int` → il parametro `b` dovrebbe essere un intero;
+- `-> int` → la funzione dovrebbe restituire un intero.
+
+#### Perché usarle
+
+- **Documentano** l'interfaccia: chi legge sa subito cosa passare e cosa aspettarsi.
+- **Aiutano l'editor**: completamento automatico e suggerimenti migliori.
+- **Permettono controlli automatici** con strumenti come `mypy`.
+- **Fanno emergere gli errori** prima di eseguire il programma.
+- **Non cambiano il codice**: Python resta a tipizzazione dinamica.
+
+```python
+def saluta(nome: str) -> str:
+    return "Ciao " + nome
+```
+
+Senza leggere il corpo, sappiamo già che input e output sono stringhe.
+
+</Collapse>
+
+<Collapse title="Annotazioni e valori di default">
+
+L'annotazione va **dopo i due punti**, il default **dopo l'uguale**:
+
+```python
+def saluta(nome: str, saluto: str = "Ciao") -> str:
+    return saluto + " " + nome
+
+print(saluta("Ada"))                 # Ciao Ada
+print(saluta("Ada", "Buongiorno"))   # Buongiorno Ada
+```
+
+L'ordine resta quello di sempre:
+
+```python
+def f(a: int, b: int = 0) -> int:    # corretto
+    ...
+
+def f(a: int = 0, b: int) -> int:    # SyntaxError
+    ...
+```
+
+</Collapse>
+
+### Tipi comuni e tipi opzionali
+
+<Collapse title="Catalogo dei tipi ed esempi annotati">
+
+#### Tabella dei tipi
+
+| Tipo             | Significato                          | Esempio                     |
+| ---------------- | ------------------------------------ | --------------------------- |
+| `int`            | numero intero                        | `42`                        |
+| `float`          | numero con la virgola                | `3.14`                      |
+| `str`            | stringa                              | `"ciao"`                    |
+| `bool`           | booleano                             | `True`, `False`             |
+| `None`           | assenza di valore                    | `None`                      |
+| `list[int]`      | lista di interi                      | `[1, 2, 3]`                 |
+| `list[str]`      | lista di stringhe                    | `["a", "b"]`                |
+| `dict[str, int]` | dizionario da stringhe a interi      | `{"a": 1}`                  |
+| `tuple[int, int]`| tupla di due interi                  | `(2, 9)`                    |
+
+> **N.B.** `list[int]` richiede Python 3.9 o successivo. Nei corsi usiamo versioni recenti.
+
+#### Esempi annotati
+
+```python
+def calcola_media(voti: list[float]) -> float:
+    return sum(voti) / len(voti)
+
+def saluta(nome: str) -> None:
+    print("Ciao", nome)
+
+def e_pari(n: int) -> bool:
+    return n % 2 == 0
+
+def iniziali(nome: str, cognome: str) -> str:
+    return nome[0] + cognome[0]
+```
+
+Ogni firma racconta una storia completa:
+
+| Funzione         | Input                | Output  |
+| ---------------- | -------------------- | ------- |
+| `calcola_media`  | lista di numeri      | numero  |
+| `saluta`         | stringa              | niente  |
+| `e_pari`         | intero               | booleano|
+| `iniziali`       | due stringhe         | stringa |
+
+</Collapse>
+
+<Collapse title="Restituire un valore oppure `None`">
+
+Una funzione può restituire un valore **oppure** `None`:
+
+```python
+def trova_indice(lista: list[int], cercato: int) -> int | None:
+    for i in range(len(lista)):
+        if lista[i] == cercato:
+            return i
+    return None
+```
+
+`int | None` si legge "intero **oppure** `None`" e richiede Python 3.10 o successivo.
+
+Nelle versioni precedenti si scrive:
+
+```python
+from typing import Optional
+
+def trova_indice(lista: list[int], cercato: int) -> Optional[int]:
+    ...
+```
+
+> **N.B.** Annotare `None` costringe chi chiama a gestire il caso "non trovato": è una forma di documentazione onesta.
+
+</Collapse>
+
+### Limiti delle annotazioni
+
+<Collapse title="Python non controlla i tipi a runtime">
+
+Python **non controlla** i tipi a runtime:
+
+```python
+def doppio(n: int) -> int:
+    return n * 2
+
+print(doppio(5))      # 10
+print(doppio("ab"))   # abab
+```
+
+L'ultima chiamata non dà errore: `"ab" * 2` è semplicemente `"abab"`.
+
+- le annotazioni sono **promesse**, non vincoli;
+- per controllarle davvero si usa uno strumento esterno, ad esempio `mypy programma.py`.
+
+> **N.B.** Anche senza controlli automatici, le annotazioni rendono il codice più leggibile per noi e per i nostri compagni.
+
+</Collapse>
+
+## Riepilogo e controllo qualità
+
+- La **firma** di una funzione racconta input, output e comportamento atteso.
+- I parametri sono gli input; gli argomenti sono i valori concreti.
+- `return` consegna il risultato e termina la funzione; `print` mostra soltanto.
+- Leggere il messaggio d'errore è metà del lavoro: Python dice quasi sempre **riga** e **motivo**.
+- Prima di consegnare, rileggi la checklist e prova ogni funzione con casi normali e limite.
+
+### Riferimenti rapidi
+
+<Collapse title="La sintassi in un colpo d'occhio">
+
+#### Struttura minima
+
+```python
+def nome_funzione(parametro1, parametro2=valore_default):
+    """Cosa fa la funzione."""
+    risultato = parametro1 + parametro2
+    return risultato
+
+valore = nome_funzione(3, 5)
+```
+
+#### Significato degli elementi
+
+| Elemento             | Ruolo                                    |
+| -------------------- | ---------------------------------------- |
+| `def`                | introduce la definizione                 |
+| `nome_funzione`      | nome in *snake_case*, di solito un verbo |
+| `parametro`          | input della funzione                     |
+| `= valore_default`   | rende il parametro opzionale             |
+| righe rientrate      | corpo della funzione                     |
+| `return`             | output restituito a chi chiama           |
+| `nome_funzione(...)` | chiamata: esegue il corpo                |
+
+</Collapse>
+
+<Collapse title="Parametri e ritorno: le regole d'oro">
+
+- I parametri sono gli **input**; gli argomenti sono i valori concreti.
+- Gli argomenti posizionali vengono associati **in ordine**.
+- I parametri con default vanno **dopo** quelli obbligatori.
+- Gli argomenti per nome rendono la chiamata più chiara.
+- Le variabili locali **non escono** dalla funzione: serve `return`.
+- `return` **termina** subito la funzione.
+- Senza `return`, il risultato è `None`.
+- `print` mostra; `return` consegna.
+
+</Collapse>
+
+### Errori comuni
+
+<Collapse title="Tabella degli errori frequenti">
+
+| Errore                                   | Cosa succede                          |
+| ---------------------------------------- | ------------------------------------- |
+| dimenticare i `:` dopo `def`             | `SyntaxError`                         |
+| corpo non rientrato                      | `IndentationError`                    |
+| chiamare prima di definire               | `NameError`                           |
+| numero di argomenti sbagliato            | `TypeError`                           |
+| usare una variabile locale fuori         | `NameError`                           |
+| dimenticare `return`                     | il risultato è `None`                 |
+| default prima di un parametro obbligatorio | `SyntaxError`                       |
+| pensare che le annotazioni controllino i tipi | nessun errore, ma bug possibile   |
+
+> **N.B.** Leggere il messaggio d'errore è metà del lavoro: Python dice quasi sempre **riga** e **motivo**.
+
+</Collapse>
+
+### Esercizi proposti
+
+<Collapse title="Otto esercizi di riepilogo" variant="plain">
+
+1. Scrivi `e_pari(n)` che restituisce `True` se `n` è pari.
+2. Scrivi `massimo(a, b, c)` che restituisce il maggiore tra tre numeri.
+3. Scrivi `conta_vocali(testo)` che restituisce quante vocali contiene una stringa.
+4. Scrivi `calcola_media(voti)` e usala su tre liste diverse.
+5. Scrivi `minimo_e_massimo(lista)` che restituisce **due** valori.
+6. Scrivi `saluta(nome, saluto="Ciao")` e prova entrambe le forme di chiamata.
+7. Scrivi `trova_indice(lista, cercato)` che restituisce la posizione oppure `None`.
+8. Aggiungi le annotazioni di tipo a tutte le funzioni degli esercizi precedenti.
+
+> **Consiglio** Per ogni funzione scrivete prima **input**, **output** e **nome**, poi il corpo. Se non sapete scrivere l'output, il problema non è ancora chiaro.
+
+</Collapse>
+
+### Checklist finale
+
+<Collapse title="Otto domande prima della consegna">
+
+- [ ] Ogni funzione ha un nome che descrive **cosa fa**?
+- [ ] Ogni funzione fa **una sola** cosa?
+- [ ] I parametri sono quelli che servono davvero?
+- [ ] Il risultato esce con `return` e non solo con `print`?
+- [ ] Ho evitato di copiare lo stesso codice più volte?
+- [ ] Ho aggiunto le annotazioni di tipo?
+- [ ] Ho provato la funzione con un caso normale e uno limite?
+- [ ] `main()` costruisce il programma usando le funzioni?
+
+> **N.B.** Una funzione scritta bene si può leggere e capire **senza** guardare il resto del programma.
+
+</Collapse>

@@ -1,0 +1,150 @@
+---
+title: Uso di vscode.dev
+track: extra
+order: 1
+summary: Installare e configurare vscode.dev per eseguire Python direttamente nel browser.
+---
+
+## Aprire vscode.dev
+
+Per lavorare senza installare nulla sul computer si usa `vscode.dev` direttamente nel browser.
+
+- Apri **Google Chrome**.
+- Vai all'indirizzo `vscode.dev`.
+
+> È tassativo usare **Google Chrome**: altri browser potrebbero non funzionare.
+
+### Perché serve Google Chrome
+
+<Collapse title="Limiti degli altri browser" variant="plain">
+Il percorso è pensato per **Google Chrome**: con altri browser alcune funzionalità, in particolare l'accesso ai file locali, potrebbero non funzionare correttamente.
+</Collapse>
+
+## Installare le estensioni Python
+
+Per scrivere ed eseguire Python nel browser servono due estensioni: **Pylance** e **Pyodide Runner**.
+
+- Clicca l'icona delle **estensioni** (il pacco) nella barra attività a sinistra.
+- Nel *Marketplace* cerca e installa **Pylance**, accettando l'avviso di installazione.
+- Cerca e installa **Pyodide Runner**, autorizzando l'autore non verificato.
+- Pyodide Runner permette di eseguire Python nel browser senza installare nulla sul computer.
+
+### Installare Pylance
+
+<Collapse title="Procedura dal Marketplace" variant="plain">
+#### Passaggi nel Marketplace
+
+Nella barra delle attività a sinistra clicca l'icona delle **estensioni** (il simbolo del pacco). Nel *Marketplace* cerca **pylance** e clicca **Installa**.
+
+#### Supporto a Python
+
+È l'estensione ufficiale di Microsoft per il supporto a Python (completamento, errori, suggerimenti).
+
+![Marketplace di VS Code con la ricerca di Pylance e il pulsante Installa](/vscode-web/01.png)
+</Collapse>
+
+<Collapse title="Pylance nella versione web: funzionalità limitate">
+Pylance, nella versione web, ha funzionalità limitate: l'analisi è ristretta ai file aperti. Clicca **Installa comunque** per proseguire.
+
+![Avviso: Pylance presenta funzionalità limitate, con il pulsante Installa comunque](/vscode-web/02.png)
+</Collapse>
+
+### Installare Pyodide Runner
+
+<Collapse title="Ricerca nel Marketplace" variant="plain">
+#### Ricerca e installazione
+
+Ora cerca **pyodide runner** e clicca **Installa**.
+
+#### Esecuzione nel browser
+
+Questa estensione permette di eseguire Python direttamente nel browser, senza installare nulla sul computer.
+
+![Marketplace di VS Code con la ricerca di Pyodide Runner](/vscode-web/03.png)
+</Collapse>
+
+<Collapse title="Autorizzare l'autore non verificato">
+Pyodide Runner è pubblicata da un autore non verificato: VS Code mostra un avviso di sicurezza. Clicca **Considera attendibile il server di pubblicazione e l'installazione** per autorizzare l'estensione.
+
+![Avviso: considerare attendibile il server di pubblicazione tym-inc](/vscode-web/04.png)
+</Collapse>
+
+## Aprire una cartella di lavoro
+
+Una cartella diventerà il vostro *workspace*, cioè lo spazio di lavoro in cui salverete i programmi.
+
+- Nell'Explorer clicca **Apri cartella** e scegli una cartella locale.
+- Concedi al browser il permesso di accedere ai file.
+- Conferma che gli autori dei file sono attendibili.
+- Autorizza la scrittura sulla cartella per salvare le modifiche.
+
+### Scegliere la cartella nell'Explorer
+
+<Collapse title="Passaggi nell'Explorer" variant="plain">
+#### Icona Explorer nella barra laterale
+
+Clicca l'icona dell'**Explorer** (le pagine) nella barra laterale a sinistra.
+
+![Barra laterale di VS Code con l'icona Explorer evidenziata](/vscode-web/05.png)
+
+#### Pulsante Apri cartella
+
+Nella vista dell'Explorer clicca **Apri cartella**. Scegli una cartella sul tuo computer: il browser chiederà il permesso di accedervi.
+
+![Vista Explorer di VS Code con il pulsante Apri cartella](/vscode-web/06.png)
+</Collapse>
+
+### Concedere i permessi del browser
+
+<Collapse title="Consentire l'accesso ai file">
+Aprendo una cartella locale, il browser chiede il permesso di leggere i file. Clicca **Allow** per permettere a vscode.dev di visualizzare e copiare i file della cartella.
+
+![Richiesta del browser: Allow this site to view and copy files?](/vscode-web/07.png)
+</Collapse>
+
+<Collapse title="Autori attendibili">
+Subito dopo, VS Code chiede se si considerano attendibili gli autori dei file nella cartella. Clicca **Sì**: l'autore dei file siete voi!
+
+![Richiesta: si considerano attendibili gli autori dei file in questa cartella?](/vscode-web/08.png)
+</Collapse>
+
+<Collapse title="Autorizzare il salvataggio delle modifiche">
+Per salvare davvero i file nella cartella locale, il browser deve essere autorizzato a scrivere. Clicca **Save changes**: così vscode.dev potrà scrivere sulla vostra cartella.
+
+![Richiesta del browser: Save changes to tmp?](/vscode-web/10.png)
+</Collapse>
+
+## Creare il primo programma
+
+- Clicca con il **tasto destro** sulla cartella e scegli **Nuovo file**, chiamandolo ad esempio `primo.py`.
+- Se il browser chiede l'accesso agli appunti, clicca **Allow**.
+- Scrivi `print("Hello world")` e premi il bottone **▶ Run** in alto a destra.
+- L'output `Hello world` comparirà nella console in basso.
+
+### Creare il file di lavoro
+
+<Collapse title="Nuovo file e accesso agli appunti" variant="plain">
+#### Nuovo file dalla cartella
+
+Con il **tasto destro** sulla cartella scegli **Nuovo file** e chiamalo, ad esempio, `primo.py`.
+
+#### Permesso per gli appunti
+
+Se compare la richiesta di accesso agli appunti, clicca **Allow**.
+
+![Richiesta del browser: consentire l'accesso agli appunti](/vscode-web/09.png)
+</Collapse>
+
+### Eseguire il programma
+
+<Collapse title="Bottone Run e console in basso">
+#### Avvio con Run
+
+Scrivi `print("Hello world")` nel file e premi il bottone **▶ Run** in alto a destra.
+
+![Editor con print("Hello world"), bottone Run e output Hello world nella console](/vscode-web/11.png)
+
+#### Output nella console
+
+L'output `Hello world` comparirà nella console in basso.
+</Collapse>

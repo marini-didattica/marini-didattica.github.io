@@ -1,0 +1,212 @@
+---
+title: Programmazione dinamica
+track: olimpiadi
+order: 1
+summary: Scomporre i problemi, riusare i sottoproblemi e scambiare memoria per tempo.
+---
+
+## Perché serve la programmazione dinamica
+
+La **programmazione dinamica** (dp) risolve problemi scomponendoli in sottoproblemi più piccoli e riutilizzandone i risultati, evitando di ripetere calcoli già fatti.
+
+- **Idea chiave**: barattare un po' di **memoria** per risparmiare molto **tempo**.
+- La dp **scompone** il problema, **riusa** le soluzioni dei sottoproblemi e le **combina** per ottenere la risposta finale.
+- **Non è un algoritmo**, ma uno schema applicabile a conteggio, ottimizzazione e decisione.
+- Senza dp, la ricorsione ingenua di Fibonacci cresce in modo esponenziale pur avendo pochi valori distinti.
+
+### L'idea chiave
+
+<Collapse title="Barattare memoria per tempo" variant="plain">
+
+#### Il problema delle troppe possibilità
+
+Molti problemi si possono risolvere provando tutte le possibilità. Il guaio è che il numero di possibilità cresce molto in fretta: la **programmazione dinamica** (dp) serve a non ripetere lo stesso lavoro.
+
+> **Idea fondamentale**: barattare un po' di **memoria** per risparmiare molto **tempo**.
+
+#### Le tre mosse della dp
+
+In pratica la dp fa tre cose:
+
+- **scompone** il problema in sottoproblemi più piccoli;
+- **riusa** la soluzione di ogni sottoproblema invece di ricalcolarla;
+- **combina** i risultati per ottenere la risposta finale.
+
+#### Non un algoritmo, ma uno schema
+
+> **Non è un algoritmo** — è un modo di organizzare la soluzione. Lo stesso schema risolve problemi di conteggio, di ottimizzazione (minimo o massimo) e di decisione.
+
+</Collapse>
+
+### La ricorsione ingenua di Fibonacci
+
+<Collapse title="Tante chiamate, pochi valori distinti">
+
+#### Chiamate ripetute e valori distinti
+
+La ricorsione ingenua di Fibonacci ricalcola gli stessi valori un numero enorme di volte.
+
+| $n$ | chiamate ricorsive | valori distinti |
+| --: | -----------------: | --------------: |
+| 10  | 177                | 11              |
+| 20  | 21 891             | 21              |
+| 40  | ~331 000 000       | 41              |
+
+Il numero di chiamate cresce in modo **esponenziale**, mentre i valori da calcolare sono soltanto $n+1$. La dp elimina tutta questa ripetizione: è il passaggio da $O(2^n)$ a $O(n)$.
+
+#### La domanda da farsi
+
+> **La domanda da fare** — «Sto ricalcolando qualcosa che ho già calcolato?» Se la risposta è sì, c'è spazio per la programmazione dinamica.
+
+</Collapse>
+
+## I tre ingredienti della dp
+
+La dp funziona quando il problema ha tutte e tre queste proprietà. Ognuna risponde a una domanda diversa.
+
+- **Sottoproblemi sovrapponibili**: lo stesso sottoproblema ricompare più volte.
+- **Sottostruttura ottimale**: la soluzione ottima si costruisce da soluzioni ottime più piccole.
+- **Memoizzazione**: conserva i risultati per riutilizzarli.
+
+### Sottoproblemi sovrapponibili
+
+<Collapse title="Lo stesso sottoproblema ricalcolato più volte" variant="plain">
+
+#### Che cosa significa sovrapposizione
+
+Un problema ha **sottoproblemi sovrapponibili** quando la ricorsione ingenua calcola più volte lo **stesso** sottoproblema.
+
+I nodi colorati calcolano lo stesso valore: $F_3$ e $F_2$ compaiono già due volte. Per $n=5$: **15 chiamate** per **6 valori distinti**.
+
+#### Sovrapposizione, non divide et impera
+
+> **Sovrapposizione, non divide et impera** — in merge sort i sottoproblemi sono disgiunti: ogni elemento finisce in un solo ramo. Senza sovrapposizione la dp non porta vantaggi.
+
+</Collapse>
+
+### Sottostruttura ottimale
+
+<Collapse title="Dalla griglia di costi alla ricorrenza" variant="plain">
+
+#### Come comporre le soluzioni ottime
+
+Un problema ha **sottostruttura ottimale** quando la soluzione ottima si ottiene combinando soluzioni ottime dei suoi sottoproblemi. Ad esempio, in una griglia di costi vogliamo il costo minimo per raggiungere una cella partendo dall'angolo in alto a sinistra:
+
+$$
+D[i][j] = C[i][j] + \min(D[i-1][j],\; D[i][j-1])
+$$
+
+$C[i][j]$ è il costo della cella, $D[i][j]$ il costo minimo per raggiungerla. Il valore di $D[i][j]$ dipende solo da due soluzioni ottime già calcolate: quella della cella sopra e quella della cella a sinistra.
+
+#### Il punto delicato
+
+> **Attenzione** — la difficoltà sta nel capire **come** combinare le soluzioni che abbiamo già calcolato per sintetizzare quella corrente.
+
+</Collapse>
+
+### I tre ingredienti in sintesi
+
+<Collapse title="Tabella riepilogativa dei tre ingredienti">
+
+| Ingrediente | La domanda a cui risponde |
+| --- | --- |
+| **Sottoproblemi sovrapponibili** | Lo stesso sottoproblema ricompare più volte? |
+| **Sottostruttura ottimale** | La soluzione ottima si costruisce da soluzioni ottime più piccole? |
+| **Memoizzazione** | Come conservo i risultati e li riuso? |
+
+> **In sintesi** — un problema di DP può essere scomposto in sottoproblemi più piccoli, i cui risultati possono essere salvati e riutilizzati per costruire la soluzione globale.
+
+</Collapse>
+
+## Memoizzazione e approcci
+
+La memoizzazione è una **cache**: quando un sottoproblema viene risolto il risultato si salva in una tabella e, incontrandolo di nuovo, si legge invece di ricalcolarlo.
+
+- **Top-down (memoizzazione)**: ricorsione più cache; calcola solo gli stati che servono.
+- **Bottom-up (tabulazione)**: tabella riempita dai casi base, senza ricorsione.
+- Non cambia la ricorrenza, ma **quante volte** la si esegue.
+
+### La cache dei risultati
+
+<Collapse title="Salvare per riusare, non ricalcolare" variant="plain">
+
+La memoizzazione è una **cache**: quando risolvo un sottoproblema scrivo il risultato in una tabella; quando lo incontro di nuovo lo leggo, invece di ricalcolarlo. Non cambia la ricorrenza: cambia **quante volte** la esegui.
+
+</Collapse>
+
+### Fibonacci e costi
+
+<Collapse title="Fibonacci con la memoizzazione">
+
+```cpp
+vector<long long> memo;
+
+long long fib(int n) {
+  if (n <= 1) return n;
+
+  long long &r = memo[n];
+  if (r != -1) return r;   // già risolto
+
+  return r = fib(n - 1) + fib(n - 2);
+}
+
+int main() {
+  int n; cin >> n;
+  memo.assign(n + 1, -1);
+  cout << fib(n) << '\n';
+}
+```
+
+</Collapse>
+
+<Collapse title="Complessità: tempo e memoria">
+
+- Ogni stato viene calcolato **una sola volta**.
+- Tempo: numero di stati × costo per stato. Fibonacci passa da $O(2^n)$ a $O(n)$.
+- Memoria: $O(n)$ per la tabella, più $O(n)$ per la ricorsione.
+
+</Collapse>
+
+### Top-down e bottom-up
+
+<Collapse title="Ricorsione con cache o tabella dal basso" variant="plain">
+
+#### Top-down (memoizzazione)
+
+**Top-down (memoizzazione)** — ricorsione + cache: calcolo solo gli stati che servono.
+
+#### Bottom-up (tabulazione)
+
+**Bottom-up (tabulazione)** — tabella dai casi base, niente ricorsione; per Fibonacci bastano due variabili ($O(1)$ di memoria).
+
+</Collapse>
+
+## Come affrontare un problema
+
+Se sai rispondere a queste tre domande, la ricorrenza è già scritta.
+
+- **Individua subito il sottoproblema** e definisci il caso base.
+- **Chiediti quali opzioni hai** e come usare le soluzioni ai problemi precedenti.
+- **Concentrati sulla sovrapposizione**: quali sottoproblemi già risolti servono per il prossimo?
+
+### Stato, caso base e scelte
+
+<Collapse title="Che cosa rappresenta `dp[...]`" variant="plain">
+
+**Individua subito il sottoproblema.** Chiarisci che cosa rappresenta `dp[...]`, definisci anche il **caso base** e verifica che sia davvero immediato da calcolare.
+
+</Collapse>
+
+<Collapse title="Prendo o non prendo un elemento?" variant="plain">
+
+**Chiediti quali opzioni hai.** Per il sottoproblema *i*-esimo: prendo o non prendo un elemento? Salto o mi muovo? Fissata una scelta, **come uso le soluzioni ai problemi precedenti** per calcolare quella attuale?
+
+</Collapse>
+
+### Sfruttare la sovrapposizione
+
+<Collapse title="Dove sta la sovrapposizione e come usarla" variant="plain">
+
+**Concentrati sulla sovrapposizione.** Dedica la maggior parte delle energie a capire **dove** sta e **come** sfruttarla: quali sottoproblemi ho già risolto e mi servono per calcolare il prossimo?
+
+</Collapse>

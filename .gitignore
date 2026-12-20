@@ -1,6 +1,9 @@
 # build output
 dist/
 
+# generated PDF handouts
+public/pdf/
+
 # generated types
 .astro/
 

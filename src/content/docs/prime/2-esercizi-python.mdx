@@ -1,0 +1,356 @@
+---
+title: Esercizi Python
+track: prime
+order: 2
+summary: Una raccolta di esercizi introduttivi su condizioni, cicli, liste e ricerca, con testo e soluzione.
+---
+
+## Primi esercizi con condizioni e cicli
+
+Esercizi per prendere confidenza con `if`/`elif`/`else`, variabili, `while` e l'accesso agli elementi tramite indice.
+
+### Esercizio 1 — Voto sufficiente o insufficiente
+
+<Collapse title="Testo e soluzione" variant="plain">
+
+Inizializza una variabile intera `voto` e stampa:
+
+- `Sufficiente` se il voto è maggiore o uguale a `6`;
+- `Insufficiente` se il voto è minore di `6`;
+- `Errore` se il voto **non** è nel range consentito `0`–`10`.
+
+| Input | Output |
+| --- | --- |
+| `7` | `Sufficiente` |
+| `4` | `Insufficiente` |
+| `12` | `Errore` |
+
+> **Nota** Controlla prima il caso di errore usando `or`: `voto < 0 or voto > 10`.
+
+**Soluzione**
+
+Controlla prima che il voto sia nel range, poi stampa sufficiente o insufficiente.
+
+```python
+voto = 7
+
+if voto < 0 or voto > 10:
+    print("Errore")
+elif voto >= 6:
+    print("Sufficiente")
+else:
+    print("Insufficiente")
+```
+
+> **Nota** L'`elif` viene controllato solo se il primo `if` è falso: l'ordine dei controlli conta.
+
+</Collapse>
+
+### Esercizio 2 — Primo, ultimo e centrale
+
+<Collapse title="Testo e soluzione" variant="plain">
+
+Data una lista, crea una **nuova lista** che contenga il primo elemento, l'ultimo elemento e l'elemento centrale della lista di partenza. Stampa la nuova lista.
+
+| Input | Output |
+| --- | --- |
+| `[10, 20, 30, 40, 50]` | `[10, 50, 30]` |
+
+> **Nota** L'ultimo indice è `len(lista) - 1`, l'indice centrale è `len(lista) // 2`.
+
+**Soluzione**
+
+Calcola l'indice centrale e costruisce la nuova lista con primo, ultimo e centrale.
+
+```python
+lista = [10, 20, 30, 40, 50]
+
+centrale = len(lista) // 2
+
+nuova_lista = []
+nuova_lista.append(lista[0])
+nuova_lista.append(lista[len(lista) - 1])
+nuova_lista.append(lista[centrale])
+
+print(nuova_lista)
+```
+
+</Collapse>
+
+### Esercizio 3 — Conta da `0` a `n - 1`
+
+<Collapse title="Testo e soluzione" variant="plain">
+
+Dato un intero `n`, stampa i numeri da `0` a `n - 1`, uno per riga. Usa **solo** un ciclo `while`.
+
+| Input | Output |
+| --- | --- |
+| `5` | `0`, `1`, `2`, `3`, `4` (uno per riga) |
+
+> **Nota** Non dimenticare `i = i + 1`, altrimenti il ciclo non termina mai.
+
+**Soluzione**
+
+Un contatore parte da 0 e stampa finché non raggiunge `n`.
+
+```python
+n = 5
+
+i = 0
+while i < n:
+    print(i)
+    i = i + 1
+```
+
+</Collapse>
+
+### Esercizio 4 — Conta da `n - 1` a `0`
+
+<Collapse title="Testo e soluzione" variant="plain">
+
+Dato un intero `n`, stampa i numeri da `n - 1` a `0`, uno per riga. Usa **solo** un ciclo `while`.
+
+| Input | Output |
+| --- | --- |
+| `5` | `4`, `3`, `2`, `1`, `0` (uno per riga) |
+
+> **Nota** Parti da `n - 1` e continua finché `i >= 0`, decrementando `i`.
+
+**Soluzione**
+
+Un contatore parte da `n - 1` e decrementa finché non arriva a 0.
+
+```python
+n = 5
+
+i = n - 1
+while i >= 0:
+    print(i)
+    i = i - 1
+```
+
+</Collapse>
+
+## Scorrere e cercare in una lista
+
+Esercizi su scansione con indice, ciclo `while`, ricerca con flag e conteggio delle occorrenze.
+
+### Esercizio 5 — Una lista, un elemento per riga
+
+<Collapse title="Testo e soluzione" variant="plain">
+
+Data una lista con un numero arbitrario di elementi, stampala mettendo ogni elemento su una riga diversa.
+
+| Input | Output |
+| --- | --- |
+| `[2, 4, 6, 8, 10]` | `2`, `4`, `6`, `8`, `10` (uno per riga) |
+
+> **Nota** Usa `len(lista)` e accedi con l'indice `lista[i]`.
+
+**Soluzione**
+
+Scorre la lista con l'indice `i` e stampa un elemento per riga.
+
+```python
+lista = [2, 4, 6, 8, 10]
+
+i = 0
+while i < len(lista):
+    print(lista[i])
+    i = i + 1
+```
+
+</Collapse>
+
+### Esercizio 6 — Lista al contrario
+
+<Collapse title="Testo e soluzione" variant="plain">
+
+Data una lista di interi, stampala in ordine invertito, dall'ultimo elemento al primo.
+
+| Input | Output |
+| --- | --- |
+| `[1, 2, 3, 4, 5]` | `5`, `4`, `3`, `2`, `1` (uno per riga) |
+
+> **Nota** Parti dall'ultimo indice `len(lista) - 1` e vai a ritroso fino a `0`.
+
+**Soluzione**
+
+Parte dall'ultimo indice e scorre la lista a ritroso fino al primo elemento.
+
+```python
+lista = [1, 2, 3, 4, 5]
+
+i = len(lista) - 1
+while i >= 0:
+    print(lista[i])
+    i = i - 1
+```
+
+</Collapse>
+
+### Esercizio 7 — Cerca un numero
+
+<Collapse title="Testo e soluzione" variant="plain">
+
+Data una lista di interi e un numero `x`, cerca `x` nella lista. Se è presente almeno una volta stampa `{x} è contenuto nella lista`, altrimenti stampa `{x} non è contenuto nella lista`.
+
+| Input | Output |
+| --- | --- |
+| `[4, 8, 15, 16]` e `x = 15` | `15 è contenuto nella lista` |
+| `[1, 2, 3]` e `x = 7` | `7 non è contenuto nella lista` |
+
+> **Nota** Senza usare l'operatore `in`. Usa una variabile booleana `trovato`.
+
+**Soluzione**
+
+Scorre la lista e imposta `trovato` a `True` se incontra `x`.
+
+```python
+lista = [4, 8, 15, 16]
+x = 15
+
+trovato = False
+i = 0
+while i < len(lista):
+    if lista[i] == x:
+        trovato = True
+    i = i + 1
+
+if trovato == True:
+    print(x, "è contenuto nella lista")
+else:
+    print(x, "non è contenuto nella lista")
+```
+
+</Collapse>
+
+### Esercizio 8 — Conta le occorrenze
+
+<Collapse title="Testo e soluzione" variant="plain">
+
+Data una lista di interi e un numero `x`, conta quante volte `x` compare nella lista e stampa il risultato.
+
+| Input | Output |
+| --- | --- |
+| `[5, 10, 15, 10, 20, 10]` e `x = 10` | `3` |
+
+> **Nota** Senza usare `.count()`. Incrementa un contatore quando l'elemento è uguale a `x`.
+
+**Soluzione**
+
+Scorre la lista e incrementa `conta` ogni volta che trova `x`.
+
+```python
+lista = [5, 10, 15, 10, 20, 10]
+x = 10
+
+conta = 0
+i = 0
+while i < len(lista):
+    if lista[i] == x:
+        conta = conta + 1
+    i = i + 1
+print(conta)
+```
+
+</Collapse>
+
+## Massimi, crescenza e conteggi
+
+Esercizi su valore massimo, verifica di una lista crescente e conteggio condizionale.
+
+### Esercizio 9 — Il valore massimo
+
+<Collapse title="Testo e soluzione" variant="plain">
+
+Data una lista di interi, calcola e stampa il valore massimo presente nella lista.
+
+| Input | Output |
+| --- | --- |
+| `[3, 7, 2, 9, 5]` | `9` |
+
+> **Nota** Senza usare `max()`. Parti dal primo elemento e aggiorna il massimo quando ne trovi uno più grande.
+
+**Soluzione**
+
+Parte dal primo elemento e aggiorna `massimo` quando ne trova uno più grande.
+
+```python
+lista = [3, 7, 2, 9, 5]
+
+massimo = lista[0]
+i = 0
+while i < len(lista):
+    if lista[i] > massimo:
+        massimo = lista[i]
+    i = i + 1
+print(massimo)
+```
+
+</Collapse>
+
+### Esercizio 10 — La lista è crescente?
+
+<Collapse title="Testo e soluzione" variant="plain">
+
+Data una lista di interi, stampa `la lista è crescente` se ogni elemento è **maggiore o uguale** al precedente, altrimenti stampa `la lista non è crescente`.
+
+| Input | Output |
+| --- | --- |
+| `[1, 3, 5, 7]` | `la lista è crescente` |
+| `[1, 3, 2, 7]` | `la lista non è crescente` |
+
+> **Nota** Confronta ogni elemento `lista[i]` con il precedente `lista[i - 1]`: parti da `i = 1`.
+
+**Soluzione**
+
+Confronta ogni elemento col precedente: `crescente` diventa `False` al primo calo.
+
+```python
+lista = [1, 3, 5, 7]
+
+crescente = True
+i = 1
+while i < len(lista):
+    if lista[i] < lista[i - 1]:
+        crescente = False
+    i = i + 1
+
+if crescente == True:
+    print("la lista è crescente")
+else:
+    print("la lista non è crescente")
+```
+
+</Collapse>
+
+### Esercizio 11 — Conta i numeri pari
+
+<Collapse title="Testo e soluzione" variant="plain">
+
+Data una lista di interi, conta quanti valori pari contiene e stampa il risultato.
+
+| Input | Output |
+| --- | --- |
+| `[1, 2, 3, 4, 5, 6]` | `3` |
+
+> **Nota** Un numero è pari quando `lista[i] % 2 == 0`.
+
+**Soluzione**
+
+Scorre la lista e incrementa `conta` per ogni elemento pari.
+
+```python
+lista = [1, 2, 3, 4, 5, 6]
+
+conta = 0
+i = 0
+while i < len(lista):
+    if lista[i] % 2 == 0:
+        conta = conta + 1
+    i = i + 1
+print(conta)
+```
+
+</Collapse>

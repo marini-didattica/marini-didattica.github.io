@@ -4,8 +4,10 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "vite --host",
-    "build": "tsc --noEmit && vite build",
+    "content:build": "node scripts/build-content.mjs && node scripts/build-maps.mjs",
+    "pdf:build": "node scripts/build-pdfs.mjs",
+    "dev": "node scripts/build-content.mjs && node scripts/build-maps.mjs && node scripts/build-pdfs.mjs && vite --host",
+    "build": "node scripts/build-content.mjs && node scripts/build-maps.mjs && node scripts/build-pdfs.mjs && tsc --noEmit && vite build",
     "preview": "vite preview --host"
   },
   "dependencies": {
@@ -13,7 +15,20 @@
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
     "@fontsource-variable/sora": "^5.3.1",
     "@fontsource/atkinson-hyperlegible": "^5.3.1",
-    "@fontsource/opendyslexic": "^5.3.1"
+    "@fontsource/opendyslexic": "^5.3.1",
+    "github-slugger": "^2.0.0",
+    "highlight.js": "^11.11.1",
+    "katex": "^0.19.1",
+    "mdast-util-to-string": "^4.0.0",
+    "rehype-katex": "^7.0.1",
+    "rehype-stringify": "^10.0.1",
+    "remark-gfm": "^4.0.1",
+    "remark-math": "^6.0.0",
+    "remark-mdx": "^3.1.0",
+    "remark-parse": "^11.0.0",
+    "remark-rehype": "^11.1.2",
+    "unified": "^11.0.5",
+    "yaml": "^2.8.1"
   },
   "devDependencies": {
     "typescript": "^5.7.2",

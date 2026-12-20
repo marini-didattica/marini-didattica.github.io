@@ -1,0 +1,1531 @@
+---
+title: Ripasso Python
+track: seconde
+order: 1
+summary: "Variabili, operatori, if/else, cicli, stringhe e liste: il ripasso dei fondamenti di Python."
+---
+
+## Variabili e tipi
+
+Una **variabile** è un nome che riferisce a un valore: una "scatola" in memoria a cui diamo un'etichetta per riutilizzarne il contenuto. Il **tipo** del valore determina cosa il programma può farci.
+
+- Il **nome** identifica la variabile, il **valore** è il dato memorizzato e può cambiare durante l'esecuzione.
+- **Inizializzazione** e **assegnamento** sembrano uguali, ma la prima crea la variabile, il secondo la aggiorna.
+- Una variabile deve essere inizializzata prima di essere usata, altrimenti Python segnala un `NameError`.
+
+### Concetti di base
+
+<Collapse title="Che cos'è una variabile e quali tipi esistono" variant="plain">
+
+#### Esempi di variabili
+
+Ad esempio:
+
+```python
+my_string = "Hello world"       # Crea una variabile di tipo 'str' chiamata my_string
+my_int = 2                      # Crea una variabile di tipo 'int' chiamata my_int
+my_float = 2.2                  # Crea una variabile di tipo 'float' chiamata my_float
+```
+
+#### I tipi di Python
+
+| Tipo    | Esempio          | Cosa rappresenta      |
+| ------- | ---------------- | --------------------- |
+| `int`   | `42`             | Numeri interi         |
+| `float` | `3.14`           | Numeri con la virgola |
+| `str`   | `"ciao"`         | Testo                 |
+| `bool`  | `True` / `False` | Valori di verità      |
+| `None`  | `None`           | Assenza di valore     |
+
+</Collapse>
+
+### Inizializzazione, assegnamento ed esempi
+
+<Collapse title="Inizializzazione o assegnamento?" variant="plain">
+
+**Inizializzazione** ed **assegnamento** possono sembrare la stessa operazione, ma non è proprio così:
+
+```python
+x = 2       # Inizializzazione; il programma incontra per la prima volta la variabile x, per questo la inizializza
+print(x)
+x = 13      # Assegnamento; il programma incontra per la seconda volta la variabile x, per questo la aggiorna
+print(x)
+```
+
+> **N.B.** Una variabile deve essere inizializzata prima di essere utilizzata, altrimenti ci sarà un errore!
+
+#### Errore: variabile non inizializzata
+
+```python
+print(x)    # NameError: x non è ancora definita
+x = 2       # la variabile viene creata solo qui
+```
+
+#### Cosa succede in memoria
+
+Prendiamo ad esempio `my_var = 42`: l'inizializzazione avviene solo la **prima** volta che si incontra una variabile, e l'istruzione si comporta in modo diverso a seconda che sia un'inizializzazione o un assegnamento.
+
+**Inizializzazione:** cerco posto per la variabile in memoria, lo etichetto con `my_var` e ci inserisco il valore specificato.
+
+**Assegnamento:** cerco la memoria etichettata da `my_var`, e una volta trovata l'**etichetta** ci inserisco il valore specificato.
+
+</Collapse>
+
+<Collapse title="Esempi con testo, numeri e calcolo">
+
+#### Testo e numeri
+
+```python
+nome = "Ada"
+eta = 36
+print(f"Ciao {nome}, hai {eta} anni.")
+```
+
+`Output:`
+
+```python
+"Ciao Ada, hai 36 anni."
+```
+
+#### Calcolo
+
+```python
+prezzo = 19.99
+quantita = 3
+totale = prezzo * quantita
+print(f"Totale: {totale}")
+```
+
+`Output:`
+
+```python
+"Totale: 59.97"
+```
+
+</Collapse>
+
+## Operatori ed espressioni
+
+Un **operatore** è un simbolo che combina uno o più valori (**operandi**) per produrre un nuovo valore; l'insieme viene chiamato **espressione** e viene valutato.
+
+- **Aritmetici** sui numeri, **di confronto** per produrre `True`/`False`, **logici** per combinare condizioni.
+- Lo stesso simbolo può comportarsi diversamente in base al tipo: `+` somma i numeri ma concatena le stringhe.
+- Fai attenzione a `/` (restituisce sempre un `float`), a `//` e `%` con i numeri negativi e alla precedenza tra operatori.
+
+### Numeri ed espressioni
+
+<Collapse title="Operatori aritmetici: tabella e casi limite" variant="plain">
+
+#### Gli operatori aritmetici
+
+| Operatore | Nome             | Esempio  | Risultato             |
+| --------- | ---------------- | -------- | --------------------- |
+| `+`       | Addizione        | `7 + 3`  | `10`                  |
+| `-`       | Sottrazione      | `7 - 3`  | `4`                   |
+| `*`       | Moltiplicazione  | `7 * 3`  | `21`                  |
+| `/`       | Divisione        | `7 / 3`  | `2.3333333333333335`  |
+| `//`      | Divisione intera | `7 // 3` | `2`                   |
+| `%`       | Modulo (resto)   | `7 % 3`  | `1`                   |
+| `**`      | Potenza          | `2 ** 3` | `8`                   |
+
+> **N.B.** `/` restituisce **sempre** un `float`, anche quando la divisione è esatta: `10 / 2` vale `5.0`, non `5`.
+
+#### Casi particolari: negativi, floor e modulo
+
+```python
+print(10 / 2)     # 5.0   -> la divisione dà sempre un float
+print(7 // 2)     # 3     -> // tiene solo la parte intera
+print(-7 // 2)    # -4    -> arrotonda verso il basso, NON verso lo zero!
+print(7 % 3)      # 1
+print(-7 % 2)     # 1     -> il segno del resto segue il divisore
+print(7 % -2)     # -1
+print(7.5 // 2)   # 3.0   -> funziona anche con i float
+print(2 ** -1)    # 0.5   -> esponente negativo = frazione
+```
+
+- `//` è la **divisione intera** (floor): arrotonda verso $-\infty$, per questo `-7 // 2` è `-4` e non `-3`.
+- `%` si può calcolare come `a - (a // b) * b`: infatti `-7 - (-4) * 2 = 1`.
+- Il modulo è utilissimo: `n % 2 == 0` dice se `n` è **pari**, e `n % 10` prende l'**ultima cifra**.
+
+</Collapse>
+
+<Collapse title="Float e stringhe nell'aritmetica">
+
+#### Precisione dei float
+
+```python
+print(0.1 + 0.2)         # 0.30000000000000004  -> i float non sono esatti!
+print(0.1 + 0.2 == 0.3)  # False
+```
+
+> **N.B.** I numeri con la virgola sono memorizzati in binario con un'approssimazione: per confrontarli con uguaglianza conviene usare una tolleranza, non `==`.
+
+#### Stringhe e aritmetica
+
+```python
+print("a" + "b")         # "ab"      -> + concatena le stringhe
+print("ab" * 3)          # "ababab"  -> * ripete la stringa
+print("3" + "4")         # "34"      -> NON è 7!
+# print("3" + 4)         # TypeError: str e int non si mescolano
+```
+
+</Collapse>
+
+### Confronti e logica
+
+<Collapse title="Tavola dei confronti e concatenazioni" variant="plain">
+
+#### Gli operatori di confronto
+
+| Operatore | Significato       | Esempio   | Risultato |
+| --------- | ----------------- | --------- | --------- |
+| `==`      | uguale a          | `5 == 5`  | `True`    |
+| `!=`      | diverso da        | `5 != 5`  | `False`   |
+| `<`       | minore            | `5 < 3`   | `False`   |
+| `>`       | maggiore          | `5 > 3`   | `True`    |
+| `<=`      | minore o uguale   | `5 <= 5`  | `True`    |
+| `>=`      | maggiore o uguale | `5 >= 6`  | `False`   |
+
+Il risultato di un confronto è **sempre** un valore booleano (`True` o `False`).
+
+> **N.B.** Non confondere `=` (assegnamento) con `==` (confronto): `x = 5` mette 5 dentro `x`, `x == 5` chiede se `x` vale 5.
+
+#### Casi meno intuitivi
+
+```python
+print(1 == 1.0)          # True   -> int e float si confrontano per valore
+print("1" == 1)          # False  -> tipi diversi, nessuna conversione automatica
+print(0.1 + 0.2 == 0.3)  # False  -> attenzione ai float!
+
+x = 5
+print(1 < x < 10)        # True   -> confronto concatenato: equivale a 1 < x and x < 10
+print(10 > x > 1)        # True
+
+print("Z" < "a")         # True   -> le stringhe si confrontano per codice ASCII
+print("casa" < "casale") # True   -> una stringa più corta viene "prima"
+```
+
+- I **confronti concatenati** (`a < b < c`) si leggono come in matematica e mettono in `and` i confronti adiacenti.
+- Le stringhe non si confrontano "alfabeticamente" come ci si aspetta: le maiuscole vengono prima delle minuscole.
+
+</Collapse>
+
+<Collapse title="Operatori logici, short-circuit e precedenza">
+
+#### and, or e not
+
+| Operatore | Significato                  | Esempio          | Risultato |
+| --------- | ---------------------------- | ---------------- | --------- |
+| `and`     | vero se **entrambi** veri    | `True and False` | `False`   |
+| `or`      | vero se **almeno uno** vero  | `True or False`  | `True`    |
+| `not`     | nega il valore               | `not True`       | `False`   |
+
+| `a`     | `b`     | `a and b` | `a or b` |
+| ------- | ------- | --------- | -------- |
+| `True`  | `True`  | `True`    | `True`   |
+| `True`  | `False` | `False`   | `True`   |
+| `False` | `True`  | `False`   | `True`   |
+| `False` | `False` | `False`   | `False`  |
+
+#### Valutazione short-circuit
+
+```python
+print(5 or 0)               # 5       -> or restituisce un operando, non True/False
+print(0 or 5)               # 5
+print("ciao" and "mondo")   # "mondo" -> and restituisce l'ultimo se il primo è vero
+print(not 5)                # False   -> not restituisce sempre un bool
+
+# short-circuit: il secondo operando non viene valutato se non serve
+print(False and (1 / 0))    # False   -> nessun errore di divisione
+print(True or (1 / 0))      # True    -> nessun errore di divisione
+
+# precedenza: not > and > or
+print(True or False and False)   # True -> prima (False and False) = False
+```
+
+> **N.B.** `and` e `or` non restituiscono per forza `True`/`False`: restituiscono **uno degli operandi**. È un errore comune scrivere `if x == 1 or 2:` (sempre vero); va scritto `if x == 1 or x == 2:`.
+
+#### Precedenza e parentesi
+
+| Priorità (dalla più alta) | Operatori                       |
+| ------------------------- | ------------------------------- |
+| 1                         | `**`                            |
+| 2                         | `+x`, `-x` (segno)              |
+| 3                         | `*`, `/`, `//`, `%`             |
+| 4                         | `+`, `-`                        |
+| 5                         | `==`, `!=`, `<`, `>`, `<=`, `>=` |
+| 6                         | `not`                           |
+| 7                         | `and`                           |
+| 8                         | `or`                            |
+
+Usa le **parentesi** quando hai dubbi: `(a or b) and c` è più chiaro di `a or b and c`.
+
+```python
+print(2 + 3 * 4)       # 14, non 20
+print((2 + 3) * 4)     # 20
+```
+
+</Collapse>
+
+### Applicare gli operatori
+
+<Collapse title="Quattro esercizi guidati">
+
+#### Pari o dispari
+
+```python
+numero = 7
+if numero % 2 == 0:
+    print("Pari")
+else:
+    print("Dispari")
+```
+
+#### Conversione minuti
+
+```python
+minuti = 137
+ore = minuti // 60      # 2
+resto = minuti % 60     # 17
+print(f"{ore}h {resto}m")
+```
+
+#### Media con controllo
+
+```python
+voto1 = 7
+voto2 = 4
+media = (voto1 + voto2) / 2
+print(f"Media: {media}")
+
+promosso = media >= 6 and voto2 >= 4
+print(f"Promosso: {promosso}")
+```
+
+#### Fascia di età
+
+```python
+eta = 25
+if 18 <= eta <= 65:
+    print("Fascia lavorativa")
+else:
+    print("Fuori fascia")
+```
+
+</Collapse>
+
+## Condizioni e rami if / else
+
+Le istruzioni `if` / `elif` / `else` scelgono **quale blocco** di codice eseguire in base a una **condizione** booleana. Viene eseguito un solo blocco della catena: il primo la cui condizione è vera.
+
+- La **condizione** è un'espressione che vale `True` o `False`, oppure un valore interpretato come *truthy* o *falsy*.
+- `:` e **indentazione** (di norma 4 spazi) sono parte della sintassi: non esistono le graffe `{ }` come in altri linguaggi.
+- `else` è opzionale e non ha condizione; `elif` aggiunge alternative valutate in ordine dall'alto verso il basso.
+
+### Condizioni e sintassi di base
+
+<Collapse title="Perché serve e come si scrive `if`" variant="plain">
+
+#### Il flusso lineare e le condizioni
+
+Finora il programma esegue le istruzioni **dall'alto verso il basso**, una dopo l'altra, sempre tutte. Ma spesso vogliamo eseguire un pezzo di codice **solo se** succede qualcosa:
+
+- se il voto è almeno 6 → promosso, altrimenti bocciato;
+- se la password è giusta → entra, altrimenti mostra un errore.
+
+Una **condizione** è un'espressione che, una volta valutata, vale `True` o `False`.
+
+```python
+voto = 7
+print(voto >= 6)    # True
+print(voto == 10)   # False
+```
+
+Qualsiasi espressione che produce un booleano va bene:
+
+- un **confronto**: `voto >= 6`
+- un **operatore logico**: `voto >= 6 and voto <= 10`
+- un **valore diretto**: `if nome:` → dipende da cosa Python considera "vero" o "falso"
+
+#### Anatomia di un blocco `if`
+
+```python
+if condizione:
+    istruzione_1
+    istruzione_2
+```
+
+Analizziamo pezzo per pezzo — **nulla è opzionale**:
+
+1. `if` è la parola chiave, sempre in minuscolo.
+2. `condizione` è l'espressione da valutare; **non** serve racchiuderla tra parentesi.
+3. `:` i **due punti** chiudono la riga e dicono "qui inizia il blocco".
+4. Le righe seguenti sono **indentate** (di norma 4 spazi): formano il **blocco** eseguito solo se la condizione è `True`.
+
+#### Esempio: dentro e fuori dal blocco
+
+```python
+voto = 7
+if voto >= 6:
+    print("Promosso")   # eseguito solo se voto >= 6
+print("Fine")           # eseguito sempre: non è indentato, è fuori dal blocco
+```
+
+`print("Fine")` **non è indentato**: sta fuori dal blocco, quindi viene eseguito **sempre**.
+
+</Collapse>
+
+### Diramazioni alternative
+
+<Collapse title="if / else, elif e valori truthy" variant="plain">
+
+#### La clausola else
+
+`else` introduce il blocco **alternativo**, eseguito quando la condizione è `False`.
+
+```python
+voto = 4
+if voto >= 6:
+    print("Promosso")
+else:
+    print("Bocciato")
+```
+
+Regole di `else`:
+
+- **non** ha una condizione;
+- deve comunque avere i **due punti** `:`;
+- va scritto alla **stessa indentazione** dell'`if` a cui appartiene;
+- è **opzionale**: se lo ometti e la condizione è falsa, semplicemente non succede nulla.
+
+#### La catena elif
+
+Per più di due alternative si usa `elif` (abbreviazione di *else if*).
+
+```python
+voto = 7
+if voto >= 9:
+    print("Ottimo")
+elif voto >= 7:
+    print("Buono")
+elif voto >= 6:
+    print("Sufficiente")
+else:
+    print("Insufficiente")
+```
+
+- `elif` si può ripetere quante volte si vuole; `else` va per ultimo ed è opzionale;
+- le condizioni sono valutate **in ordine, dall'alto verso il basso**;
+- appena una condizione è `True`, si esegue il suo blocco e **le successive vengono saltate**.
+
+#### Cosa Python considera vero o falso
+
+La condizione non deve essere per forza un confronto. Alcuni valori contano come **falsi** (*falsy*); **tutto il resto** è considerato **vero** (*truthy*).
+
+| Valore falsy | Significato        |
+| ------------ | ------------------ |
+| `False`      | il booleano falso  |
+| `0`, `0.0`   | zero               |
+| `""`         | stringa vuota      |
+| `[]`, `{}`   | collezioni vuote   |
+| `None`       | assenza di valore  |
+
+```python
+nome = ""
+if nome:
+    print(f"Ciao {nome}")
+else:
+    print("Nome mancante")   # -> viene stampato questo
+```
+
+</Collapse>
+
+### Casi avanzati
+
+<Collapse title="If annidati, clausole complesse ed esempi">
+
+#### Annidamento
+
+Un `if` può contenere un altro `if`: si parla di **if annidato** (o innestato).
+
+```python
+utente = "admin"
+password = "1234"
+
+if utente == "admin":
+    if password == "1234":
+        print("Accesso consentito")
+    else:
+        print("Password errata")
+else:
+    print("Utente sconosciuto")
+```
+
+- Il secondo `if` è **dentro** il blocco del primo, quindi è indentato di un livello in più.
+- Ogni livello di annidamento aggiunge **4 spazi**.
+- Il blocco interno viene valutato **solo** se il blocco esterno è stato eseguito (cioè la sua condizione era `True`).
+
+#### Clausole più complesse
+
+Una condizione può combinare più confronti con `and`, `or`, `not` e con i **confronti concatenati**.
+
+```python
+eta = 25
+iscritto = True
+
+if (eta >= 18 and eta <= 65) and iscritto:
+    print("Accesso all'area riservata")
+elif not iscritto:
+    print("Devi prima iscriverti")
+else:
+    print("Fuori fascia d'età")
+```
+
+- Le **parentesi** rendono esplicito e leggibile l'ordine di valutazione.
+- `18 <= eta <= 65` è la forma compatta di `eta >= 18 and eta <= 65`.
+- `not iscritto` funziona da solo: `iscritto` è un booleano, quindi `not` lo nega.
+
+#### Esempio — if annidato
+
+Con if annidati:
+
+```python
+eta = 16
+patente = False
+
+if eta >= 18:
+    if patente:
+        print("Puoi guidare")
+    else:
+        print("Maggiorenne, ma senza patente")
+else:
+    print("Troppo giovane per guidare")
+```
+
+Con `and` / `elif`:
+
+```python
+eta = 16
+patente = False
+
+if eta >= 18 and patente:
+    print("Puoi guidare")
+elif eta >= 18:
+    print("Maggiorenne, ma senza patente")
+else:
+    print("Troppo giovane per guidare")
+```
+
+Le due versioni producono lo **stesso risultato**: gli `and` e gli `elif` spesso sostituiscono un annidamento, rendendo il codice più piatto e leggibile.
+
+#### Esempio — clausola complessa
+
+Un programma che classifica un triangolo in base ai lati:
+
+```python
+a = 3
+b = 3
+c = 5
+
+if a + b > c and a + c > b and b + c > a:
+    if a == b == c:
+        print("Triangolo equilatero")
+    elif a == b or b == c or a == c:
+        print("Triangolo isoscele")
+    else:
+        print("Triangolo scaleno")
+else:
+    print("Non è un triangolo")
+```
+
+- Prima si controlla la **validità** (disuguaglianza triangolare), poi si classifica.
+- `a == b == c` è un confronto concatenato: vero solo se tutti e tre sono uguali.
+- `a == b or b == c or a == c` è vero se **almeno due** lati sono uguali.
+
+</Collapse>
+
+<Collapse title="Errori comuni e riepilogo">
+
+#### Errori comuni
+
+| Errore                    | Codice sbagliato     | Codice corretto  |
+| ------------------------- | -------------------- | ---------------- |
+| confondere `=` con `==`   | `if x = 5:`          | `if x == 5:`     |
+| dimenticare i due punti   | `if x > 5`           | `if x > 5:`      |
+| indentazione incoerente   | 2 spazi poi 4 spazi  | sempre 4 spazi   |
+| `else` con una condizione | `else x > 5:`        | `else:`          |
+| condizione vuota          | `if:`                | `if x:`          |
+| blocco vuoto senza `pass` | `if x:` (niente)     | `if x:` + `pass` |
+
+```python
+if x = 5:      # SyntaxError
+    print(x)
+```
+
+> **N.B.** `=` assegna un valore a una variabile; `==` confronta due valori e produce `True`/`False`.
+
+#### Riepilogo
+
+- `if condizione:` → esegue il blocco indentato solo se la condizione è `True`.
+- `else:` → blocco alternativo, senza condizione.
+- `elif condizione:` → nuove alternative, valutate in ordine.
+- L'**indentazione** definisce i blocchi: è sintassi, non stile.
+- I **due punti** `:` chiudono sempre la riga di `if`, `elif` ed `else`.
+- Le condizioni possono usare confronti, `and`/`or`/`not` e confronti concatenati.
+- Python considera "falsi" `0`, `""`, `[]`, `{}`, `None`, `False`; tutto il resto è vero.
+
+> **N.B.** Un solo blocco viene eseguito: il primo la cui condizione è `True`. Non appena un ramo viene preso, gli altri sono ignorati.
+
+</Collapse>
+
+## Cicli
+
+I cicli ripetono un **blocco** di istruzioni più volte: `for` quando il numero di ripetizioni è noto, `while` finché una condizione resta vera.
+
+- `range(5)` parte da `0` e si ferma **prima** di `5`: il limite finale è **escluso**.
+- Nel `while` serve qualcosa che faccia cambiare la condizione, altrimenti si crea un **ciclo infinito**.
+- L'**indentazione** dice quali istruzioni vengono ripetute; `break` esce dal ciclo, `continue` salta al giro successivo.
+
+### Cicli determinati
+
+<Collapse title="Il ciclo for e le varianti di range()" variant="plain">
+
+#### Ripetere istruzioni con for
+
+Spesso la stessa istruzione va ripetuta molte volte. Invece di copiarla, usiamo un **ciclo** che la ripete per noi.
+
+```python
+print("Ciao")
+print("Ciao")
+print("Ciao")   # e se servissero 100 volte?
+```
+
+Con il ciclo `for`:
+
+```python
+for i in range(5):
+    print(i)      # Output: 0 1 2 3 4
+```
+
+`range(5)` produce i numeri `0, 1, 2, 3, 4`: a ogni giro `i` assume uno di questi valori e il blocco viene eseguito.
+
+#### Inizio, fine e passo
+
+| Scrittura         | Valori prodotti |
+| ----------------- | --------------- |
+| `range(5)`        | `0 1 2 3 4`     |
+| `range(2, 6)`     | `2 3 4 5`       |
+| `range(0, 10, 2)` | `0 2 4 6 8`     |
+| `range(5, 0, -1)` | `5 4 3 2 1`     |
+
+```python
+for i in range(1, 4):
+    print("giro", i)   # giro 1, giro 2, giro 3
+```
+
+`range` può ricevere **inizio**, **fine** (esclusa) e **passo**: se il passo è negativo si conta all'indietro.
+
+</Collapse>
+
+### Cicli condizionali
+
+<Collapse title="Il ciclo while" variant="plain">
+
+#### Esempio guidato
+
+```python
+i = 0
+while i < 5:
+    print(i)      # Output: 0 1 2 3 4
+    i += 1
+```
+
+La condizione è controllata **prima** di ogni giro: quando diventa falsa il ciclo termina.
+
+#### Attenzione al ciclo infinito
+
+> **N.B.** Se la condizione non diventa mai falsa il ciclo non termina: è il **ciclo infinito**. Nel blocco serve sempre qualcosa che faccia cambiare la condizione (qui `i += 1`).
+
+</Collapse>
+
+### Scegliere e controllare i cicli
+
+<Collapse title="for o while? break e continue">
+
+#### Scegliere il ciclo giusto
+
+| Usa `for` quando…                | Usa `while` quando…                      |
+| -------------------------------- | ---------------------------------------- |
+| sai **quante volte** ripetere    | non sai quante volte, dipende da altro   |
+| conti da `0` a `n` con `range()` | ripeti **finché** vale una condizione    |
+| es: stampare i primi 10 numeri   | es: ripetere finché l'utente non indovina |
+
+Spesso lo stesso problema si può risolvere con entrambi: scegli quello che rende più chiaro il codice.
+
+#### Uscire o saltare un giro
+
+```python
+for i in range(1, 10):
+    if i == 5:
+        break        # esce subito dal ciclo
+    print(i)         # 1 2 3 4
+
+for i in range(1, 6):
+    if i % 2 == 0:
+        continue     # salta al giro successivo
+    print(i)         # 1 3 5
+```
+
+- **`break`** interrompe il ciclo e continua con le istruzioni successive.
+- **`continue`** salta il resto del blocco e passa al giro successivo.
+
+> **N.B.** Vanno usati con parsimonia: spesso la stessa cosa si scrive con una condizione più chiara.
+
+</Collapse>
+
+<Collapse title="Quattro esercizi con i cicli e riepilogo">
+
+#### Quattro esercizi con i cicli
+
+**Somma dei primi `n` numeri**
+
+```python
+n = 5
+somma = 0
+for i in range(1, n + 1):
+    somma += i
+print(somma)      # 15
+```
+
+**Tabellina del 3**
+
+```python
+for i in range(1, 11):
+    print(3 * i)
+```
+
+**Conto alla rovescia**
+
+```python
+n = 3
+while n > 0:
+    print(n)
+    n -= 1
+print("Via!")
+```
+
+**Somma finché non supera 10**
+
+```python
+somma = 0
+while somma <= 10:
+    somma += 3
+print(somma)      # 12
+```
+
+#### Riepilogo
+
+- **`for i in range(...)`** → ripete un numero noto di volte.
+- **`range(stop)`**, **`range(start, stop)`**, **`range(start, stop, step)`**: il limite finale è **escluso**.
+- **`while condizione:`** → ripete finché la condizione resta vera.
+- Nel `while` la condizione va **aggiornata** nel blocco, altrimenti ciclo infinito.
+- **`break`** esce dal ciclo, **`continue`** salta al giro successivo.
+
+> **N.B.** Sia `for` che `while` ripetono un blocco **indentato**: l'indentazione è sintassi, non stile.
+
+</Collapse>
+
+## Stringhe
+
+Una **stringa** (`str`) è una sequenza **ordinata** di caratteri, memorizzata in un blocco **contiguo** e accessibile tramite indice.
+
+- `len(s)` dà il numero di caratteri; gli indici partono da `0` e nello slice `[inizio:fine]` la fine è **esclusa**.
+- Le stringhe sono **immutabili**: i metodi non modificano l'originale, ma restituiscono una **nuova** stringa.
+- Operatori utili: `+` concatena, `*` ripete, `in` verifica l'appartenenza, `len()` conta; le f-string inseriscono valori nel testo.
+
+### Struttura e accesso
+
+<Collapse title="Caratteri, indici e slice" variant="plain">
+
+#### Memoria contigua e indici
+
+In memoria i caratteri sono memorizzati in un blocco **contiguo**, uno dopo l'altro, e ognuno ha un **indice**.
+
+```python
+s = "Python"
+#  indice:  0  1  2  3  4  5
+#  valore:  P  y  t  h  o  n
+```
+
+- `len(s)` → numero di caratteri (`6`)
+- Gli indici partono da `0`
+- Le stringhe sono **immutabili**: non si può cambiare un carattere, se ne crea una nuova
+
+> **N.B.** L'essere contigui in memoria è ciò che rende possibile accedere direttamente a un carattere tramite il suo indice.
+
+#### Indici negativi e slice
+
+```python
+s = "Python"
+print(s[0])      # P      -> primo carattere
+print(s[-1])     # n      -> ultimo carattere
+print(s[1:4])    # yth    -> dal 2° al 4° (escluso)
+print(s[:3])     # Pyt    -> dall'inizio
+print(s[3:])     # hon    -> fino alla fine
+```
+
+> **N.B.** Gli indici partono da `0`; nello slice l'estremo **finale è escluso**.
+
+</Collapse>
+
+### Usare le stringhe
+
+<Collapse title="Metodi principali e operazioni utili">
+
+#### I metodi più comuni
+
+| Metodo           | Cosa fa                   | Esempio                       | Risultato            |
+| ---------------- | ------------------------- | ----------------------------- | -------------------- |
+| `.upper()`       | tutto maiuscolo           | `"Ciao".upper()`              | `"CIAO"`             |
+| `.lower()`       | tutto minuscolo           | `"Ciao".lower()`              | `"ciao"`             |
+| `.strip()`       | toglie gli spazi ai bordi | `" ciao ".strip()`            | `"ciao"`             |
+| `.replace(a, b)` | sostituisce `a` con `b`   | `"ciao".replace("c", "m")`    | `"miao"`             |
+| `.split(sep)`    | divide in una lista       | `"a,b,c".split(",")`          | `["a", "b", "c"]`    |
+| `.join(lista)`   | unisce una lista          | `"-".join(["a", "b"])`        | `"a-b"`              |
+| `.find(x)`       | posizione di `x`          | `"ciao".find("a")`            | `2`                  |
+| `.count(x)`      | quante volte compare `x`  | `"banana".count("a")`         | `3`                  |
+
+> **N.B.** Le stringhe sono **immutabili**: i metodi non modificano l'originale, restituiscono una **nuova** stringa.
+
+#### Operazioni e indici
+
+| Operazione     | Esempio          | Risultato        |
+| -------------- | ---------------- | ---------------- |
+| Concatenazione | `"a" + "b"`      | `"ab"`           |
+| Ripetizione    | `"ab" * 2`       | `"abab"`         |
+| Lunghezza      | `len("ciao")`    | `4`              |
+| Appartenenza   | `"a" in "ciao"`  | `True`           |
+| Indice         | `"ciao"[1]`      | `"i"`            |
+| Slice          | `"ciao"[1:3]`    | `"ia"`           |
+| f-string       | `f"Ciao {nome}"` | inserisce `nome` |
+
+</Collapse>
+
+<Collapse title="Esempi con le stringhe e riepilogo">
+
+#### Quattro esercizi con le stringhe
+
+**Pulire e normalizzare**
+
+```python
+testo = "  Ciao Mondo  "
+print(testo.strip())          # "Ciao Mondo"
+print(testo.strip().lower())  # "ciao mondo"
+```
+
+**Contare le vocali**
+
+```python
+parola = "programma"
+vocali = 0
+for i in range(len(parola)):
+    if parola[i] in "aeiou":
+        vocali += 1
+print(vocali)   # 3
+```
+
+**Maiuscole e lunghezza**
+
+```python
+nome = "ada"
+print(nome.upper())   # ADA
+print(len(nome))      # 3
+```
+
+**Contare e sostituire**
+
+```python
+frase = "banana"
+print(frase.count("a"))          # 3
+print(frase.replace("a", "o"))   # bonono
+```
+
+#### Riepilogo
+
+- Una **stringa** è una sequenza **ordinata** di caratteri, memorizzata in modo **contiguo**.
+- È **immutabile**: i metodi restituiscono una **nuova** stringa.
+- Indici da `0`; nello slice `[inizio:fine]` la fine è **esclusa**.
+- Metodi utili: `.upper()`, `.lower()`, `.strip()`, `.replace()`, `.find()`, `.count()`, `.split()`, `.join()`.
+- Operatori: `+` concatena, `*` ripete, `in` verifica l'appartenenza, `len()` conta.
+
+> **N.B.** Per scorrere una stringa si usa l'indice: `for i in range(len(s))` e poi `s[i]`.
+
+</Collapse>
+
+## Liste
+
+Una **lista** (`list`) è una sequenza **ordinata** e **modificabile** di valori, memorizzata in un blocco **contiguo** e accessibile tramite indice.
+
+- `len(v)` dà il numero di elementi; gli indici partono da `0` e nello slice `[inizio:fine]` la fine è **esclusa**.
+- È **mutabile**: si possono cambiare, aggiungere e togliere elementi; i metodi modificano la lista sul posto.
+- Operazioni utili: `+` concatena, `*` ripete, `in` verifica l'appartenenza, `len()` conta; `max()` e `min()` trovano gli estremi.
+
+### Struttura e accesso
+
+<Collapse title="Elementi, indici e slice" variant="plain">
+
+#### Memoria contigua e indici
+
+In memoria gli elementi sono memorizzati in un blocco **contiguo**, uno dopo l'altro, e ognuno ha un **indice**.
+
+```python
+v = [10, 20, 30]
+#  indice:   0   1   2
+#  valore:  10  20  30
+```
+
+- `len(v)` → numero di elementi (`3`)
+- Gli indici partono da `0`
+- È **mutabile**: si possono cambiare, aggiungere e togliere elementi
+
+> **N.B.** L'essere contigui in memoria è ciò che rende possibile accedere direttamente a un elemento tramite il suo indice.
+
+#### Modifica, indici negativi e slice
+
+```python
+v = [10, 20, 30, 40]
+print(v[0])      # 10       -> primo elemento
+print(v[-1])     # 40       -> ultimo elemento
+print(v[1:3])    # [20, 30] -> dal 2° al 3° (escluso)
+print(v[:2])     # [10, 20] -> dall'inizio
+print(v[2:])     # [30, 40] -> fino alla fine
+v[0] = 99        # modifica il primo elemento
+```
+
+> **N.B.** Gli indici partono da `0`; nello slice l'estremo **finale è escluso**.
+
+</Collapse>
+
+### Usare le liste
+
+<Collapse title="Metodi principali e operazioni utili">
+
+#### I metodi più comuni
+
+| Metodo          | Cosa fa                              | Esempio          |
+| --------------- | ------------------------------------ | ---------------- |
+| `.append(x)`    | aggiunge `x` in fondo                | `v.append(4)`    |
+| `.insert(i, x)` | inserisce `x` in posizione `i`       | `v.insert(0, 9)` |
+| `.remove(x)`    | rimuove la prima occorrenza di `x`   | `v.remove(20)`   |
+| `.pop(i)`       | rimuove e restituisce l'elemento `i` | `v.pop()`        |
+| `.sort()`       | ordina la lista sul posto            | `v.sort()`       |
+| `.reverse()`    | inverte l'ordine                     | `v.reverse()`    |
+| `.index(x)`     | posizione di `x`                     | `v.index(30)`    |
+| `.count(x)`     | quante volte compare `x`             | `v.count(10)`    |
+
+> **N.B.** Questi metodi **modificano** la lista originale (la lista è mutabile).
+
+#### Operazioni e modifica
+
+| Operazione     | Esempio             | Risultato        |
+| -------------- | ------------------- | ---------------- |
+| Concatenazione | `[1, 2] + [3]`      | `[1, 2, 3]`      |
+| Ripetizione    | `[0] * 3`           | `[0, 0, 0]`      |
+| Lunghezza      | `len([1, 2, 3])`    | `3`              |
+| Appartenenza   | `2 in [1, 2, 3]`    | `True`           |
+| Indice         | `v[0]`              | primo elemento   |
+| Slice          | `v[1:3]`            | dal 2° al 3°     |
+| Modifica       | `v[0] = 9`          | cambia il primo  |
+
+</Collapse>
+
+<Collapse title="Esempi con le liste e riepilogo">
+
+#### Quattro esercizi con le liste
+
+**Media dei voti**
+
+```python
+voti = [7, 4, 9, 6]
+somma = 0
+for i in range(len(voti)):
+    somma += voti[i]
+print(somma / len(voti))   # 6.5
+```
+
+**Massimo e minimo**
+
+```python
+numeri = [3, 8, 1, 6]
+print(max(numeri))   # 8
+print(min(numeri))   # 1
+```
+
+**Modificare una lista**
+
+```python
+coda = ["Anna", "Luca"]
+coda.append("Sara")
+coda.pop(0)
+print(coda)   # ['Luca', 'Sara']
+```
+
+**Ordinare e invertire**
+
+```python
+numeri = [3, 8, 1, 6]
+numeri.sort()
+print(numeri)      # [1, 3, 6, 8]
+numeri.reverse()
+print(numeri)      # [8, 6, 3, 1]
+```
+
+#### Riepilogo
+
+- Una **lista** è una sequenza **ordinata** e **mutabile**, memorizzata in modo **contiguo**.
+- Indici da `0`; nello slice `[inizio:fine]` la fine è **esclusa**.
+- I metodi **modificano** la lista sul posto: `.append()`, `.insert()`, `.remove()`, `.pop()`, `.sort()`, `.reverse()`.
+- Operatori: `+` concatena, `*` ripete, `in` verifica l'appartenenza, `len()` conta.
+
+> **N.B.** Per scorrere una lista si usa l'indice: `for i in range(len(v))` e poi `v[i]`.
+
+</Collapse>
+
+## Esercizi
+
+Una raccolta di esercizi per consolidare liste, cicli, condizioni e accumuli. Le consegne evitano apposta scorciatoie come `sum()`, `max()`, `.count()`, `.index()` e l'operatore `in`: l'obiettivo è costruire la logica passo dopo passo.
+
+> **Regole di sintassi** Scrivi `i = i + 1` invece di `i += 1`; usa solo cicli `for i in range(...)` o `while`; accedi agli elementi della lista tramite indice `lista[i]`.
+
+### Categoria 1 — Facile
+
+<Collapse title="Esercizio 1 — Stampa base con il for" variant="plain">
+
+Data una lista, stampa ogni numero su una riga diversa usando un ciclo `for` con `range`.
+
+| Input | Output |
+| --- | --- |
+| `[2, 4, 6, 8, 10]` | `2`, `4`, `6`, `8`, `10` (uno per riga) |
+
+> **Nota** Usa `range(len(lista))` e accedi con l'indice `lista[i]`.
+
+**Soluzione**
+
+```python
+lista = [2, 4, 6, 8, 10]
+
+for i in range(len(lista)):
+    print(lista[i])
+```
+
+</Collapse>
+
+<Collapse title="Esercizio 2 — Stampa base con il while" variant="plain">
+
+Fai la stessa cosa dell'esercizio 1, ma usa un ciclo `while`.
+
+| Input | Output |
+| --- | --- |
+| `[2, 4, 6, 8, 10]` | `2`, `4`, `6`, `8`, `10` (uno per riga) |
+
+> **Nota** Non dimenticare `i = i + 1`, altrimenti il ciclo non termina mai.
+
+**Soluzione**
+
+```python
+lista = [2, 4, 6, 8, 10]
+
+i = 0
+while i < len(lista):
+    print(lista[i])
+    i = i + 1
+```
+
+</Collapse>
+
+<Collapse title="Esercizio 3 — Solo i numeri positivi" variant="plain">
+
+Data una lista con numeri positivi e negativi, stampa solo i numeri maggiori di zero.
+
+| Input | Output |
+| --- | --- |
+| `[5, -2, 8, -1, 3]` | `5`, `8`, `3` |
+
+> **Nota** Un numero è positivo quando `lista[i] > 0`.
+
+**Soluzione**
+
+```python
+lista = [5, -2, 8, -1, 3]
+
+for i in range(len(lista)):
+    if lista[i] > 0:
+        print(lista[i])
+```
+
+</Collapse>
+
+<Collapse title="Esercizio 4 — Posizioni pari" variant="plain">
+
+Stampa solo gli elementi che si trovano in una posizione (indice) pari: 0, 2, 4, ...
+
+| Input | Output |
+| --- | --- |
+| `[10, 20, 30, 40, 50]` | `10`, `30`, `50` |
+
+> **Nota** L'indice è pari quando `i % 2 == 0`.
+
+**Soluzione**
+
+```python
+lista = [10, 20, 30, 40, 50]
+
+for i in range(len(lista)):
+    if i % 2 == 0:
+        print(lista[i])
+```
+
+</Collapse>
+
+<Collapse title="Esercizio 5 — Conto alla rovescia" variant="plain">
+
+Stampa gli elementi al contrario, dall'ultimo al primo, usando un `while`.
+
+| Input | Output |
+| --- | --- |
+| `[1, 2, 3, 4, 5]` | `5`, `4`, `3`, `2`, `1` |
+
+> **Nota** L'ultimo indice è `len(lista) - 1`.
+
+**Soluzione**
+
+```python
+lista = [1, 2, 3, 4, 5]
+
+i = len(lista) - 1
+while i >= 0:
+    print(lista[i])
+    i = i - 1
+```
+
+</Collapse>
+
+### Categoria 2 — Media
+
+<Collapse title="Esercizio 6 — La somma" variant="plain">
+
+Data una lista di numeri, calcola e stampa la somma di tutti gli elementi.
+
+| Input | Output |
+| --- | --- |
+| `[10, 20, 30]` | `60` |
+
+> **Nota** Senza usare `sum()`. Accumula in una variabile creata prima del ciclo.
+
+**Soluzione**
+
+```python
+lista = [10, 20, 30]
+
+somma = 0
+for i in range(len(lista)):
+    somma = somma + lista[i]
+print(somma)
+```
+
+</Collapse>
+
+<Collapse title="Esercizio 7 — Il contatore" variant="plain">
+
+Conta quante volte compare il numero `10` nella lista e stampa il risultato.
+
+| Input | Output |
+| --- | --- |
+| `[5, 10, 15, 10, 20, 10]` | `3` |
+
+> **Nota** Senza usare `.count()`. Incrementa un contatore quando l'elemento è `10`.
+
+**Soluzione**
+
+```python
+lista = [5, 10, 15, 10, 20, 10]
+
+conta = 0
+for i in range(len(lista)):
+    if lista[i] == 10:
+        conta = conta + 1
+print(conta)
+```
+
+</Collapse>
+
+<Collapse title="Esercizio 8 — Il numero più grande" variant="plain">
+
+Trova e stampa il numero più grande presente nella lista.
+
+| Input | Output |
+| --- | --- |
+| `[3, 7, 2, 9, 5]` | `9` |
+
+> **Nota** Senza usare `max()`. Parti dal primo elemento e aggiorna il massimo quando ne trovi uno più grande.
+
+**Soluzione**
+
+```python
+lista = [3, 7, 2, 9, 5]
+
+massimo = lista[0]
+for i in range(len(lista)):
+    if lista[i] > massimo:
+        massimo = lista[i]
+print(massimo)
+```
+
+</Collapse>
+
+<Collapse title="Esercizio 9 — Il doppio (nuova lista)" variant="plain">
+
+Crea una nuova lista vuota e inserisci il doppio di ogni elemento della lista di partenza.
+
+| Input | Output |
+| --- | --- |
+| `[1, 2, 3, 4]` | `[2, 4, 6, 8]` |
+
+> **Nota** Usa `.append()` per aggiungere i valori alla nuova lista.
+
+**Soluzione**
+
+```python
+lista = [1, 2, 3, 4]
+nuova_lista = []
+
+for i in range(len(lista)):
+    nuova_lista.append(lista[i] * 2)
+print(nuova_lista)
+```
+
+</Collapse>
+
+<Collapse title="Esercizio 10 — Somma tra due liste" variant="plain">
+
+Date due liste della stessa lunghezza, crea una terza lista con la somma, posizione per posizione.
+
+| Input | Output |
+| --- | --- |
+| `[1, 2, 3]` e `[10, 20, 30]` | `[11, 22, 33]` |
+
+> **Nota** Usa lo stesso indice `i` per leggere entrambe le liste.
+
+**Soluzione**
+
+```python
+lista_A = [1, 2, 3]
+lista_B = [10, 20, 30]
+lista_somma = []
+
+for i in range(len(lista_A)):
+    lista_somma.append(lista_A[i] + lista_B[i])
+print(lista_somma)
+```
+
+</Collapse>
+
+### Categoria 3 — Difficile
+
+<Collapse title="Esercizio 11 — Sostituzione" variant="plain">
+
+Se un elemento è negativo, trasformalo in `0`. Alla fine stampa la lista modificata.
+
+| Input | Output |
+| --- | --- |
+| `[5, -2, 8, -1, 3]` | `[5, 0, 8, 0, 3]` |
+
+> **Nota** Puoi modificare direttamente l'elemento: `lista[i] = 0`.
+
+**Soluzione**
+
+```python
+lista = [5, -2, 8, -1, 3]
+
+for i in range(len(lista)):
+    if lista[i] < 0:
+        lista[i] = 0
+print(lista)
+```
+
+</Collapse>
+
+<Collapse title="Esercizio 12 — Ricerca con stop anticipato" variant="plain">
+
+Controlla se il numero `15` è presente nella lista. Usa un `while` con una variabile booleana `trovato`: appena trovi il numero, il ciclo deve fermarsi.
+
+| Input | Output |
+| --- | --- |
+| `[4, 8, 15, 16, 23, 42]` | `Trovato: True` |
+| `[1, 2, 3]` | `Trovato: False` |
+
+> **Nota** Senza usare `in`. Nella condizione del `while` combina due controlli con `and`.
+
+**Soluzione**
+
+```python
+lista = [4, 8, 15, 16, 23, 42]
+cercato = 15
+
+trovato = False
+i = 0
+while i < len(lista) and trovato == False:
+    if lista[i] == cercato:
+        trovato = True
+    i = i + 1
+
+print("Trovato:", trovato)
+```
+
+Appena `trovato` diventa `True`, la condizione `trovato == False` è falsa e il `while` si ferma: gli elementi successivi non vengono più controllati. È più efficiente di un `for`, che scorrerebbe tutta la lista anche dopo aver trovato il numero.
+
+</Collapse>
+
+<Collapse title="Esercizio 13 — Trova la posizione" variant="plain">
+
+Trova l'indice della prima occorrenza del numero `20`. Se non c'è, stampa `-1`.
+
+| Input | Output |
+| --- | --- |
+| `[10, 30, 20, 50, 20]` | `2` |
+| `[1, 2, 3]` | `-1` |
+
+> **Nota** Senza usare `.index()`. Parti da `-1` e aggiornalo solo alla prima occorrenza.
+
+**Soluzione**
+
+```python
+lista = [10, 30, 20, 50, 20]
+cercato = 20
+
+indice_trovato = -1
+i = 0
+while i < len(lista) and indice_trovato == -1:
+    if lista[i] == cercato:
+        indice_trovato = i
+    i = i + 1
+
+print(indice_trovato)
+```
+
+</Collapse>
+
+<Collapse title="Esercizio 14 — Verifica «tutti pari»" variant="plain">
+
+Verifica se tutti i numeri della lista sono pari. Se almeno uno è dispari, il risultato è falso.
+
+| Input | Output |
+| --- | --- |
+| `[2, 4, 6, 8, 10]` | `La lista contiene solo numeri pari` |
+| `[2, 4, 5]` | `C'è almeno un numero dispari` |
+
+> **Nota** Parti da `tutti_pari = True` e portalo a `False` quando trovi un dispari.
+
+**Soluzione**
+
+```python
+lista = [2, 4, 6, 8, 10]
+
+tutti_pari = True
+for i in range(len(lista)):
+    if lista[i] % 2 != 0:  # se trovo un dispari...
+        tutti_pari = False
+
+if tutti_pari == True:
+    print("La lista contiene solo numeri pari")
+else:
+    print("C'è almeno un numero dispari")
+```
+
+</Collapse>
+
+<Collapse title="Esercizio 15 — Merge di due liste ordinate" variant="plain">
+
+Date due liste ordinate in modo crescente, crea una terza lista che le unisca mantenendo l'ordine. Ogni elemento può essere letto una sola volta.
+
+| Input | Output |
+| --- | --- |
+| `[1, 3, 5]` e `[2, 4, 6]` | `[1, 2, 3, 4, 5, 6]` |
+
+> **Nota** Usa due indici, uno per lista: a ogni passo copia il minore e avanza solo quell'indice.
+
+**Soluzione**
+
+```python
+lista_A = [1, 3, 5]
+lista_B = [2, 4, 6]
+unita = []
+
+i = 0
+j = 0
+while i < len(lista_A) and j < len(lista_B):
+    if lista_A[i] <= lista_B[j]:
+        unita.append(lista_A[i])
+        i = i + 1
+    else:
+        unita.append(lista_B[j])
+        j = j + 1
+while i < len(lista_A):
+    unita.append(lista_A[i])
+    i = i + 1
+while j < len(lista_B):
+    unita.append(lista_B[j])
+    j = j + 1
+print(unita)
+```
+
+</Collapse>
+
+<Collapse title="Esercizio 16 — Ordinamento crescente/decrescente" variant="plain">
+
+Data una lista, ordinala in modo crescente senza usare `.sort()`. Poi adatta il codice per l'ordine decrescente.
+
+| Input | Output |
+| --- | --- |
+| `[5, 3, 8, 1, 9]` | `[1, 3, 5, 8, 9]` |
+
+> **Nota** Confronta le coppie di elementi vicini e scambiali quando sono fuori ordine.
+
+**Soluzione**
+
+```python
+lista = [5, 3, 8, 1, 9]
+
+for i in range(len(lista)):
+    for j in range(len(lista) - 1):
+        if lista[j] > lista[j + 1]:
+            temp = lista[j]
+            lista[j] = lista[j + 1]
+            lista[j + 1] = temp
+
+print(lista)   # [1, 3, 5, 8, 9]
+```
+
+Per l'ordine decrescente basta invertire il confronto: `if lista[j] < lista[j + 1]:`.
+
+</Collapse>
+
+<Collapse title="Esercizio 17 — La lista è crescente?" variant="plain">
+
+Data una lista, stampa se è interamente crescente oppure no. Consideriamo crescente una lista in cui ogni elemento è maggiore o uguale al precedente.
+
+| Input | Output |
+| --- | --- |
+| `[1, 3, 5, 7]` | `Crescente` |
+| `[1, 3, 2, 7]` | `Non crescente` |
+
+> **Nota** Confronta ogni elemento con il precedente: se ne trovi uno più piccolo, la lista non è crescente.
+
+**Soluzione**
+
+```python
+lista = [1, 3, 5, 7]
+
+crescente = True
+for i in range(1, len(lista)):
+    if lista[i] < lista[i - 1]:
+        crescente = False
+
+if crescente == True:
+    print("Crescente")
+else:
+    print("Non crescente")
+```
+
+</Collapse>
+
+<Collapse title="Esercizio 18 — Elementi in comune v1" variant="plain">
+
+Date due liste non ordinate, crea una terza lista con solo gli elementi presenti in entrambe.
+
+| Input | Output |
+| --- | --- |
+| `[1, 2, 3, 4]` e `[3, 4, 5]` | `[3, 4]` |
+
+> **Nota** Scorri la prima lista e, per ogni elemento, cerca se compare nella seconda con un secondo ciclo.
+
+**Soluzione**
+
+```python
+lista_A = [1, 2, 3, 4]
+lista_B = [3, 4, 5]
+comuni = []
+
+for i in range(len(lista_A)):
+    for j in range(len(lista_B)):
+        if lista_A[i] == lista_B[j]:
+            comuni.append(lista_A[i])
+
+print(comuni)
+```
+
+</Collapse>
+
+<Collapse title="Esercizio 19 — Elementi in comune v2" variant="plain">
+
+Come l'esercizio 18, ma le due liste sono ordinate: ogni elemento può essere letto una sola volta. Come mai questo algoritmo è molto meglio del precedente?
+
+| Input | Output |
+| --- | --- |
+| `[1, 2, 3, 4]` e `[3, 4, 5, 6]` | `[3, 4]` |
+
+> **Nota** Usa due indici: se gli elementi sono uguali li salvi e avanzi entrambi; se uno è più piccolo avanzi solo quello.
+
+**Soluzione**
+
+```python
+lista_A = [1, 2, 3, 4]
+lista_B = [3, 4, 5, 6]
+comuni = []
+
+i = 0
+j = 0
+while i < len(lista_A) and j < len(lista_B):
+    if lista_A[i] == lista_B[j]:
+        comuni.append(lista_A[i])
+        i = i + 1
+        j = j + 1
+    elif lista_A[i] < lista_B[j]:
+        i = i + 1
+    else:
+        j = j + 1
+
+print(comuni)
+```
+
+</Collapse>
+
+<Collapse title="Esercizio 20 — Selection sort in una funzione" variant="plain">
+
+Scrivi una funzione `ordina(lista)` che ordini una lista di interi in ordine crescente con il noto algoritmo [selection sort](https://it.wikipedia.org/wiki/Selection_sort); a ogni passo cerca il minimo della parte non ordinata e lo scambia con il primo elemento di quella parte.
+
+| Input | Output |
+| --- | --- |
+| `[5, 3, 8, 1, 9]` | `[1, 3, 5, 8, 9]` |
+
+> **Consiglio** Usa due cicli annidati: quello esterno fissa la posizione `i`, quello interno cerca l'indice del minimo tra `i` e la fine della lista.
+
+**Soluzione**
+
+```python
+def ordina(lista):
+    for i in range(len(lista)):
+        indice_minimo = i
+        for j in range(i + 1, len(lista)):
+            if lista[j] < lista[indice_minimo]:
+                indice_minimo = j
+        temp = lista[i]
+        lista[i] = lista[indice_minimo]
+        lista[indice_minimo] = temp
+
+numeri = [5, 3, 8, 1, 9]
+ordina(numeri)
+print(numeri)
+```
+
+</Collapse>

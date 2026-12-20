@@ -1,0 +1,749 @@
+---
+title: Soluzioni problemi sito OII
+track: olimpiadi
+order: 2
+summary: Analisi e soluzioni commentate di alcuni problemi del sito delle Olimpiadi Italiane di Informatica.
+---
+
+## Panoramica e strategia
+
+Una raccolta di problemi dai siti di allenamento delle OII, tutti risolti con la **programmazione dinamica**.
+
+- **Ricorrenze e stati lineari:** Numeri di Figonacci, Police 3.
+- **Griglie e intervalli:** Discesa massima, Piano degli studi.
+- **Salti, budget e finestre:** Police 4, Spiedini di frutta.
+- **Alberi e conteggi:** K-step ancestor, Ma chi è quel mona.
+
+### Il catalogo dei problemi
+
+<Collapse title="Tabella riepilogativa">
+
+| Problema          | Tecniche          | Difficoltà    |
+| ----------------- | ----------------- | ------------- |
+| Numeri di Figonacci | dp, matematica    | ★☆☆☆☆ |
+| Discesa massima    | dp                | ★☆☆☆☆ |
+| Police 3           | dp                | ★☆☆☆☆ |
+| Piano degli studi  | dp, binary search | ★★★☆☆ |
+| Police 4           | dp                | ★★☆☆☆ |
+| Spiedini di frutta | dp, due puntatori | ★★☆☆☆ |
+| K-step ancestor    | dp, grafi (DFS)   | ★★☆☆☆ |
+| Ma chi è quel mona | dp, matematica    | ★★☆☆☆ |
+
+</Collapse>
+
+## Ricorrenze e DP lineare
+
+Problemi in cui la soluzione nasce da una ricorrenza o da pochi stati adiacenti, con complessità lineare.
+
+- **Numeri di Figonacci:** eliminare la sommatoria per ottenere una ricorrenza a due termini.
+- **Police 3:** due stati per semaforo, fermarsi oppure passare.
+
+### Numeri di Figonacci
+
+<Collapse title="Girotolo e ricorrenza a due termini" variant="plain">
+
+[ois_figonacci](https://training.olinfo.it/task/ois_figonacci) · OIS 2014/15
+
+#### Il problema
+
+La successione $G$ è definita dai valori iniziali $G_0 = -1$, $G_1 = 0$ e, per ogni $n \ge 2$, dalla relazione
+
+$$G_n = \sum_{i=0}^{n-2} \left(G_{n-1} - G_i\right)$$
+
+Dati due interi $N$ e $M$, si vuole calcolare $G_N$ modulo $M$: il risultato deve essere sempre un intero in $[0, M)$.
+
+**Input** — due interi `N M` separati da uno spazio.
+
+```text
+5 9
+```
+
+**Output** — un intero: il valore $G_N \bmod M$.
+
+```text
+6
+```
+
+> **Altri esempi** — `3 1000 → 3` (infatti $G_2 = 1$ e $G_3 = (1-0)\cdot 2 + 1 = 3$); `5 9 → 6` (infatti $G_5 = 33$ e $33 \bmod 9 = 6$).
+
+#### Il girotolo
+
+La definizione di $G_i$ è una sommatoria; **srotoliamola** per vedere cosa contiene:
+
+$$G_i = \sum_{j=0}^{i-2}\big(G_{i-1} - G_j\big) = (i-1)\,G_{i-1} - \sum_{j=0}^{i-2} G_j$$
+
+Il termine $G_{i-1}$ compare $i-1$ volte, mentre ogni valore precedente viene sottratto una volta sola. Tutti questi valori finiscono così nel **"girotolo"** $\sum_{j=0}^{i-2} G_j$: un nastro che si allunga di un termine ad ogni passo.
+
+#### Isoliamo la somma
+
+Dal girotolo sappiamo che
+
+$$G_n = (n-1)\,G_{n-1} - S, \qquad S = \sum_{i=0}^{n-2} G_i$$
+
+Vogliamo eliminare la somma $S$. Applichiamo la stessa relazione a $n-1$:
+
+$$G_{n-1} = (n-2)\,G_{n-2} - \sum_{i=0}^{n-3} G_i$$
+
+da cui possiamo isolare la somma fino a $n-3$:
+
+$$\sum_{i=0}^{n-3} G_i = (n-2)\,G_{n-2} - G_{n-1}$$
+
+Aggiungendo $G_{n-2}$ a entrambi i membri, la somma precedente diventa $S$:
+
+$$S = \sum_{i=0}^{n-2} G_i = (n-1)\,G_{n-2} - G_{n-1}$$
+
+Sostituendola in $G_n = (n-1)\,G_{n-1} - S$:
+
+$$G_n = (n-1)\,G_{n-1} - \big((n-1)\,G_{n-2} - G_{n-1}\big) = n\,G_{n-1} - (n-1)\,G_{n-2}$$
+
+Abbiamo così una ricorrenza a **due termini**.
+
+> **Complessità:** $O(N)$ tempo, $O(1)$ memoria.
+
+</Collapse>
+
+<Collapse title="Codice e modulo negativo">
+
+#### Codice
+
+```cpp
+inline int mod(int a, int b) {
+  int r = a % b;
+  return r + (r < 0) * b; // rende sempre il resto positivo
+}
+
+int enumera(int N, int M) {
+  int a = -1; // G_0
+  int b = 0;  // G_1
+  for (int i = 2; i <= N; i++) {
+    // G_i = (G_{i-1} - G_{i-2}) * (i - 1) + G_{i-1}
+    int c = mod((b - a) * (i - 1) + b, M);
+    a = b;
+    b = c;
+  }
+  return b;
+}
+```
+
+#### Modulo negativo
+
+> **Attenzione** — in C++ `-12 % 9 == -3`: la funzione `mod` riporta sempre il resto in $[0, M)$ e, applicata a ogni passo, evita l'overflow.
+
+</Collapse>
+
+### Police 3
+
+<Collapse title="Due stati per semaforo" variant="plain">
+
+[ois_police3](https://training.olinfo.it/task/ois_police3)
+
+#### Il problema
+
+Un veicolo della polizia deve attraversare $N$ semafori in sequenza. Al semaforo $i$ ha due possibilità:
+
+- **fermarsi**, impiegando $T_i$ unità di tempo (l'attesa al rosso);
+- **passare** senza fermarsi, operazione che richiede tempo nullo.
+
+Passare senza fermarsi è però consentito **solo** se al semaforo immediatamente precedente il veicolo si è fermato: non è possibile "saltare" due semafori consecutivi.
+
+Trovare il **tempo minimo** per superare tutti i semafori.
+
+**Input** — sulla prima riga $N$; sulla riga successiva i valori $T_0 \ldots T_{N-1}$.
+
+```text
+6
+3 2 2 6 2 3
+```
+
+**Output** — un intero: il tempo minimo per superare tutti i semafori.
+
+```text
+6
+```
+
+> **Altro esempio** — `2` / `4 7` dà `4`: conviene fermarsi al primo semaforo e passare al secondo.
+
+#### La DP a due stati
+
+**Spiegazione.** Uso due vettori di DP, uno per ciascuna scelta fatta all'ultimo semaforo considerato.
+
+- `ts[i]` — tempo minimo per superare il semaforo $i$ **fermandosi**;
+- `tr[i]` — tempo minimo per superare il semaforo $i$ **senza fermarsi**.
+
+$$ts[i] = T_i + \min\big(tr[i-1],\; ts[i-1]\big)$$
+
+$$tr[i] = ts[i-1]$$
+
+Se **non** mi fermo a $i$, l'unico modo lecito è essermi fermato a $i-1$.
+
+</Collapse>
+
+<Collapse title="Esempio, complessità e codice">
+
+#### Esempio e casi base
+
+| `i`  | 0 | 1 | 2 | 3 | 4 | 5 |
+| ---- | - | - | - | - | - | - |
+| `ts` | 3 | 2 | 4 | 8 | 6 | 9 |
+| `tr` | 0 | 3 | 2 | 4 | 8 | 6 |
+
+Casi base: $ts[0] = T_0$, $tr[0] = 0$. Risposta: $\min(9, 6) = 6$.
+
+#### Complessità
+
+> **Complessità:** $O(N)$ tempo e memoria — in realtà bastano due variabili, perché ogni stato dipende solo dal precedente.
+
+#### Codice
+
+```cpp
+vector<int> ts(N); // se mi fermo
+vector<int> tr(N); // se non mi fermo
+
+ts[0] = T[0];
+tr[0] = 0;
+
+for (int i = 1; i < N; i++) {
+  ts[i] = T[i] + min(tr[i - 1], ts[i - 1]);
+  tr[i] = ts[i - 1];
+}
+
+cout << min(ts[N - 1], tr[N - 1]) << endl;
+```
+
+</Collapse>
+
+## Griglie e intervalli
+
+Due problemi in cui la scelta locale si combina con uno stato a due indici oppure con l'ordinamento degli intervalli.
+
+- **Discesa massima:** DP sul triangolo con transizioni dalle due celle sovrastanti.
+- **Piano degli studi:** intervalli pesati, DP per istante di fine crescente e ricerca binaria.
+
+### Discesa massima
+
+<Collapse title="Il triangolo e la DP" variant="plain">
+
+[discesa](https://training.olinfo.it/task/discesa)
+
+#### Il problema
+
+Abbiamo un **triangolo di numeri** con $n$ righe:
+
+```text
+      1
+     2 9
+    3 7 5
+   8 4 11 6
+```
+
+Una **discesa** parte dalla cella in cima e scende di riga in riga. Ad ogni passo, dalla cella `(i, j)` si può passare solo a una delle due celle adiacenti della riga successiva, cioè `(i+1, j)` oppure `(i+1, j+1)`.
+
+Il **peso** di una discesa è la somma dei valori che incontra. Trovare il peso massimo possibile.
+
+**Input** — sulla prima riga l'intero $n$; nelle righe successive le righe del triangolo.
+
+```text
+4
+1
+2 9
+3 7 5
+8 4 11 6
+```
+
+**Output** — un intero: il peso massimo di una discesa.
+
+```text
+28
+```
+
+> **Altri esempi** — con un triangolo di una sola cella (`1` / `5`) la discesa vale `5`; nel triangolo qui sopra la discesa migliore è $1 \to 9 \to 7 \to 11 = 28$.
+
+#### La DP sul triangolo
+
+**Spiegazione.** Salvo in `dp[i][j]` il **peso massimo di una discesa che termina** nella cella `(i, j)`.
+
+Per arrivare in `(i, j)` posso venire solo da `(i-1, j-1)` o da `(i-1, j)`:
+
+$$dp[i][j] = w[i][j] + \max\big(dp[i-1][j-1],\; dp[i-1][j]\big)$$
+
+I due **bordi** del triangolo hanno un solo predecessore:
+
+$$dp[i][0] = dp[i-1][0] + w[i][0], \qquad dp[i][i] = dp[i-1][i-1] + w[i][i]$$
+
+La risposta è il massimo dell'ultima riga.
+
+> **Complessità:** $O(n^2)$ tempo; lo spazio può scendere a $O(n)$ tenendo una sola riga.
+
+</Collapse>
+
+<Collapse title="Codice">
+
+#### Codice
+
+```cpp
+for (int i = 1; i < n; i++) {
+  in >> tmp;
+  dp[i][0] = dp[i - 1][0] + tmp; // bordo sinistro
+  for (int j = 1; j < i; j++) {
+    in >> tmp;
+    dp[i][j] = tmp + max(dp[i - 1][j - 1], dp[i - 1][j]);
+  }
+  in >> tmp;
+  dp[i][i] = dp[i - 1][i - 1] + tmp; // bordo destro
+}
+
+out << *max_element(dp[n - 1], dp[n - 1] + n) << endl;
+```
+
+#### Ordine di calcolo
+
+> Le celle vengono calcolate riga per riga: quando arrivo alla riga `i`, tutte le celle della riga `i-1` sono già pronte.
+
+</Collapse>
+
+### Piano degli studi
+
+<Collapse title="Intervalli pesati e ricerca binaria" variant="plain">
+
+[ois_pianostudi](https://training.olinfo.it/task/ois_pianostudi) · OIS 2014/15
+
+#### Il problema
+
+Uno studente deve comporre il proprio piano di studi scegliendo alcuni dei corsi disponibili. Ci sono $N$ corsi: il corso $i$ si tiene nell'intervallo di tempo $[da_i, a_i]$ e, se scelto, frutta $crediti_i$ crediti.
+
+Due corsi scelti **non possono sovrapporsi**: non è possibile seguire due corsi nello stesso istante, nemmeno su un singolo punto estremo.
+
+Si vuole massimizzare il **totale dei crediti** ottenibili.
+
+**Input** — sulla prima riga $N$; seguono $N$ terne `da a crediti`.
+
+```text
+2
+5 8 1
+1 5 2
+```
+
+**Output** — un intero: il massimo credito ottenibile.
+
+```text
+2
+```
+
+> **Altro esempio** — `1` / `0 10 7` dà `7`: con un solo corso conviene prenderlo. Nell'esempio principale i due corsi si toccano nell'istante $5$, quindi ne scelgo uno solo.
+
+#### La DP sugli intervalli
+
+**Spiegazione.** Ordino i corsi per **istante di fine** $a_i$ e uso `dp[i]` = massimo credito ottenibile usando i primi `i` corsi ordinati.
+
+Per il corso `i` ho due opzioni:
+
+- **non lo prendo:** `dp[i] = dp[i-1]`;
+- **lo prendo:** ai suoi crediti sommo il migliore che termina **prima** che inizi. Detto `pred(i)` il numero di corsi con fine $< da_i$:
+
+$$dp[i] = \max\Big(dp[i-1],\; crediti_i + dp\big(pred(i)\big)\Big)$$
+
+#### Ricerca binaria e complessità
+
+**Trovare `pred(i)`.** Poiché i corsi sono ordinati per fine, gli istanti $a_j$ sono crescenti: una **ricerca binaria** (`lower_bound` su $da_i$) conta quanti corsi terminano strettamente prima dell'inizio di `i`.
+
+> È il classico problema degli **intervalli pesati**: la scelta golosa (*"prendi sempre quello che finisce prima"*) non funziona, perché un corso molto redditizio può valere più di diversi corsi corti.
+
+> **Complessità:** $O(N \log N)$ — dominata dall'ordinamento e dalle ricerche binarie.
+
+</Collapse>
+
+<Collapse title="Codice">
+
+#### Ordinamento
+
+```cpp
+struct Corso { int da, a, crediti; };
+
+int pianifica(int N, int da[], int a[], int crediti[]) {
+  vector<Corso> c(N);
+  for (int i = 0; i < N; i++)
+    c[i] = {da[i], a[i], crediti[i]};
+
+  // ordino i corsi per istante di fine
+  sort(c.begin(), c.end(),
+       [](const Corso &x, const Corso &y) { return x.a < y.a; });
+
+  vector<int> fine(N);
+  for (int i = 0; i < N; i++)
+    fine[i] = c[i].a;
+```
+
+#### La DP
+
+```cpp
+  vector<int> dp(N + 1, 0); // dp[i] = top con i primi i corsi
+  for (int i = 0; i < N; i++) {
+    // corsi compatibili: quelli con fine < inizio del corso i
+    int pred = lower_bound(fine.begin(), fine.begin() + i, c[i].da)
+               - fine.begin();
+    dp[i + 1] = max(dp[i], c[i].crediti + dp[pred]);
+  }
+  return dp[N];
+}
+```
+
+</Collapse>
+
+## Salti, budget e finestre
+
+Vincoli globali sul numero di salti o sul dispiacere totale: lo stato tiene conto del budget, oppure si riduce a una finestra contigua.
+
+- **Police 4:** tempo minimo con al più $R$ semafori saltati; stato `dp[i][j]`.
+- **Spiedini di frutta:** mangiando dalle estremità resta un intervallo centrale; due puntatori.
+
+### Police 4
+
+<Collapse title="Semafori, periodi e stato dp[i][j]" variant="plain">
+
+[ois_police4](https://training.olinfo.it/task/ois_police4) · OIS 2021/22
+
+#### Il problema
+
+Come in *Police 3*, un veicolo della polizia deve percorrere una strada rettilinea su cui sono posti $N$ semafori, alle posizioni crescenti $X_0 < X_1 < \dots < X_{N-1}$. Il veicolo parte dalla posizione $0$ e deve raggiungere la destinazione $L$.
+
+La differenza rispetto a Police 3 è che ora il veicolo dispone di un **budget di salti**: può attraversare senza fermarsi **al più $R$ semafori** in tutta la traversata.
+
+Oltre ai semafori e ai loro salti, ogni spostamento lungo la strada costa tempo pari alla distanza percorsa.
+
+**Input** — sulla prima riga `N R T L`; sulla riga successiva le posizioni $X_i$.
+
+```text
+3 1 3 10
+1 5 9
+```
+
+**Output** — un intero: il tempo minimo di arrivo a $L$.
+
+```text
+11
+```
+
+> **Altro esempio** — `1 0 5 10` / `5` dà `15`: con $R = 0$ non ci sono salti, quindi al semaforo in $5$ si attende.
+
+#### I semafori e le attese
+
+**I semafori.** Ogni semaforo è caratterizzato da un **periodo** $T$: è verde per $T$ unità di tempo e rosso per le $T$ successive, in modo ciclico.
+
+Se il veicolo arriva al semaforo all'istante $t$:
+
+- se $t \bmod 2T < T$ il semaforo è **verde** e si passa subito;
+- altrimenti è **rosso** e bisogna attendere fino al prossimo verde, cioè $T - (t \bmod T)$ unità di tempo.
+
+Saltare un semaforo significa attraversarlo senza attendere, anche se rosso, consumando uno dei salti disponibili.
+
+Trovare il **tempo minimo** con cui si può arrivare a $L$.
+
+#### La DP con budget di salti
+
+**Spiegazione.** `dp[i][j]` = tempo minimo per raggiungere il semaforo $i$ **avendo saltato al più $j$ semafori**.
+
+Per arrivare a $i$ ho due opzioni:
+
+- **saltare il semaforo $i-1$**, spendendo uno dei $j$ salti: $t_1 = dp[i-1][j-1]$;
+- **passare dal semaforo $i-1$** (eventualmente attendendo): $t_2 = dp[i-1][j] + \text{attesa}$.
+
+$$dp[i][j] = \min(t_1, t_2) + \big(X_i - X_{i-1}\big)$$
+
+**L'attesa.** Se `dp[i-1][j] % (2T) < T` il semaforo è verde e l'attesa è `0`, altrimenti vale `T - dp[i-1][j] % T`.
+
+**Casi base.** `dp[0][j] = X_0` per ogni $j$ (nessun salto ancora usato). Risposta: `dp[N][R]` con $X_N = L$.
+
+> **Complessità:** $O(NR)$ tempo. In memoria bastano **due righe** → $O(R)$ spazio.
+
+</Collapse>
+
+<Collapse title="Codice">
+
+#### Codice
+
+```cpp
+for (int i = 0; i <= R; i++)
+  dp[0][i] = X[0];
+
+for (int i = 1; i <= N; i++) {
+  for (int j = 0; j <= R; j++) {
+    // Opzione 1: salto il semaforo i-1 (uso un salto)
+    unsigned int t1 = (j == 0) ? UINT_MAX : dp[i - 1][j - 1];
+
+    // Opzione 2: passo dal semaforo i-1, con eventuale attesa
+    bool can_pass = dp[i - 1][j] % (2 * T) < T;
+    unsigned int wait = can_pass ? 0 : T - dp[i - 1][j] % T;
+    unsigned int t2 = dp[i - 1][j] + wait;
+
+    dp[i][j] = min(t1, t2) + (X[i] - X[i - 1]);
+  }
+}
+
+cout << dp[N][R] << endl; // X[N] è posto uguale a L
+```
+
+#### La sentinella `UINT_MAX`
+
+> `UINT_MAX` rappresenta "salto non disponibile": usato come neutro dentro il `min`.
+
+</Collapse>
+
+### Spiedini di frutta
+
+<Collapse title="Dai bordi all'intervallo centrale" variant="plain">
+
+[oii_spiedini](https://training.olinfo.it/task/oii_spiedini) · OII 2012/13
+
+#### Il problema
+
+Uno spiedino è una sequenza di $N$ bocconi. Ogni boccone può essere:
+
+- una **fragola**, indicata con il valore `0`;
+- una **verdura**, indicata con un valore positivo che rappresenta il *dispiacere* provocato mangiandola.
+
+Si mangia lo spiedino partendo dalle due estremità: ad ogni morso si può togliere un boccone dall'inizio **oppure** dalla fine. Il dispiacere totale dei bocconi mangiati non può superare $K$.
+
+Si vuole massimizzare il numero di **fragole** mangiate.
+
+**Input** — sulla prima riga `N K`; sulla riga successiva gli $N$ valori dello spiedino.
+
+```text
+11 9
+1 0 2 8 0 5 1 6 0 0 3
+```
+
+**Output** — un intero: il massimo numero di fragole mangiabili.
+
+```text
+3
+```
+
+**Discussione dell'esempio.** Mangiando il prefisso `1 0 2` e il suffisso `0 0 3` ottengo 3 fragole, con un dispiacere totale di $1+2+3 = 6 \le 9$.
+
+#### L'intervallo centrale e i due puntatori
+
+**Spiegazione.** Poiché si mangia solo dalle estremità, la parte **non mangiata** è sempre un **intervallo contiguo** centrale. Uso due puntatori `l` e `r` che delimitano i bocconi ancora da mangiare, tenendo traccia di fragole e dispiacere **già mangiati** (prefisso `[0, l)` + suffisso `(r, N-1]`).
+
+1. Mangio da **sinistra** finché il dispiacere resta $\le K$.
+2. Torno indietro fino all'ultima fragola: mangiare una verdura in più riduce le fragole possibili.
+3. Completo mangiando da **destra**, finché il dispiacere lo permette.
+4. Arretro di una fragola e riallargo da destra, aggiornando il massimo; ripeto finché `l` non esaurisce lo spiedino.
+
+#### Perché è lineare
+
+Ogni puntatore si muove **solo in avanti** (o `l` indietro solo quando "restituisco" bocconi già contati). In totale ogni boccone viene attraversato un numero costante di volte.
+
+> Non serve ricalcolare la somma da capo a ogni tentativo: aggiorno il dispiacere **incrementando** e **decrementando** i valori.
+
+> **Complessità:** $O(N)$ tempo, $O(1)$ memoria aggiuntiva.
+
+</Collapse>
+
+<Collapse title="Codice">
+
+#### Estrazione iniziale
+
+```cpp
+int solve(int N, int K, int* S) {
+  int straw = 0, pain = 0, l = 0, r = N - 1;
+
+  // 1. mangio da sinistra finché il dispiacere lo permette
+  while (pain <= K && l < N) {
+    if (S[l] == 0) straw++; else pain += S[l];
+    l++;
+  }
+  if (l == N) return straw; // ho mangiato tutto lo spiedino
+
+  // 2. torno indietro fino all'ultima fragola
+  l--;
+  while (l >= 0 && S[l] != 0) { pain -= S[l]; l--; }
+
+  // 3. completo mangiando da destra
+  while (pain <= K) {
+    if (S[r] == 0) straw++; else pain += S[r];
+    r--;
+  }
+```
+
+#### Il passo "riprova"
+
+```cpp
+  int best = straw;
+  // 4. arretro di una fragola e riallargo da destra
+  while (l >= 0) {
+    l--;
+    while (l >= 0 && S[l] != 0) { pain -= S[l]; l--; }
+    straw--;
+
+    while (pain <= K) {
+      if (S[r] == 0) straw++; else pain += S[r];
+      r--;
+    }
+    if (straw > best) best = straw;
+  }
+  return best;
+}
+```
+
+</Collapse>
+
+## Alberi e conteggi
+
+Due problemi in cui la DP sfrutta la struttura di un cammino, in un albero oppure in una sequenza di porte con salti in potenze di 2.
+
+- **K-step ancestor:** DFS con pila `path` per risalire di $K$ livelli.
+- **Ma chi è quel mona:** contare i cammini con salti $2^j$ e condizione di divisibilità.
+
+### K-step ancestor
+
+<Collapse title="DFS e pila path" variant="plain">
+
+[ois_treeancestor](https://training.olinfo.it/task/ois_treeancestor)
+
+#### Il problema
+
+Viene dato un albero con $N$ nodi, numerati da $0$ a $N-1$, radicato nel nodo $0$.
+
+Per ogni nodo si vuole determinare il suo **antenato a distanza $K$**: il nodo che si incontra risalendo esattamente $K$ archi verso la radice. Se un nodo è troppo vicino alla radice e un tale antenato non esiste, il risultato deve essere `-1`.
+
+**Input** — sulla prima riga `N K`; seguono gli $N-1$ archi, ciascuno dato da due nodi.
+
+Esempio ($N = 11$, $K = 2$):
+
+`0 3 · 1 2 · 0 4 · 0 1 · 2 6 · 4 5 · 5 7 · 2 8 · 8 9 · 8 10`
+
+**Output** — gli $N$ antenati, nell'ordine dei nodi da $0$ a $N-1$.
+
+```text
+-1 -1 0 -1 -1 0 1 4 1 2 2
+```
+
+**Discussione dell'esempio.** Con $K = 2$: il nodo $2$ ha come 2-antenato il nodo $0$, il nodo $6$ ha il nodo $1$, mentre il nodo $0$ (radice) risponde `-1` perché non ha antenati.
+
+#### DFS e profondità
+
+**Spiegazione.** Esploro l'albero in profondità (DFS), tenendo due informazioni globali:
+
+- `depth` — la profondità del nodo corrente;
+- `path[d]` — il nodo visitato alla profondità `d` lungo il cammino dalla radice.
+
+Quando visito un nodo a profondità `depth`, il suo antenato a distanza $K$ è semplicemente il nodo che stava $K$ livelli più in alto:
+
+```cpp
+if (depth >= K)
+  ancestor[node] = path[depth - K];
+else
+  ancestor[node] = -1;
+```
+
+#### La pila `path`
+
+`path` funziona come una **pila implicita**: aggiorno `path[depth] = node` scendendo e non serve "pulire" risalendo, perché i livelli vengono sovrascritti quando si esplorano altri rami.
+
+> Alternativa avanzata: *binary lifting* ($O(N \log N)$ di preprocessing), ma qui **non** serve perché $K$ è fisso e noto in anticipo.
+
+> **Complessità:** $O(N)$ — una sola visita dell'albero.
+
+</Collapse>
+
+<Collapse title="Codice">
+
+```cpp
+void explore(vector<vector<int>>& graph, int node, int depth) {
+  visited[node] = true;
+  path[depth] = node;
+
+  if (depth >= K)
+    ans[node] = path[depth - K];
+  else
+    ans[node] = -1;
+
+  for (int next : graph[node])
+    if (!visited[next])
+      explore(graph, next, depth + 1);
+}
+```
+
+> `path`, `ans` e `visited` sono vettori globali; la DFS parte da `explore(graph, 0, 0)`.
+
+</Collapse>
+
+### Ma chi è quel mona
+
+<Collapse title="Salti in potenze di 2" variant="plain">
+
+[roiti_porte](https://training.olinfo.it/task/roiti_porte)
+
+#### Il problema
+
+Gaetano sbatte una sequenza di porte. Parte **sbattendo la porta $0$** e deve **terminare sbattendo la porta $N-1$**.
+
+Dalla porta $i$ può passare alla porta $i - 2^j$, per ogni potenza di $2^j$ non superiore a $i$ (quindi $i-1,\ i-2,\ i-4,\ i-8,\ \dots$). Il passaggio è ammesso solo se la somma delle "frequenze" delle due porte è divisibile per la distanza $2^j$:
+
+$$\left(A_i + A_{i-2^j}\right) \bmod 2^j = 0$$
+
+Contare il numero di **sequenze armoniche** distinte che partono dalla porta $0$ e arrivano alla porta $N-1$, modulo $10^9 + 7$.
+
+**Input** — sulla prima riga $N$; sulla riga successiva le frequenze $A_0 \ldots A_{N-1}$.
+
+```text
+4
+1 3 1 5
+```
+
+**Output** — un intero: il numero di sequenze, modulo $10^9 + 7$.
+
+```text
+3
+```
+
+> **Altro esempio** — `8` / `2 2 2 2 2 2 2 2` dà `31`: qui la condizione è sempre soddisfatta, perché ogni somma vale $4$ ed è divisibile per $1, 2$ e $4$.
+
+#### La DP sulle potenze di 2
+
+**Spiegazione.** `dp[i]` = numero di sequenze armoniche che usano le prime `i` porte e **terminano sulla porta `i`**.
+
+Per arrivare a `i` posso saltare da ogni porta `i - 2^j` con $2^j \le i$, purché valga la condizione:
+
+$$\left(A_i + A_{i-2^j}\right) \bmod 2^j = 0 \implies dp[i] \mathrel{+}= dp[i - 2^j]$$
+
+In altre parole: sommo `dp[i - 2^j]` per ogni potenza di $2$ ammessa.
+
+#### Dettagli e complessità
+
+**Dettagli.** Caso base: `dp[0] = 1` (una sola sequenza con la sola porta 0). Risposta: `dp[N-1] mod 1e9+7`.
+
+Per ogni `i` il ciclo interno esamina solo le potenze di $2$ non superiori a `i`, cioè $O(\log N)$ iterazioni. Applico il modulo a ogni somma per evitare overflow.
+
+> Il "trucco" è calcolare `pow *= 2` a ogni passo invece di ricalcolare $2^j$ con `pow(2, j)`.
+
+> **Complessità:** $O(N \log N)$ tempo, $O(N)$ memoria.
+
+</Collapse>
+
+<Collapse title="Codice">
+
+```cpp
+#define MOD 1000000007
+#define MAXN 400001
+int N, A[MAXN], dp[MAXN];
+memset(dp, 0, sizeof(dp));
+dp[0] = 1;
+
+for (int i = 1; i < N; i++) {
+  int pow = 1;
+  while (pow <= i) {                    // 1, 2, 4, 8, ...
+    if ((A[i] + A[i - pow]) % pow == 0) {
+      dp[i] += dp[i - pow];
+      dp[i] %= MOD;
+    }
+    pow *= 2;
+  }
+}
+
+out << dp[N - 1] % MOD << endl; // l'ultima porta è sempre sbattuta
+```
+
+> Le porte sono indicizzate da `0` a `N-1`: la risposta sta in `dp[N-1]`.
+
+</Collapse>
